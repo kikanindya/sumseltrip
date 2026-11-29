@@ -6,31 +6,357 @@
     android:layout_height="match_parent"
     android:background="#F9FAFB">
 
-    <!-- Area Slicing Halaman Profil (Temanmu bisa edit bagian dalam LinearLayout ini) -->
-    <LinearLayout
+    <!-- Area Slicing Halaman Profil (di atas bottomNavigation yang sudah ada) -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/bottomNavigation"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:fillViewport="true">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Halaman Profil"
-            android:textColor="#111827"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:background="#FFFFFF"
+            android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Area slicing halaman Profil"
-            android:textColor="#6B7280"
-            android:textSize="14sp" />
-    </LinearLayout>
+            <!-- Header Navy Atas -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/headerLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1D3354"
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="28dp">
+
+                <!-- Back Arrow -->
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:contentDescription="Kembali"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_arrow_back_ios_new"
+                    app:layout_constraintBottom_toBottomOf="@id/tvTitleHeader"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tvTitleHeader"
+                    app:tint="#FFFFFF" />
+
+                <!-- Judul Profil Saya -->
+                <TextView
+                    android:id="@+id/tvTitleHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="Profil Saya"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toEndOf="@id/btnBack"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Ikon Pengaturan / Target Kanan Atas -->
+
+                <!-- Avatar Merah -->
+                <FrameLayout
+                    android:id="@+id/avatarContainer"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:layout_marginTop="18dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvTitleHeader">
+
+                    <FrameLayout
+                        android:layout_width="92dp"
+                        android:layout_height="92dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_avatar_red">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Foto Profil"
+                            android:src="@drawable/ic_person_filled"
+                            app:tint="#FFFFFF" />
+                    </FrameLayout>
+
+                    <!-- Badge Centang Kuning -->
+                    <FrameLayout
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/bg_badge_yellow_check">
+
+                        <ImageView
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Terverifikasi"
+                            android:src="@drawable/ic_check"
+                            app:tint="#FFFFFF" />
+                    </FrameLayout>
+                </FrameLayout>
+
+                <!-- Username -->
+                <TextView
+                    android:id="@+id/tvUsername"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:letterSpacing="0.06"
+                    android:text="xxxxxxxx"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/avatarContainer" />
+
+                <!-- Role / Status -->
+                <TextView
+                    android:id="@+id/tvRole"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Umum"
+                    android:textColor="#DDE3EC"
+                    android:textSize="13sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvUsername" />
+
+                <!-- Pill ID -->
+                <TextView
+                    android:id="@+id/tvMemberId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_pill_id"
+                    android:paddingStart="18dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="5dp"
+                    android:text="ID: 10293847"
+                    android:textColor="#A7B3C4"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvRole" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Judul Section Pengaturan Akun -->
+            <TextView
+                android:id="@+id/tvSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="18dp"
+                android:text="Pengaturan Akun"
+                android:textColor="#1E242B"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- Card Menu Pengaturan Akun -->
+            <LinearLayout
+                android:id="@+id/cardMenuContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="18dp"
+                android:background="@drawable/bg_card_outlined"
+                android:orientation="vertical">
+
+                <!-- Item 1: Informasi Pribadi -->
+                <LinearLayout
+                    android:id="@+id/itemInformasiPribadi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="14dp">
+
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_icon_circle">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Informasi Pribadi"
+                            android:src="@drawable/ic_person_outline"
+                            app:tint="#7B8490" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="Informasi Pribadi"
+                        android:textColor="#1E242B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Panah"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#9AA2AC" />
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="#E6E9EE" />
+
+                <!-- Item 2: Notifikasi & Privasi -->
+                <LinearLayout
+                    android:id="@+id/itemNotifikasiPrivasi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="14dp">
+
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_icon_circle">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Notifikasi &amp; Privasi"
+                            android:src="@drawable/ic_notifications_outline"
+                            app:tint="#7B8490" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="Notifikasi &amp; Privasi"
+                        android:textColor="#1E242B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Titik Merah Notifikasi -->
+                    <View
+                        android:id="@+id/dotNotif"
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_dot_red" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Panah"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#9AA2AC" />
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="#E6E9EE" />
+
+                <!-- Item 3: Pusat Bantuan -->
+                <LinearLayout
+                    android:id="@+id/itemPusatBantuan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="14dp">
+
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_icon_circle">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Pusat Bantuan"
+                            android:src="@drawable/ic_error_outline"
+                            app:tint="#7B8490" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="Pusat Bantuan"
+                        android:textColor="#1E242B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Panah"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#9AA2AC" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Tombol Keluar Akun -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnKeluarAkun"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="18dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_btn_logout_outlined"
+                android:stateListAnimator="@null"
+                android:text="Keluar Akun"
+                android:textAllCaps="false"
+                android:textColor="#D9432E"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
