@@ -133,7 +133,7 @@
                     app:cardCornerRadius="12dp"
                     app:cardElevation="1dp"
                     android:layout_marginEnd="6dp"
-                    app:cardBackgroundColor="@android:color/white">
+                    app:cardBackgroundColor="@color/bg_card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -232,7 +232,7 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/bg_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -408,7 +408,7 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="1dp"
                 android:layout_marginBottom="10dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/bg_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -471,7 +471,7 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="1dp"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/bg_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"

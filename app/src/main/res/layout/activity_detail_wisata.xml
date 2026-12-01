@@ -148,7 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="-16dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/bg_card"
             app:cardCornerRadius="22dp"
             app:cardElevation="0dp">
 
@@ -239,7 +239,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#FACC15"
@@ -275,7 +275,7 @@
                                     android:layout_width="210dp"
                                     android:layout_height="wrap_content"
                                     android:layout_marginEnd="12dp"
-                                    app:cardBackgroundColor="#F8FAFC"
+                                    app:cardBackgroundColor="@color/bg_card"
                                     app:cardCornerRadius="12dp"
                                     app:cardElevation="1dp">
 
@@ -349,7 +349,7 @@
                                 <androidx.cardview.widget.CardView
                                     android:layout_width="210dp"
                                     android:layout_height="wrap_content"
-                                    app:cardBackgroundColor="#F8FAFC"
+                                    app:cardBackgroundColor="@color/bg_card"
                                     app:cardCornerRadius="12dp"
                                     app:cardElevation="1dp">
 
@@ -428,7 +428,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#FACC15"
@@ -608,7 +608,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp">
 
@@ -716,7 +716,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="1dp">
 
@@ -832,7 +832,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="1dp">
 
@@ -961,7 +961,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="1dp">
 

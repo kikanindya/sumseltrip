@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        app:cardBackgroundColor="#FFFFFF"
+        app:cardBackgroundColor="@color/bg_card"
         app:cardCornerRadius="28dp"
         app:cardElevation="10dp">
 
@@ -50,7 +50,7 @@
                 android:layout_marginTop="16dp"
                 android:gravity="center"
                 android:text="Asisten Cerdas SumselTrip"
-                android:textColor="#0F172A"
+                android:textColor="@color/text_primary"
                 android:textSize="21sp"
                 android:textStyle="bold" />
 
@@ -62,7 +62,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="2dp"
                 android:text="Pilih teknologi AI pintar untuk memandu liburanmu di Sumatera Selatan"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
             <!-- Opsi 1: Tanya AI Chatbot -->
@@ -74,7 +74,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="#E2E8F0"
@@ -161,7 +161,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeColor="#E2E8F0"
