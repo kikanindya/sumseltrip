@@ -22,6 +22,15 @@ class DetailWisataActivity : AppCompatActivity() {
 
     private lateinit var wisataId: String
 
+    data class ReviewItem(
+        val inisial: String,
+        val nama: String,
+        val waktu: String,
+        val isi: String,
+        val photos: List<Int> = emptyList(),
+        val like: String = "👍 24"
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -69,6 +78,7 @@ class DetailWisataActivity : AppCompatActivity() {
             lower.contains("maung") -> "curup_maung"
             lower.contains("ranau") || lower == "3" -> "danau_ranau"
             lower.contains("serelo") || lower == "2" -> "bukit_serelo"
+            lower.contains("sembilang") -> "taman_nasional_sembilang"
             else -> "kebun_teh"
         }
     }
@@ -111,6 +121,7 @@ class DetailWisataActivity : AppCompatActivity() {
             "curup_maung" -> tampilkanCurupMaung()
             "danau_ranau" -> tampilkanDanauRanau()
             "bukit_serelo" -> tampilkanBukitSerelo()
+            "taman_nasional_sembilang" -> tampilkanTamanNasionalSembilang()
             else -> tampilkanKebunTeh()
         }
     }
@@ -145,17 +156,19 @@ class DetailWisataActivity : AppCompatActivity() {
             nama3 = "Kereta Wisata", img3 = R.drawable.img_kereta_api
         )
 
-        isiUlasan(
+        isiUlasanList(
             ratingUlasan = "★ 4.9 (126)", skorBesar = "4.9", totalLabel = "126 ULASAN",
-            inisial1 = "BS", nama1 = "Budi Santoso", waktu1 = "2 hari yang lalu", isi1 = "Udara sejuk dan pemandangan hamparan tehnya bikin betah bersantai bersama keluarga.", img1A = R.drawable.img_gunung_dempo, img1B = R.drawable.img_glamping, like1 = "👍 24",
-            inisial2 = "SA", nama2 = "Siti Aminah", waktu2 = "1 minggu yang lalu", isi2 = "Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga.", like2 = "👍 15"
+            ulasanList = listOf(
+                ReviewItem("BS", "Budi Santoso", "2 hari yang lalu", "Udara sejuk dan pemandangan hamparan tehnya bikin betah bersantai bersama keluarga.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_glamping), "👍 24"),
+                ReviewItem("SA", "Siti Aminah", "1 minggu yang lalu", "Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga.", emptyList(), "👍 15")
+            )
         )
 
         pasangTombolWhatsApp()
     }
 
     // ==========================================
-    // 2. BUKIT BESAK (Figma node-id=351-1586)
+    // 2. BUKIT BESAK (Figma node-id=1261-1261)
     // ==========================================
     private fun tampilkanBukitBesak() {
         findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_bukit_besak)
@@ -174,27 +187,29 @@ class DetailWisataActivity : AppCompatActivity() {
 
         isiPenginapan(
             nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Cempaka Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
-            nama2 = "Hotel Santika Lahat", lokasi2 = "📍 Jl. Lubuk Beringin 138", kamar2 = "20 Kamar", img2 = R.drawable.img_villa
+            nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_villa
         )
 
         isiWahana(
             judulSection = "🥾 Wahana di Sekitar Bukit Besak",
-            nama1 = "Trekking Puncak", desc1 = "Perjalanan 1-3 jam dengan medan menanjak indah", img1 = R.drawable.img_bukit_besak,
-            nama2 = "Lautan Awan", img2 = R.drawable.img_hero_section,
-            nama3 = "Camping Area", img3 = R.drawable.img_glamping
+            nama1 = "Jembatan Love", desc1 = "Jembatan gantung berlatar belakang bukit hijau, dan suasana malam hari yang memenangkan", img1 = R.drawable.img_bukit_besak,
+            nama2 = "ATV", img2 = R.drawable.img_hero_section,
+            nama3 = "Area Camping", img3 = R.drawable.img_glamping
         )
 
-        isiUlasan(
+        isiUlasanList(
             ratingUlasan = "★ 4.8 (124)", skorBesar = "4.8", totalLabel = "124 ULASAN",
-            inisial1 = "DM", nama1 = "Dedi Mulyadi", waktu1 = "2 hari yang lalu", isi1 = "Mendaki disini sangat amat menyenangkan!!!! Udara dingin dan pemandangan lautan awan sangat mempesona.", img1A = R.drawable.img_bukit_besak, img1B = R.drawable.img_glamping, like1 = "👍 24",
-            inisial2 = "AS", nama2 = "Andi Saputra", waktu2 = "1 minggu yang lalu", isi2 = "Camping di puncak Bukit Besak menawarkan panorama lautan awan yang memanjakan mata.", like2 = "👍 18"
+            ulasanList = listOf(
+                ReviewItem("RK", "Rian Kurniawan", "2 hari yang lalu", "Pengalaman pertama camping di Bukit Besak yang tidak terlupakan. Suasananya sangat tenang, cocok untuk melepas penat dari keramaian kota. Penduduk lokal di sekitar juga sangat ramah dan membantu para pendaki.", listOf(R.drawable.img_bukit_besak, R.drawable.img_glamping), "👍 24"),
+                ReviewItem("MS", "Maya Sari", "1 minggu yang lalu", "Tempatnya sangat asri dan bersih. Jalur pendakian sudah tertata dengan cukup baik. Udara di atas sangat segar dan dingin, jadi jangan lupa bawa jaket tebal. Pemandangan ke arah Gunung Dempo dari sini juga sangat cantik.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_hero_section), "👍 24")
+            )
         )
 
         pasangTombolWhatsApp()
     }
 
     // ==========================================
-    // 3. DANAU SHUJI (Figma node-id=588-3263)
+    // 3. DANAU SHUJI (Figma node-id=1261-1888)
     // ==========================================
     private fun tampilkanDanauShuji() {
         findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_danau_shuji)
@@ -203,37 +218,39 @@ class DetailWisataActivity : AppCompatActivity() {
             rating = "★ 4.7 (1k Review)",
             judul = "Danau Shuji",
             lokasi = "📍 Muara Enim, Sumatera Selatan",
-            jam = "🕒 Setiap hari : 08.00 - 17.00",
-            harga = "🎟️ 5rb",
+            jam = "🕒 Setiap hari : sekitar pukul 08.00 - 17.00",
+            harga = "🎟️ 10rb",
             deskripsi = "Wisata buatan yang cukup populer. Danau ini menawarkan suasana tenang dengan pemandangan air yang luas, dikelilingi oleh pepohonan hijau dan udara sejuk.",
-            infoKiri = "⛵ Penyeberangan\nMenggunakan perahu kayu",
-            infoKanan = "📸 Saung Apung\nSpot santai dan foto keluarga",
-            tips = "Dianjurkan datang pada sore hari menjelang matahari terbenam agar cuaca tidak terlalu terik dan pemandangan danau terlihat lebih eksotis."
+            infoKiri = "⛵ Akses Penyeberangan\nMenuju pulau/saung tengah danau",
+            infoKanan = "📸 Spot Foto Ekstrem\nWahana sepeda terbang di atas danau",
+            tips = "Disarankan datang pada sore hari menjelang matahari terbenam agar cuaca di tengah sungai Musi tidak terlalu terik dan pemandangan kota Palembang terlihat lebih indah"
         )
 
         isiPenginapan(
             nama1 = "Resort Bukit Barisan", lokasi1 = "📍 Penyangdingan, Tj. Agung", kamar1 = "7 Kamar, 2-8 Orang", img1 = R.drawable.img_glamping,
-            nama2 = "Hotel Griya Sintesa", lokasi2 = "📍 Pusat Kota Muara Enim", kamar2 = "15 Kamar", img2 = R.drawable.img_villa
+            nama2 = "Hotel Griya Sintesa Enim", lokasi2 = "📍 Pusat Kota Muara Enim", kamar2 = "15 Kamar", img2 = R.drawable.img_villa
         )
 
         isiWahana(
             judulSection = "🚣 Wahana di Sekitar Danau Shuji",
-            nama1 = "Sewa Perahu", desc1 = "Jelajahi danau tenang dengan perahu tradisional", img1 = R.drawable.img_danau_shuji,
-            nama2 = "Saung Apung", img2 = R.drawable.img_taman_bunga,
-            nama3 = "Spot Foto Kayu", img3 = R.drawable.img_kampung_warna
+            nama1 = "Sepeda Apung", desc1 = "Penyewaan perahu bebek dan wahana air modern untuk menjelajahi danau", img1 = R.drawable.img_danau_shuji,
+            nama2 = "Saung", img2 = R.drawable.img_taman_bunga,
+            nama3 = "Perahu", img3 = R.drawable.img_kampung_warna
         )
 
-        isiUlasan(
+        isiUlasanList(
             ratingUlasan = "★ 4.6 (124)", skorBesar = "4.6", totalLabel = "124 ULASAN",
-            inisial1 = "AS", nama1 = "Andi Saputra", waktu1 = "2 hari yang lalu", isi1 = "Tempatnya sangat asri dan menenangkan. Saya sangat menikmati waktu bersantai di saung sambil melihat pemandangan danau yang luas.", img1A = R.drawable.img_danau_shuji, img1B = R.drawable.img_glamping, like1 = "👍 24",
-            inisial2 = "DL", nama2 = "Dewi Lestari", waktu2 = "1 minggu yang lalu", isi2 = "Pemandangan sunset di Danau Shuji luar biasa indah. Udaranya segar dan areanya cukup bersih.", like2 = "👍 14"
+            ulasanList = listOf(
+                ReviewItem("AS", "Andi Saputra", "2 hari yang lalu", "Tempatnya sangat asri dan menenangkan. Saya sangat menikmati waktu bersantai di saung sambil melihat pemandangan danau yang luas. Fasilitas perahu kecilnya juga sangat seru untuk dicoba bersama keluarga. Sangat direkomendasikan untuk liburan akhir pekan!", listOf(R.drawable.img_danau_shuji, R.drawable.img_glamping), "👍 24"),
+                ReviewItem("DL", "Dewi Lestari", "1 minggu yang lalu", "Pemandangan sunset di Danau Shuji luar biasa indah. Udaranya segar dan areanya cukup bersih. Hanya saja antrean untuk sewa perahu agak panjang di hari libur. Saran saya datang lebih pagi agar bisa menikmati semua fasilitas tanpa terburu-buru.", listOf(R.drawable.img_danau_shuji, R.drawable.img_taman_bunga), "👍 24")
+            )
         )
 
         pasangTombolWhatsApp()
     }
 
     // ==========================================
-    // 4. GUNUNG DEMPO (Figma node-id=366-331)
+    // 4. GUNUNG DEMPO (Figma node-id=1186-2719)
     // ==========================================
     private fun tampilkanGunungDempo() {
         findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_gunung_dempo)
@@ -262,10 +279,13 @@ class DetailWisataActivity : AppCompatActivity() {
             nama3 = "Outbound", img3 = R.drawable.carousel_kebun_teh
         )
 
-        isiUlasan(
-            ratingUlasan = "★ 4.9 (124)", skorBesar = "4.9", totalLabel = "124 ULASAN",
-            inisial1 = "DM", nama1 = "Dedi Mulyadi", waktu1 = "2 minggu lalu", isi1 = "Mendaki disini sangat amat menyenangkan!!! Pemandangan kawah Gunung Dempo sangat memesona.", img1A = R.drawable.img_gunung_dempo, img1B = R.drawable.img_glamping, like1 = "👍 32",
-            inisial2 = "RP", nama2 = "Rian Pratama", waktu2 = "1 bulan lalu", isi2 = "Perkebunan teh di kaki gunung dan jalur pendakiannya sangat terawat dan menantang.", like2 = "👍 20"
+        isiUlasanList(
+            ratingUlasan = "★ 4.8 (124)", skorBesar = "4.8", totalLabel = "124 ULASAN",
+            ulasanList = listOf(
+                ReviewItem("AP", "Andi Pratama", "2 hari yang lalu", "Pemandangannya luar biasa, sangat worth it! Jalur pendakian cukup terawat dan cuacanya sangat mendukung saat saya di puncak.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_glamping), "👍 12"),
+                ReviewItem("SA", "Siti Aminah", "1 minggu yang lalu", "Jalannya menantang tapi seru. Sangat disarankan untuk mendaki di pagi hari supaya tidak terlalu terik. Persiapkan fisik dengan baik ya!", emptyList(), "👍 12"),
+                ReviewItem("RD", "Rizky Darmawan", "2 minggu yang lalu", "Salah satu gunung favorit di Sumatera Selatan. Puncak Dempo selalu memberikan ketenangan tersendiri.", listOf(R.drawable.img_gunung_dempo), "👍 38")
+            )
         )
 
         pasangTombolWhatsApp()
@@ -301,91 +321,97 @@ class DetailWisataActivity : AppCompatActivity() {
             nama3 = "Legenda Cinta", img3 = R.drawable.img_taman_kurma
         )
 
-        isiUlasan(
+        isiUlasanList(
             ratingUlasan = "★ 4.5 (98)", skorBesar = "4.5", totalLabel = "98 ULASAN",
-            inisial1 = "HK", nama1 = "Hendra Kurniawan", waktu1 = "3 hari yang lalu", isi1 = "Pagoda 9 lantainya sangat megah, cocok untuk wisata sejarah dan budaya di Palembang.", img1A = R.drawable.img_pulau_kemaro, img1B = R.drawable.img_museum_sriwijaya, like1 = "👍 21",
-            inisial2 = "MS", nama2 = "Maya Sari", waktu2 = "2 minggu lalu", isi2 = "Sensasi naik perahu ketek menyusuri Sungai Musi menuju pulau sangat menyenangkan.", like2 = "👍 12"
+            ulasanList = listOf(
+                ReviewItem("HK", "Hendra Kurniawan", "3 hari yang lalu", "Pagoda 9 lantainya sangat megah, cocok untuk wisata sejarah dan budaya di Palembang.", listOf(R.drawable.img_pulau_kemaro, R.drawable.img_museum_sriwijaya), "👍 21"),
+                ReviewItem("MS", "Maya Sari", "2 minggu lalu", "Sensasi naik perahu ketek menyusuri Sungai Musi menuju pulau sangat menyenangkan.", emptyList(), "👍 12")
+            )
         )
 
         pasangTombolWhatsApp()
     }
 
     // ==========================================
-    // 6. CURUP MAUNG
+    // 6. CURUP MAUNG (Figma node-id=1263-3170)
     // ==========================================
     private fun tampilkanCurupMaung() {
         findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_curup_maung)
 
         isiInformasi(
-            rating = "★ 4.7 (950 Review)",
+            rating = "★ 4.9 (1.2k Review)",
             judul = "Curup Maung",
-            lokasi = "📍 Desa Rinduhati, Gumay Ulu, Lahat",
-            jam = "🕒 Setiap hari : 08.00 - 17.00",
-            harga = "🎟️ Rp10.000",
-            deskripsi = "Curup Maung merupakan destinasi wisata air terjun yang terletak di Kabupaten Lahat, Sumatera Selatan. Air terjun ini memiliki ketinggian sekitar 80 meter dengan aliran air yang jernih dan pemandangan dinding tebing hijau yang asri.",
-            infoKiri = "💧 Wisata Alam\nAir terjun 80 meter",
-            infoKanan = "🌿 Tebing Hijau\nPemandangan dinding air",
-            tips = "Gunakan alas kaki yang nyaman dan tidak licin ketika menuju area air terjun. Berhati-hatilah saat berjalan di sekitar bebatuan basah."
+            lokasi = "📍 Lahat, Sumatera Selatan",
+            jam = "🕒 Setiap hari : 24 jam",
+            harga = "🎟️ 10rb",
+            deskripsi = "Curup Maung adalah air terjun setinggi 80 meter di Desa Rinduhati, Lahat, Sumatera Selatan yang dikelilingi hutan hijau nan asri dan menenangkan. Berjarak sekitar 25 km (45–70 menit berkendara) dari pusat kota Lahat dan dilanjutkan berjalan kaki 30 menit",
+            infoKiri = "💧 Air Terjun Bertingkat Tinggi\nKetinggian sekitar 80m di tengah hutan rindang",
+            infoKanan = "🥾 Akses Jalan Berjalan\nPengunjung perlu jalan kaki untuk sampai.",
+            tips = "Dianjurkan datang saat cuaca cerah dan memakai alas kaki anti-selip karena jalur jalan kaki menuju air terjun cukup lembap dan licin."
         )
 
         isiPenginapan(
-            nama1 = "Hotel Santika Lahat", lokasi1 = "📍 Jl. Lubuk Beringin 138", kamar1 = "20 Kamar", img1 = R.drawable.img_glamping,
-            nama2 = "Grand Zuri Lahat", lokasi2 = "📍 Jl. Lingkar Luar Lahat", kamar2 = "15 Kamar", img2 = R.drawable.img_villa
+            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Desa Kuta Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
+            nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_villa
         )
 
         isiWahana(
-            judulSection = "💧 Daya Tarik Curup Maung",
-            nama1 = "Air Terjun 80m", desc1 = "Aliran air terjun melebar di tebing hijau indah", img1 = R.drawable.img_curup_maung,
-            nama2 = "Kolam Alami", img2 = R.drawable.img_danau_ranau,
-            nama3 = "Spot Foto Tebing", img3 = R.drawable.img_bukit_serelo
+            judulSection = "💧 Wahana di Sekitar Curup Maung",
+            nama1 = "Rafting", desc1 = "Arung jeram di sungai deras sekitar air terjun", img1 = R.drawable.img_curup_maung,
+            nama2 = "Canyoning", img2 = R.drawable.img_danau_ranau,
+            nama3 = "Jembatan Gantung", img3 = R.drawable.img_bukit_serelo
         )
 
-        isiUlasan(
-            ratingUlasan = "★ 4.7 (88)", skorBesar = "4.7", totalLabel = "88 ULASAN",
-            inisial1 = "FN", nama1 = "Fajar Nugraha", waktu1 = "4 hari yang lalu", isi1 = "Air terjun paling cantik di Sumsel, tebing dan tirai airnya sungguh eksotis!", img1A = R.drawable.img_curup_maung, img1B = R.drawable.img_bukit_serelo, like1 = "👍 19",
-            inisial2 = "LM", nama2 = "Lina Marlina", waktu2 = "1 minggu lalu", isi2 = "Perjalanan trekking terbayar tuntas saat melihat keindahan Curup Maung.", like2 = "👍 11"
+        isiUlasanList(
+            ratingUlasan = "★ 4.7 (124)", skorBesar = "4.7", totalLabel = "124 ULASAN",
+            ulasanList = listOf(
+                ReviewItem("SS", "Susi Susanti", "2 hari yang lalu", "Curup Maung benar-benar mahakarya alam yang luar biasa. Pemandangan air terjun yang lebar dengan tirai airnya sungguh memanjakan mata, ditambah lagi suasana perkebunan teh yang hijau di sepanjang perjalanan menuju lokasi. Udaranya sangat segar dan dingin, membuat pikiran langsung tenang seketika sampai di sini.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), "👍 24"),
+                ReviewItem("SA", "Siti Aminah", "1 minggu yang lalu", "Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga. Jalur tracking-nya cukup menantang namun terbayar lunas saat melihat keindahan air terjun yang dikelilingi tebing hijau.", emptyList(), "👍 24")
+            )
         )
 
         pasangTombolWhatsApp()
     }
 
     // ==========================================
-    // 7. DANAU RANAU
+    // 7. DANAU RANAU (Figma node-id=1263-3516)
     // ==========================================
     private fun tampilkanDanauRanau() {
         findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_danau_ranau)
 
         isiInformasi(
-            rating = "★ 4.8 (1.1k Review)",
+            rating = "★ 4.9 (1.2k Review)",
             judul = "Danau Ranau",
             lokasi = "📍 OKU Selatan, Sumatera Selatan",
             jam = "🕒 Setiap hari : 24 jam",
-            harga = "🎟️ Rp10.000",
+            harga = "🎟️ 10rb",
             deskripsi = "Danau Ranau adalah danau terbesar kedua di Sumatera dengan latar belakang pemandangan indah Gunung Seminung dan pulau Marisa di tengahnya.",
-            infoKiri = "♨️ Air Panas Alami\nPemandian kaki gunung",
-            infoKanan = "🏝️ Pulau Marisa\nPulau di tengah danau",
-            tips = "Sangat disarankan mencoba pemandian air panas alami dan mencicipi ikan nila segar khas Danau Ranau."
+            infoKiri = "Scan QR Code\nDi gerbang masuk",
+            infoKanan = "Non-refundable\nSetelah tiket ditukar",
+            tips = "Dianjurkan menyewa perahu motor atau jetski di pagi hari saat ombak danau tenang untuk menyeberang ke Pulau Marisa dan pemandian air panas kaki Gunung Seminung."
         )
 
         isiPenginapan(
-            nama1 = "Wisma Pusri Danau Ranau", lokasi1 = "📍 Bandar Agung, OKU Selatan", kamar1 = "10 Kamar", img1 = R.drawable.img_glamping,
-            nama2 = "Villa Gunung Seminung", lokasi2 = "📍 Kec. Banding Agung", kamar2 = "8 Kamar", img2 = R.drawable.img_villa
+            nama1 = "Homestay Athallah", lokasi1 = "📍 Desa Surabaya Timur", kamar1 = "2 Rumah", img1 = R.drawable.img_glamping,
+            nama2 = "Wisma Pusri", lokasi2 = "📍 Sukamarga", kamar2 = "6 Kamar", img2 = R.drawable.img_villa
         )
 
         isiWahana(
-            judulSection = "⛵ Wahana di Sekitar Danau Ranau",
-            nama1 = "Perahu Keliling", desc1 = "Wisata menyeberang menuju Pulau Marisa & Pemandian Air Panas", img1 = R.drawable.img_danau_ranau,
-            nama2 = "Air Panas Alami", img2 = R.drawable.img_danau_shuji,
-            nama3 = "Kuliner Nila Bakar", img3 = R.drawable.img_pempek_kuliner
+            judulSection = "🛟 Wahana di Sekitar Danau Ranau",
+            nama1 = "JetSki", desc1 = "Cara yang menarik menikmati pemandangan Danau Ranau dan mencapai Bidadari Beach", img1 = R.drawable.img_danau_ranau,
+            nama2 = "Waterfall", img2 = R.drawable.img_danau_shuji,
+            nama3 = "Banana Boat", img3 = R.drawable.img_pempek_kuliner
         )
 
-        isiUlasan(
-            ratingUlasan = "★ 4.8 (110)", skorBesar = "4.8", totalLabel = "110 ULASAN",
-            inisial1 = "AR", nama1 = "Ahmad Rizki", waktu1 = "5 hari yang lalu", isi1 = "Pemandangan Danau Ranau berlatar Gunung Seminung luar biasa memanjakan mata.", img1A = R.drawable.img_danau_ranau, img1B = R.drawable.img_glamping, like1 = "👍 27",
-            inisial2 = "BP", nama2 = "Bella Puspita", waktu2 = "2 minggu lalu", isi2 = "Suasana danau sangat segar dan tenang, pas banget untuk liburan keluarga.", like2 = "👍 16"
+        isiUlasanList(
+            ratingUlasan = "★ 4.9 (124)", skorBesar = "4.9", totalLabel = "124 ULASAN",
+            ulasanList = listOf(
+                ReviewItem("SA", "Sarah Alamsyah", "2 hari yang lalu", "Gila sih, pengalaman ke Danau Ranau kemarin bener-bener seru banget! Pas lihat matahari terbit di sana dengan latar Gunung Seminung, rasanya tenang banget nggak ada obat. Fasilitasnya juga terjaga dan bersih, wajib banget ke sini pas pagi-pagi buta kalau mau dapet momen terbaiknya!", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping, R.drawable.img_gunung_dempo), "👍 24"),
+                ReviewItem("RD", "Rian Dewangga", "1 minggu yang lalu", "Seru banget buat wisata keluarga! Tapi saran aku, kalau bisa datang lebih awal karena antrean di dermaga sering panjang, meski sudah booking online. Jangan lupa bawa topi atau payung ya, karena cuaca di pinggir danau lumayan terik pas siang hari. Worth it banget kok buat liburan bareng anak-anak", emptyList(), "👍 24")
+            )
         )
 
-        pasangTombolWhatsApp()
+        pasangTombolWhatsApp("6285383582585", "6282373307229")
     }
 
     // ==========================================
@@ -418,13 +444,56 @@ class DetailWisataActivity : AppCompatActivity() {
             nama3 = "Spot Camping", img3 = R.drawable.img_glamping
         )
 
-        isiUlasan(
+        isiUlasanList(
             ratingUlasan = "★ 4.6 (75)", skorBesar = "4.6", totalLabel = "75 ULASAN",
-            inisial1 = "YP", nama1 = "Yudi Pratama", waktu1 = "1 minggu yang lalu", isi1 = "Bentuk puncaknya sangat unik dan ikonik. Pemandangan dari bawah pun sudah sangat menakjubkan.", img1A = R.drawable.img_bukit_serelo, img1B = R.drawable.img_glamping, like1 = "👍 14",
-            inisial2 = "SP", nama2 = "Siska Putri", waktu2 = "3 minggu lalu", isi2 = "Spot foto dengan latar Bukit Telunjuk sangat bagus dan instagramable.", like2 = "👍 10"
+            ulasanList = listOf(
+                ReviewItem("YP", "Yudi Pratama", "1 minggu yang lalu", "Bentuk puncaknya sangat unik dan ikonik. Pemandangan dari bawah pun sudah sangat menakjubkan.", listOf(R.drawable.img_bukit_serelo, R.drawable.img_glamping), "👍 14"),
+                ReviewItem("SP", "Siska Putri", "3 minggu lalu", "Spot foto dengan latar Bukit Telunjuk sangat bagus dan instagramable.", emptyList(), "👍 10")
+            )
         )
 
         pasangTombolWhatsApp()
+    }
+
+    // ==========================================
+    // 9. TAMAN NASIONAL SEMBILANG (Figma node-id=1270-821)
+    // ==========================================
+    private fun tampilkanTamanNasionalSembilang() {
+        findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_danau_shuji)
+
+        isiInformasi(
+            rating = "★ 4.9 (1.2k Review)",
+            judul = "Taman Nasional Sembilang",
+            lokasi = "📍 Banyuasin, Sumatera Selatan",
+            jam = "🕒 Setiap hari : 24 jam",
+            harga = "🎟️ 15rb",
+            deskripsi = "Taman Nasional Berbak dan Sembilang adalah kawasan konservasi pesisir, rawa, dan hutan mangrove yang membentang di wilayah Jambi dan Sumatera Selatan, dikenal dengan keanekaragaman hayati serta habitat burung pesisir dan migran.",
+            infoKiri = "Tiket PNBP\nBayar di lokasi / balai",
+            infoKanan = "Zona Konservasi\nPatuhi aturan kawasan",
+            tips = "Dianjurkan berangkat pada pagi hari saat air pasang bersahabat untuk menyusuri hutan mangrove dengan perahu dan mengamati kawanan burung migran dengan nyaman."
+        )
+
+        isiPenginapan(
+            nama1 = "Penginapan Syarina", lokasi1 = "📍 Banyuasin, Sumatera Selatan", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
+            nama2 = "Pavilion Hotel", lokasi2 = "📍 Sekayu", kamar2 = "10 Kamar", img2 = R.drawable.img_villa
+        )
+
+        isiWahana(
+            judulSection = "🌿 Wahana di Sekitar Taman Nasional Sembilang",
+            nama1 = "Perahu Kanal Mangrove", desc1 = "Menyusuri lorong mangrove alami dengan perahu", img1 = R.drawable.img_danau_shuji,
+            nama2 = "Boardwalk", img2 = R.drawable.img_taman_bunga,
+            nama3 = "Birdwatching", img3 = R.drawable.img_pulau_kemaro
+        )
+
+        isiUlasanList(
+            ratingUlasan = "★ 4.9 (124)", skorBesar = "4.9", totalLabel = "124 ULASAN",
+            ulasanList = listOf(
+                ReviewItem("RP", "Raka Pratama", "2 hari yang lalu", "Tenang banget suasananya pas menyusuri hutan mangrove pagi hari, apalagi kalau beruntung lihat burung-burung terbang di atas rawa.", listOf(R.drawable.img_danau_shuji, R.drawable.img_glamping), "👍 24"),
+                ReviewItem("BS", "Basuki", "1 minggu yang lalu", "Pengalaman susur perahu ke area pesisirnya berkesan banget, paling pas datang pagi biar udara masih adem dan cahaya fotonya dapet.", emptyList(), "👍 24")
+            )
+        )
+
+        pasangTombolWhatsApp("6282373307229", "6282371846669")
     }
 
     // ==========================================
@@ -491,41 +560,104 @@ class DetailWisataActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvJudulWahana3).text = nama3
     }
 
-    private fun isiUlasan(
-        ratingUlasan: String, skorBesar: String, totalLabel: String,
-        inisial1: String, nama1: String, waktu1: String, isi1: String, img1A: Int, img1B: Int, like1: String,
-        inisial2: String, nama2: String, waktu2: String, isi2: String, like2: String
+    private fun isiUlasanList(
+        ratingUlasan: String,
+        skorBesar: String,
+        totalLabel: String,
+        ulasanList: List<ReviewItem>
     ) {
         findViewById<TextView>(R.id.tvRatingUlasan).text = ratingUlasan
         findViewById<TextView>(R.id.tvSkorBesar).text = skorBesar
         findViewById<TextView>(R.id.tvTotalUlasanLabel).text = totalLabel
 
-        findViewById<TextView>(R.id.tvInisialUlasan).text = inisial1
-        findViewById<TextView>(R.id.tvNamaUlasan).text = nama1
-        findViewById<TextView>(R.id.tvWaktuUlasan).text = waktu1
-        findViewById<TextView>(R.id.tvIsiUlasan).text = isi1
-        findViewById<ImageView>(R.id.imgFotoUlasan1A).setImageResource(img1A)
-        findViewById<ImageView>(R.id.imgFotoUlasan1B).setImageResource(img1B)
-        findViewById<TextView>(R.id.tvLikeUlasan1).text = like1
+        val card1 = findViewById<View>(R.id.cardUlasanUtama)
+        val card2 = findViewById<View>(R.id.cardUlasanKedua)
+        val card3 = findViewById<View>(R.id.cardUlasanKetiga)
 
-        findViewById<TextView>(R.id.tvInisialUlasan2).text = inisial2
-        findViewById<TextView>(R.id.tvNamaUlasan2).text = nama2
-        findViewById<TextView>(R.id.tvWaktuUlasan2).text = waktu2
-        findViewById<TextView>(R.id.tvIsiUlasan2).text = isi2
-        findViewById<TextView>(R.id.tvLikeUlasan2).text = like2
+        fun setupCard(
+            cardView: View?,
+            tvInisialId: Int, tvNamaId: Int, tvWaktuId: Int, tvIsiId: Int,
+            layoutFotoId: Int, imgFotoAId: Int, imgFotoBId: Int, tvLikeId: Int,
+            item: ReviewItem?
+        ) {
+            if (cardView == null) return
+            if (item == null) {
+                cardView.visibility = View.GONE
+                return
+            }
+            cardView.visibility = View.VISIBLE
+            cardView.findViewById<TextView>(tvInisialId)?.text = item.inisial
+            cardView.findViewById<TextView>(tvNamaId)?.text = item.nama
+            cardView.findViewById<TextView>(tvWaktuId)?.text = item.waktu
+            cardView.findViewById<TextView>(tvIsiId)?.text = item.isi
+            cardView.findViewById<TextView>(tvLikeId)?.text = item.like
 
-        findViewById<TextView>(R.id.tvLihatSemuaUlasan).setOnClickListener {
-            Toast.makeText(this, "Menampilkan semua ulasan...", Toast.LENGTH_SHORT).show()
+            val layoutFoto = cardView.findViewById<View>(layoutFotoId)
+            val imgA = cardView.findViewById<ImageView>(imgFotoAId)
+            val imgB = cardView.findViewById<ImageView>(imgFotoBId)
+
+            when {
+                item.photos.isEmpty() -> {
+                    layoutFoto?.visibility = View.GONE
+                }
+                item.photos.size == 1 -> {
+                    layoutFoto?.visibility = View.VISIBLE
+                    imgA?.visibility = View.VISIBLE
+                    imgA?.setImageResource(item.photos[0])
+                    imgB?.visibility = View.GONE
+                }
+                else -> {
+                    layoutFoto?.visibility = View.VISIBLE
+                    imgA?.visibility = View.VISIBLE
+                    imgA?.setImageResource(item.photos[0])
+                    imgB?.visibility = View.VISIBLE
+                    imgB?.setImageResource(item.photos[1])
+                }
+            }
         }
+
+        setupCard(
+            card1,
+            R.id.tvInisialUlasan, R.id.tvNamaUlasan, R.id.tvWaktuUlasan, R.id.tvIsiUlasan,
+            R.id.layoutFotoUlasan1, R.id.imgFotoUlasan1A, R.id.imgFotoUlasan1B, R.id.tvLikeUlasan1,
+            ulasanList.getOrNull(0)
+        )
+        setupCard(
+            card2,
+            R.id.tvInisialUlasan2, R.id.tvNamaUlasan2, R.id.tvWaktuUlasan2, R.id.tvIsiUlasan2,
+            R.id.layoutFotoUlasan2, R.id.imgFotoUlasan2A, R.id.imgFotoUlasan2B, R.id.tvLikeUlasan2,
+            ulasanList.getOrNull(1)
+        )
+        setupCard(
+            card3,
+            R.id.tvInisialUlasan3, R.id.tvNamaUlasan3, R.id.tvWaktuUlasan3, R.id.tvIsiUlasan3,
+            R.id.layoutFotoUlasan3, R.id.imgFotoUlasan3A, R.id.imgFotoUlasan3B, R.id.tvLikeUlasan3,
+            ulasanList.getOrNull(2)
+        )
+
+        val bukaDetailUlasan = View.OnClickListener {
+            val intent = Intent(this, DetailUlasanActivity::class.java)
+            intent.putExtra("WISATA_ID", wisataId)
+            intent.putExtra("EXTRA_WISATA_NAMA", findViewById<TextView>(R.id.tvJudulWisata)?.text?.toString() ?: "")
+            startActivity(intent)
+        }
+
+        findViewById<TextView>(R.id.tvLihatSemuaUlasan)?.setOnClickListener(bukaDetailUlasan)
+        card1?.setOnClickListener(bukaDetailUlasan)
+        card2?.setOnClickListener(bukaDetailUlasan)
+        card3?.setOnClickListener(bukaDetailUlasan)
     }
 
-    private fun pasangTombolWhatsApp() {
+    private fun pasangTombolWhatsApp(
+        phone1: String = "6283891501965",
+        phone2: String = "6283891501965"
+    ) {
         findViewById<Button>(R.id.btnHubungiGlamping)?.setOnClickListener {
-            bukaWhatsApp("6283891501965", "Halo, saya ingin bertanya ketersediaan kamar di penginapan ini.")
+            bukaWhatsApp(phone1, "Halo, saya ingin bertanya ketersediaan kamar di penginapan ini.")
         }
 
         findViewById<Button>(R.id.btnHubungiVilla)?.setOnClickListener {
-            bukaWhatsApp("6283891501965", "Halo, saya ingin bertanya ketersediaan kamar di penginapan ini.")
+            bukaWhatsApp(phone2, "Halo, saya ingin bertanya ketersediaan kamar di penginapan ini.")
         }
     }
 

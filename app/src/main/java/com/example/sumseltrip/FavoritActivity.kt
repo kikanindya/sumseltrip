@@ -15,12 +15,13 @@ class FavoritActivity : BaseActivity() {
     private val masterDestinasiList = listOf(
         DestinasiModel("gunung_dempo", "Kawah Gunung Dempo", "📍 Kota Pagar Alam", "★ 4.9", "DESTINASI POPULER", R.drawable.img_gunung_dempo),
         DestinasiModel("bukit_serelo", "Bukit Serelo", "📍 Kabupaten Lahat", "★ 4.6", "WISATA ALAM", R.drawable.img_bukit_serelo),
-        DestinasiModel("danau_ranau", "Danau Ranau", "📍 Kabupaten OKU Selatan", "★ 4.8", "DANAU & PEGUNUNGAN", R.drawable.img_danau_ranau),
+        DestinasiModel("danau_ranau", "Danau Ranau", "📍 Kabupaten OKU Selatan", "★ 4.9", "DANAU & PEGUNUNGAN", R.drawable.img_danau_ranau),
         DestinasiModel("danau_shuji", "Danau Shuji", "📍 Muara Enim", "★ 4.7", "WISATA AIR", R.drawable.img_danau_shuji),
         DestinasiModel("pulau_kemaro", "Pulau Kemaro", "📍 Kota Palembang", "★ 4.5", "SEJARAH & BUDAYA", R.drawable.img_pulau_kemaro),
         DestinasiModel("bukit_besak", "Bukit Besak", "📍 Kabupaten Lahat", "★ 4.9", "WISATA ALAM", R.drawable.img_bukit_besak),
         DestinasiModel("kebun_teh", "Kebun Teh", "📍 Kota Pagar Alam", "★ 4.9", "DESTINASI POPULER", R.drawable.img_gunung_dempo),
-        DestinasiModel("curup_maung", "Curup Maung", "📍 Kabupaten Lahat", "★ 4.7", "AIR TERJUN", R.drawable.img_curup_maung)
+        DestinasiModel("curup_maung", "Curup Maung", "📍 Kabupaten Lahat", "★ 4.7", "AIR TERJUN", R.drawable.img_curup_maung),
+        DestinasiModel("taman_nasional_sembilang", "Taman Nasional Sembilang", "📍 Banyuasin, Sumatera Selatan", "★ 4.9", "WISATA ALAM", R.drawable.img_danau_shuji)
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -954,6 +954,7 @@
 
                         <!-- Foto Lampiran Ulasan 1 -->
                         <LinearLayout
+                            android:id="@+id/layoutFotoUlasan1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
@@ -1081,6 +1082,32 @@
                             android:textColor="#334155"
                             android:textSize="12sp" />
 
+                        <!-- Foto Lampiran Ulasan 2 -->
+                        <LinearLayout
+                            android:id="@+id/layoutFotoUlasan2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan2A"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:layout_marginEnd="8dp"
+                                android:contentDescription="Foto Ulasan 2A"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_gunung_dempo" />
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan2B"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:contentDescription="Foto Ulasan 2B"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_glamping" />
+                        </LinearLayout>
+
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -1098,6 +1125,136 @@
 
                             <TextView
                                 android:id="@+id/tvBalasUlasan2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="16dp"
+                                android:text="💬 Balas"
+                                android:textColor="#64748B"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- KARTU ULASAN 3 -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardUlasanKetiga"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/bg_card"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvInisialUlasan3"
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:background="#DBEAFE"
+                                android:gravity="center"
+                                android:text="RD"
+                                android:textColor="#0F172A"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvNamaUlasan3"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Rizky Darmawan"
+                                    android:textColor="#0F172A"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="★★★★★"
+                                    android:textColor="#FACC15"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvWaktuUlasan3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="2 minggu yang lalu"
+                                android:textColor="#94A3B8"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvIsiUlasan3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Salah satu gunung favorit di Sumatera Selatan."
+                            android:textColor="#334155"
+                            android:textSize="12sp" />
+
+                        <!-- Foto Lampiran Ulasan 3 -->
+                        <LinearLayout
+                            android:id="@+id/layoutFotoUlasan3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan3A"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:layout_marginEnd="8dp"
+                                android:contentDescription="Foto Ulasan 3A"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_gunung_dempo" />
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan3B"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:contentDescription="Foto Ulasan 3B"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_glamping" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvLikeUlasan3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="👍 38"
+                                android:textColor="#64748B"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvBalasUlasan3"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="16dp"

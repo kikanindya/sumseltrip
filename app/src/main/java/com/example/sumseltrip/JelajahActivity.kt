@@ -2,6 +2,7 @@ package com.example.sumseltrip
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
@@ -48,19 +49,27 @@ class JelajahActivity : BaseActivity() {
         }
 
         // ==========================================
-        // 1B. NAVIGASI CHIP RIWAYAT TERAKHIR
+        // 1B. NAVIGASI CHIP RIWAYAT TERAKHIR -> HASIL PENCARIAN
         // ==========================================
 
+        findViewById<android.view.View>(R.id.chipJembatanAmpera)?.setOnClickListener {
+            bukaHasilPencarian("Jembatan Ampera")
+        }
+
         findViewById<android.view.View>(R.id.chipGunungDempo)?.setOnClickListener {
-            bukaDetailWisata("gunung_dempo")
+            bukaHasilPencarian("Gunung Dempo")
+        }
+
+        findViewById<android.view.View>(R.id.chipKutoBesak)?.setOnClickListener {
+            bukaHasilPencarian("Kuto Besak")
         }
 
         findViewById<android.view.View>(R.id.chipDanauRanau)?.setOnClickListener {
-            bukaDetailWisata("danau_ranau")
+            bukaHasilPencarian("Danau Ranau")
         }
 
         findViewById<android.view.View>(R.id.chipPulauKemaro)?.setOnClickListener {
-            bukaDetailWisata("pulau_kemaro")
+            bukaHasilPencarian("Pulau Kemaro")
         }
 
         // ==========================================
@@ -70,12 +79,22 @@ class JelajahActivity : BaseActivity() {
         val etPencarian = findViewById<EditText>(R.id.etPencarian)
         val btnIkonCari = findViewById<ImageView>(R.id.btnIkonCari)
 
-        btnIkonCari?.setOnClickListener {
-            val keyword = etPencarian?.text.toString()
+        fun lakukanPencarian() {
+            val keyword = etPencarian?.text?.toString()?.trim() ?: ""
+            bukaHasilPencarian(keyword)
+        }
 
-            val intent = Intent(this, HasilPencarianActivity::class.java)
-            intent.putExtra("EXTRA_KEYWORD", keyword)
-            startActivity(intent)
+        btnIkonCari?.setOnClickListener {
+            lakukanPencarian()
+        }
+
+        etPencarian?.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                lakukanPencarian()
+                true
+            } else {
+                false
+            }
         }
 
         // ==========================================
@@ -83,6 +102,16 @@ class JelajahActivity : BaseActivity() {
         // ==========================================
 
         setupGlobalNavigation(R.id.nav_jelajah)
+    }
+
+    // ==========================================
+    // FUNGSI MEMBUKA HASIL PENCARIAN
+    // ==========================================
+
+    private fun bukaHasilPencarian(keyword: String) {
+        val intent = Intent(this, HasilPencarianActivity::class.java)
+        intent.putExtra("EXTRA_KEYWORD", keyword)
+        startActivity(intent)
     }
 
     // ==========================================

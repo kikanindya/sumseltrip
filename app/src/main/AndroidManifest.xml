@@ -51,6 +51,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".DetailUlasanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".TingkatKeramaianActivity"
             android:exported="false" />
         <activity
