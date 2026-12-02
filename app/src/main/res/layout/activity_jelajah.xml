@@ -298,6 +298,7 @@
 
                 <!-- KARTU TINGGI: Pulau Kemaro -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardPulauKemaro"
                     android:layout_width="0dp"
                     android:layout_height="280dp"
                     android:layout_weight="1"
@@ -364,6 +365,7 @@
 
                     <!-- KARTU KANAN 1: Bukit Besak -->
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/cardBukitBesak"
                         android:layout_width="match_parent"
                         android:layout_height="134dp"
                         app:cardCornerRadius="16dp"
@@ -406,6 +408,7 @@
 
                     <!-- KARTU KANAN 2: Curup Maung -->
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/cardCurupMaung"
                         android:layout_width="match_parent"
                         android:layout_height="134dp"
                         android:layout_marginTop="12dp"
