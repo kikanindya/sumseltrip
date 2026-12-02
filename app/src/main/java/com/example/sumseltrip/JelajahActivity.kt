@@ -48,6 +48,22 @@ class JelajahActivity : BaseActivity() {
         }
 
         // ==========================================
+        // 1B. NAVIGASI CHIP RIWAYAT TERAKHIR
+        // ==========================================
+
+        findViewById<android.view.View>(R.id.chipGunungDempo)?.setOnClickListener {
+            bukaDetailWisata("gunung_dempo")
+        }
+
+        findViewById<android.view.View>(R.id.chipDanauRanau)?.setOnClickListener {
+            bukaDetailWisata("danau_ranau")
+        }
+
+        findViewById<android.view.View>(R.id.chipPulauKemaro)?.setOnClickListener {
+            bukaDetailWisata("pulau_kemaro")
+        }
+
+        // ==========================================
         // 2. KELOLA KLIK PENCARIAN -> HASIL PENCARIAN
         // ==========================================
 

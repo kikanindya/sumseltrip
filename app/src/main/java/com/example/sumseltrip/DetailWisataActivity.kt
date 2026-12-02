@@ -6,11 +6,17 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.toColorInt
+import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class DetailWisataActivity : AppCompatActivity() {
 
@@ -18,19 +24,33 @@ class DetailWisataActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_detail_wisata)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val btnBack = findViewById<View>(R.id.btnBack)
+            val btnFavorite = findViewById<View>(R.id.btnFavorite)
+
+            val density = resources.displayMetrics.density
+            val initialMargin = (20 * density).toInt()
+            (btnBack?.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin = systemBars.top + initialMargin
+            (btnFavorite?.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin = systemBars.top + initialMargin
+
+            insets
+        }
 
         val rawId = intent.getStringExtra("WISATA_ID") ?: intent.getStringExtra("EXTRA_WISATA_NAMA")
         wisataId = normalizeWisataId(rawId)
 
-        findViewById<ImageView>(R.id.btnBack).setOnClickListener {
+        findViewById<ImageView>(R.id.btnBack)?.setOnClickListener {
             finish()
         }
 
         setupFavoriteButton()
         tampilkanDetailWisata()
 
-        findViewById<Button>(R.id.btnKeramaian).setOnClickListener {
+        findViewById<Button>(R.id.btnKeramaian)?.setOnClickListener {
             val intent = Intent(this, TingkatKeramaianActivity::class.java)
             intent.putExtra("WISATA_ID", wisataId)
             startActivity(intent)
@@ -59,11 +79,11 @@ class DetailWisataActivity : AppCompatActivity() {
 
         fun updateFavoriteUI(isFav: Boolean) {
             if (isFav) {
-                ivFavorite.setImageResource(R.drawable.ic_heart_filled)
-                ivFavorite.imageTintList = ColorStateList.valueOf(Color.parseColor("#EF4444"))
+                ivFavorite?.setImageResource(R.drawable.ic_heart_filled)
+                ivFavorite?.imageTintList = ColorStateList.valueOf("#EF4444".toColorInt())
             } else {
-                ivFavorite.setImageResource(R.drawable.ic_heart_outline)
-                ivFavorite.imageTintList = ColorStateList.valueOf(Color.WHITE)
+                ivFavorite?.setImageResource(R.drawable.ic_heart_outline)
+                ivFavorite?.imageTintList = ColorStateList.valueOf(Color.WHITE)
             }
         }
 
@@ -500,11 +520,11 @@ class DetailWisataActivity : AppCompatActivity() {
     }
 
     private fun pasangTombolWhatsApp() {
-        findViewById<Button>(R.id.btnHubungiGlamping).setOnClickListener {
+        findViewById<Button>(R.id.btnHubungiGlamping)?.setOnClickListener {
             bukaWhatsApp("6283891501965", "Halo, saya ingin bertanya ketersediaan kamar di penginapan ini.")
         }
 
-        findViewById<Button>(R.id.btnHubungiVilla).setOnClickListener {
+        findViewById<Button>(R.id.btnHubungiVilla)?.setOnClickListener {
             bukaWhatsApp("6283891501965", "Halo, saya ingin bertanya ketersediaan kamar di penginapan ini.")
         }
     }
@@ -512,9 +532,9 @@ class DetailWisataActivity : AppCompatActivity() {
     private fun bukaWhatsApp(phone: String, message: String) {
         try {
             val url = "https://api.whatsapp.com/send?phone=$phone&text=${Uri.encode(message)}"
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            val intent = Intent(Intent.ACTION_VIEW, url.toUri())
             startActivity(intent)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             Toast.makeText(this, "Tidak dapat membuka WhatsApp", Toast.LENGTH_SHORT).show()
         }
     }
