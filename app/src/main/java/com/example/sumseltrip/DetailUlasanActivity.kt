@@ -63,6 +63,11 @@ class DetailUlasanActivity : AppCompatActivity() {
             "gunung_dempo" -> Pair("4.9", "1.2K ULASAN")
             "danau_ranau" -> Pair("4.9", "124 ULASAN")
             "taman_nasional_sembilang" -> Pair("4.9", "124 ULASAN")
+            "kebun_teh" -> Pair("4.9", "1.2K ULASAN")
+            "bukit_besak" -> Pair("4.8", "1K ULASAN")
+            "danau_shuji" -> Pair("4.6", "1.2K ULASAN")
+            "curup_maung" -> Pair("4.7", "124 ULASAN")
+            "bukit_serelo" -> Pair("4.6", "75 ULASAN")
             else -> Pair("4.8", "500+ ULASAN")
         }
 
@@ -95,9 +100,10 @@ class DetailUlasanActivity : AppCompatActivity() {
                 UlasanModel("SA", "Siti Aminah", "1 minggu yang lalu", 4f, "Jalannya menantang tapi seru. Sangat disarankan untuk mendaki di pagi hari supaya tidak terlalu terik. Persiapkan fisik dengan baik ya!", emptyList(), 12),
                 UlasanModel("RD", "Rizky Darmawan", "2 minggu yang lalu", 5f, "Salah satu gunung favorit di Sumatera Selatan. Puncak Dempo selalu memberikan ketenangan tersendiri.", listOf(R.drawable.img_gunung_dempo), 38),
                 UlasanModel("WK", "Wahyu Kurniawan", "2 minggu yang lalu", 5f, "Pendakian via Kampung 4 / Tugu Rimau benar-benar menguji adrenalin! Jalur akar yang menantang dan terjal bikin kaki pegal, tapi semua terbayar lunas saat sampai puncak. Lautan awan saat sunrise di Gunung Dempo luar biasa magis.", listOf(R.drawable.img_hero_section), 38),
-                UlasanModel("SZ", "Salma Azizah", "2 minggu yang lalu", 5f, "Start dari Tugu Rimau pagi hari, pemandangannya langsung disuguhi hamparan kebun teh hijau sebelum masuk hutan lumut. Jalur akar cukup menguras tenaga, tapi bonus kawah belerang dan lautan awan di atas sana bikin pengen balik lagi.", listOf(R.drawable.img_gunung_dempo, R.drawable.carousel_kebun_teh), 38),
+                UlasanModel("SZ", "Salma Azizah", "2 minggu yang lalu", 5f, "Start dari Tugu Rimau pagi hari, pemandangannya langsung disuguhi hamparan kebun teh hijau sebelum masuk hutan lumut. Jalur akar cukup menguras tenaga, tapi bonus kawah belerang dan lautan awan di atas sana bikin pengen balik lagi", listOf(R.drawable.img_gunung_dempo, R.drawable.carousel_kebun_teh), 38),
                 UlasanModel("DL", "Dewi Lestari", "2 minggu yang lalu", 5f, "Pendakian pertama ke Merapi Dempo! Jalur via Kampung 4 lumayan licin karena sempat gerimis malamnya, jadi sepatu trekking yang bagus sangat membantu. Guide lokal sangat ramah dan sigap membantu di tanjakan akar.", emptyList(), 2),
-                UlasanModel("HK", "Hendra Kusuma", "1 bulan yang lalu", 5f, "Kawah belerang aktifnya sangat memukau, tapi bau belerang cukup menyengat kalau angin sedang berhembus ke arah bibir kawah. Wajib bawa masker atau buff. Secara keseluruhan, gunung terbaik di Sumatera Selatan!", emptyList(), 2)
+                UlasanModel("SA", "Salma Azizah", "1 bulan lalu", 5f, "Nge-camp di Pelataran sebelum summit attack jam 3 pagi. Suhu dingin puncak bikin kopi hangat terasa nikmat banget. Pas matahari muncul di balik lautan awan, rasanya semua lelah langsung hilang!", listOf(R.drawable.img_glamping), 38),
+                UlasanModel("HK", "Hendra Kusuma", "1 bulan yang lalu", 5f, "Kawah belerang aktifnya sangat memukau, tapi bau belerang cukup menyengat kalau angin sedang berhembus ke arah bibir kawah. Wajib bawa masker atau buff. Secara keseluruhan, gunung terbaik di Sumatera Selatan!.", emptyList(), 2)
             )
 
             "danau_ranau" -> listOf(
@@ -110,6 +116,46 @@ class DetailUlasanActivity : AppCompatActivity() {
             "taman_nasional_sembilang" -> listOf(
                 UlasanModel("RP", "Raka Pratama", "2 hari yang lalu", 5f, "Tenang banget suasananya pas menyusuri hutan mangrove pagi hari, apalagi kalau beruntung lihat burung-burung terbang di atas rawa.", listOf(R.drawable.img_danau_shuji, R.drawable.img_glamping), 24),
                 UlasanModel("BS", "Basuki", "1 minggu yang lalu", 4f, "Pengalaman susur perahu ke area pesisirnya berkesan banget, paling pas datang pagi biar udara masih adem dan cahaya fotonya dapet.", emptyList(), 24)
+            )
+
+            "bukit_besak" -> listOf(
+                UlasanModel("RK", "Rian Kurniawan", "2 hari yang lalu", 5f, "Pengalaman pertama camping di Bukit Besak yang tidak terlupakan. Suasananya sangat tenang, cocok untuk melepas penat dari keramaian kota. Penduduk lokal di sekitar juga sangat ramah dan membantu para pendaki.", listOf(R.drawable.img_bukit_besak, R.drawable.img_glamping), 24),
+                UlasanModel("ML", "Maya Liya", "2 hari yang lalu", 5f, "Tempatnya sangat asri dan bersih. Jalur pendakian sudah tertata dengan cukup baik. Udara di atas sangat segar dan dingin, jadi jangan lupa bawa jaket tebal. Pemandangan ke arah Gunung Dempo dari sini juga sangat cantik.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_hero_section), 38),
+                UlasanModel("RP", "Rizky Putra", "2 hari yang lalu", 5f, "Trekking santai sekitar 1,5 jam dari pos bawah, pas pagi bangun langsung disambut lautan kabut di atas awan dan siluet Bukit Serelo di kejauhan. Wajib bawa jaket tebal karena angin malam cukup kencang.", listOf(R.drawable.img_bukit_besak, R.drawable.img_bukit_serelo), 38),
+                UlasanModel("NA", "Nadia Aulia", "3 minggu yang lalu", 5f, "Trekking-nya ramah banget buat pemula! Area camping ground di atas luas dan bersih, banyak spot foto estetik menghadap langsung ke lembah Merapi Selatan. Sunrise-nya juara!", emptyList(), 38),
+                UlasanModel("AH", "Arif Hidayat", "1 bulan yang lalu", 5f, "Spot terbaik di Merapi Selatan buat healing! Parkiran motor dan mobil di bawah aman, warga lokalnya juga ramah-ramah. Pemandangan Bukit Jempol dari atas sini kelihatan megah banget.", emptyList(), 4),
+                UlasanModel("FW", "Fitri Wulandari", "2 hari yang lalu", 5f, "Pertama kali camping bareng teman-teman di Lahat dan langsung jatuh cinta sama Bukit Besak. Malamnya bisa lihat bintang-bintang jelas banget karena minim polusi cahaya.", listOf(R.drawable.img_bukit_besak, R.drawable.img_hero_section), 15),
+                UlasanModel("PA", "Pratama Arhan", "1 bulan yang lalu", 5f, "Pemandangan kabut pagi di atas awan memang luar biasa. Jalur naik dari Desa Tanjung Beringin sudah cukup jelas, ada beberapa warung di pos bawah kalau lupa bawa logistik.", emptyList(), 2)
+            )
+
+            "danau_shuji" -> listOf(
+                UlasanModel("AS", "Andi Saputra", "2 hari yang lalu", 5f, "Tempatnya sangat asri dan menenangkan. Saya sangat menikmati waktu bersantai di saung sambil melihat pemandangan danau yang luas. Fasilitas perahu kecilnya juga sangat seru untuk dicoba bersama keluarga. Sangat direkomendasikan untuk liburan akhir pekan!", listOf(R.drawable.img_danau_shuji, R.drawable.img_glamping), 24),
+                UlasanModel("DL", "Dewi Lestari", "1 minggu yang lalu", 4f, "Pemandangan sunset di Danau Shuji luar biasa indah. Udaranya segar dan areanya cukup bersih. Hanya saja antrean untuk sewa perahu agak panjang di hari libur. Saran saya datang lebih pagi agar bisa menikmati semua fasilitas tanpa terburu-buru.", listOf(R.drawable.img_danau_shuji, R.drawable.img_taman_bunga), 38),
+                UlasanModel("IS", "Ira Syafitri", "1 minggu yang lalu", 4f, "Akses jalan dari Prabumulih atau Palembang sangat mudah. Saung-saung di atas danau sangat nyaman untuk makan siang bersama keluarga besar. Makanan lokal di warung sekitarnya juga enak dan terjangkau.", emptyList(), 0),
+                UlasanModel("TA", "Trian Alvaro", "1 minggu yang lalu", 4f, "Spot foto jembatan kayu dan perahu bebeknya sangat estetik! Sangat cocok untuk anak muda maupun keluarga. Air danaunya jernih dan suasananya sejuk karena banyak pepohonan rindang di sekeliling danau.", listOf(R.drawable.img_danau_shuji), 1),
+                UlasanModel("MA", "Mutia Agustine", "6 bulan yang lalu", 4f, "Nilai historis Danau Shuji yang dulunya peninggalan dapur umum zaman Jepang sangat menarik. Penataannya sekarang modern, bersih, dan fasilitas toilet serta mushola terawat baik.", emptyList(), 0),
+                UlasanModel("SA", "Siti Azizah", "5 bulan yang lalu", 4f, "Tiket masuk sangat terjangkau, suasananya damai bikin hilang penat kerja seminggu. Anak-anak senang sekali bermain air dan naik perahu bebek mengelilingi danau.", listOf(R.drawable.img_danau_shuji), 18),
+                UlasanModel("ML", "Mulyana", "6 bulan yang lalu", 4f, "Salah satu destinasi wisata terbaik di Muara Enim. Warga pengelolanya ramah dan sigap membantu pengunjung saat naik turun perahu. Pasti bakal balik lagi ke sini!", emptyList(), 0)
+            )
+
+            "kebun_teh" -> listOf(
+                UlasanModel("BS", "Budi Santoso", "2 hari yang lalu", 5f, "Udara sejuk sekali dan pemandangan hijau yang sangat indah sejauh mata memandang. Sangat cocok untuk healing bersama keluarga. Jalannya juga sudah cukup bagus untuk diakses kendaraan roda empat.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_glamping), 24),
+                UlasanModel("SR", "Siti Rahma", "1 minggu yang lalu", 4f, "Tempatnya luas banget. Disarankan datang pagi-pagi supaya dapet kabutnya. Fasilitas toilet cukup bersih tapi tempat sampah agak jarang ditemukan.", emptyList(), 24),
+                UlasanModel("AP", "Andi Pratama", "2 minggu yang lalu", 5f, "Pemandangan kebun teh yang luar biasa indah. Udara segar dan sangat menenangkan. Wajib dikunjungi kalau ke Pagar Alam. Fasilitas parkir juga cukup luas dan aman.", emptyList(), 0),
+                UlasanModel("MA", "Maya Anggraini", "3 minggu yang lalu", 4f, "Spot foto Tangga 2001 dan Tugu Rimau jangan sampai dilewatkan! Bisa coba teh hitam khas Pagar Alam yang diseduh hangat langsung di warung lokal sekitar kebun. Anak-anak juga sangat senang.", emptyList(), 13),
+                UlasanModel("RF", "Rizky Fauzan", "1 bulan yang lalu", 5f, "Gowes dan jalan pagi menyusuri perkebunan teh ini adalah pengalaman terbaik di Sumsel! Suhu paginya sejuk sekitar 16-18 derajat celsius. Pastikan bawa jaket tebal.", listOf(R.drawable.img_gunung_dempo, R.drawable.carousel_kebun_teh), 13),
+                UlasanModel("NH", "Nurul Hidayah", "1 bulan yang lalu", 4f, "Sensasi petik teh bersama warga lokal sangat berkesan. Harga tiket masuk sangat terjangkau. Akses jalannya sedikit berliku menanjak tapi pemandangannya membayar semua rasa lelah.", emptyList(), 10),
+                UlasanModel("DA", "Dimas Ardiansyah", "2 bulan yang lalu", 5f, "Paling mantap sewa villa atau glamping di tengah kebun teh. Malam harinya tenang bertabur bintang, paginya disambut kabut tipis dan sunrise emas di pucuk Gunung Dempo. Luar biasa!", listOf(R.drawable.img_gunung_dempo), 0)
+            )
+
+            "curup_maung" -> listOf(
+                UlasanModel("SS", "Susi Susanti", "2 hari yang lalu", 5f, "Curup Maung benar-benar mahakarya alam yang luar biasa. Pemandangan air terjun yang lebar dengan tirai airnya sungguh memanjakan mata, ditambah lagi suasana perkebunan teh yang hijau di sepanjang perjalanan menuju lokasi.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), 24),
+                UlasanModel("SA", "Siti Aminah", "1 minggu yang lalu", 5f, "Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga. Jalur tracking-nya cukup menantang namun terbayar lunas saat melihat keindahan air terjun yang dikelilingi tebing hijau.", emptyList(), 24)
+            )
+
+            "bukit_serelo" -> listOf(
+                UlasanModel("YP", "Yudi Pratama", "1 minggu yang lalu", 5f, "Bentuk puncaknya sangat unik dan ikonik. Pemandangan dari bawah pun sudah sangat menakjubkan.", listOf(R.drawable.img_bukit_serelo, R.drawable.img_glamping), 14),
+                UlasanModel("SP", "Siska Putri", "3 minggu lalu", 4f, "Spot foto dengan latar Bukit Telunjuk sangat bagus dan instagramable.", emptyList(), 10)
             )
 
             else -> listOf(
