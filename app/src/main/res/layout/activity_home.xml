@@ -24,14 +24,15 @@
             android:id="@+id/btnBackOrDrawer"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:contentDescription="Kembali"
-            android:src="@android:drawable/ic_menu_sort_by_size"
+            android:contentDescription="Menu SumselTrip"
+            android:src="@drawable/ic_nav_jelajah"
             app:tint="#0F172A" />
 
         <TextView
+            android:id="@+id/tvLogoTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:text="SumselTrip"
             android:textColor="#0F172A"
@@ -44,8 +45,11 @@
             android:layout_height="22dp"
             android:layout_marginEnd="14dp"
             android:contentDescription="Notifikasi"
-            android:src="@android:drawable/ic_popup_reminder"
-            app:tint="#0F172A" />
+            android:src="@drawable/ic_notifications_outline"
+            app:tint="#0F172A"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/btnProfileTop"
@@ -53,14 +57,17 @@
             android:layout_height="34dp"
             app:cardBackgroundColor="@color/bg_card"
             app:cardCornerRadius="17dp"
-            app:cardElevation="0dp">
+            app:cardElevation="0dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="Profil"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ic_nav_profil" />
+                android:src="@drawable/img_pemandu_andi" />
         </androidx.cardview.widget.CardView>
     </LinearLayout>
 
@@ -80,7 +87,7 @@
             android:orientation="vertical"
             android:paddingVertical="16dp">
 
-            <!-- BAGIAN SOROTAN UTAMA -->
+            <!-- BAGIAN SOROTAN UTAMA HEADER -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -103,7 +110,7 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <!-- Banner Utama Jembatan Ampera -->
+            <!-- CAROUSEL SLIDER BANNER UTAMA -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="210dp"
@@ -112,71 +119,218 @@
                 app:cardCornerRadius="18dp"
                 app:cardElevation="4dp">
 
-                <RelativeLayout
+                <ViewFlipper
+                    android:id="@+id/bannerFlipper"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="match_parent"
+                    android:autoStart="true"
+                    android:flipInterval="4000"
+                    android:inAnimation="@android:anim/fade_in"
+                    android:outAnimation="@android:anim/fade_out">
 
-                    <ImageView
+                    <!-- Slide 1: Jembatan Ampera -->
+                    <RelativeLayout
+                        android:id="@+id/bannerAmpera"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:contentDescription="Jembatan Ampera"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/ampera_banner" />
+                        android:clickable="true"
+                        android:focusable="true">
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/bg_gradient_overlay" />
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Jembatan Ampera"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ampera_banner" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="14dp"
-                        android:background="@drawable/bg_badge_red"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="4dp"
-                        android:text="IKONIK"
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentBottom="true"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_gradient_overlay" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="📍 Palembang"
-                            android:textColor="#FACC15"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Jembatan Ampera &amp; Sungai Musi"
+                            android:layout_margin="14dp"
+                            android:background="@drawable/bg_badge_red"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="IKONIK"
                             android:textColor="#FFFFFF"
-                            android:textSize="17sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📍 Palembang"
+                                android:textColor="#FACC15"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Jembatan Ampera &amp; Sungai Musi"
+                                android:textColor="#FFFFFF"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Pesona gemerlap lampu warna-warni saat senja."
+                                android:textColor="#E2E8F0"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+
+                    <!-- Slide 2: Kebun Teh Pagar Alam -->
+                    <RelativeLayout
+                        android:id="@+id/bannerKebunTeh"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Kebun Teh Pagar Alam"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/carousel_kebun_teh" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_gradient_overlay" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Pesona gemerlap lampu warna-warni saat senja."
-                            android:textColor="#E2E8F0"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </RelativeLayout>
+                            android:layout_margin="14dp"
+                            android:background="@drawable/bg_badge_yellow_soft"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="TERPOPULER"
+                            android:textColor="#854D0E"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📍 Pagar Alam"
+                                android:textColor="#FACC15"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Kebun Teh Pagar Alam"
+                                android:textColor="#FFFFFF"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Hamparan teh hijau sejuk di kaki Gunung Dempo."
+                                android:textColor="#E2E8F0"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+
+                    <!-- Slide 3: Danau Ranau -->
+                    <RelativeLayout
+                        android:id="@+id/bannerDanauRanau"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Danau Ranau"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_danau_ranau" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_gradient_overlay" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="14dp"
+                            android:background="@drawable/bg_badge_red"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="PEMANDANGAN"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📍 OKU Selatan"
+                                android:textColor="#FACC15"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Danau Ranau &amp; Gunung Seminung"
+                                android:textColor="#FFFFFF"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Danau vulkanik megah berlatar langit keemasan."
+                                android:textColor="#E2E8F0"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </ViewFlipper>
             </androidx.cardview.widget.CardView>
 
             <!-- Indikator Titik Slider -->
             <LinearLayout
+                android:id="@+id/layoutDotIndicators"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
@@ -184,12 +338,14 @@
                 android:orientation="horizontal">
 
                 <View
+                    android:id="@+id/dot1"
                     android:layout_width="20dp"
                     android:layout_height="5dp"
                     android:background="@drawable/bg_badge_yellow_soft"
                     android:backgroundTint="#EAB308" />
 
                 <View
+                    android:id="@+id/dot2"
                     android:layout_width="5dp"
                     android:layout_height="5dp"
                     android:layout_marginStart="5dp"
@@ -197,6 +353,7 @@
                     android:backgroundTint="#CBD5E1" />
 
                 <View
+                    android:id="@+id/dot3"
                     android:layout_width="5dp"
                     android:layout_height="5dp"
                     android:layout_marginStart="5dp"
@@ -213,14 +370,28 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Destinasi Populer"
-                    android:textColor="#0F172A"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Destinasi Populer"
+                        android:textColor="#0F172A"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Pilihan terbaik untuk pengalaman tak terlupakan Anda"
+                        android:textColor="#64748B"
+                        android:textSize="12sp" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvLihatSemuaDestinasi"
@@ -229,22 +400,17 @@
                     android:text="Lihat Semua &gt;"
                     android:textColor="#475569"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:padding="6dp"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="4dp"
-                android:text="Pilihan terbaik untuk pengalaman tak terlupakan Anda"
-                android:textColor="#64748B"
-                android:textSize="13sp" />
 
             <!-- Grid 2 Kolom (Kiri Tinggi, Kanan Terbagi 2) -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="310dp"
+                android:layout_height="320dp"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="14dp"
                 android:orientation="horizontal"
@@ -256,9 +422,12 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginEnd="6dp"
-                    android:layout_weight="1.15"
+                    android:layout_weight="1.1"
                     app:cardCornerRadius="18dp"
-                    app:cardElevation="3dp">
+                    app:cardElevation="3dp"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <RelativeLayout
                         android:layout_width="match_parent"
@@ -329,7 +498,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="6dp"
-                    android:layout_weight="0.85"
+                    android:layout_weight="0.9"
                     android:orientation="vertical"
                     android:weightSum="2">
 
@@ -341,7 +510,10 @@
                         android:layout_marginBottom="6dp"
                         android:layout_weight="1"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp">
+                        app:cardElevation="3dp"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -384,7 +556,7 @@
                                     android:layout_marginTop="4dp"
                                     android:ellipsize="end"
                                     android:maxLines="1"
-                                    android:text="Tur Kuliner"
+                                    android:text="Tur Kuliner Musi"
                                     android:textColor="#FFFFFF"
                                     android:textSize="13sp"
                                     android:textStyle="bold" />
@@ -394,7 +566,7 @@
                                     android:layout_height="wrap_content"
                                     android:ellipsize="end"
                                     android:maxLines="2"
-                                    android:text="Jelajahi rasa otentik di pinggir sungai."
+                                    android:text="Jelajahi rasa otentik Pempek di pinggir sungai."
                                     android:textColor="#E2E8F0"
                                     android:textSize="10sp" />
                             </LinearLayout>
@@ -409,7 +581,10 @@
                         android:layout_marginTop="6dp"
                         android:layout_weight="1"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp">
+                        app:cardElevation="3dp"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -427,17 +602,35 @@
                                 android:layout_height="match_parent"
                                 android:background="@drawable/bg_gradient_overlay" />
 
-                            <TextView
+                            <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_alignParentBottom="true"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:padding="12dp"
-                                android:text="Pulau Kemaro"
-                                android:textColor="#FFFFFF"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_badge_red"
+                                    android:paddingHorizontal="8dp"
+                                    android:paddingVertical="2dp"
+                                    android:text="BUDAYA"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="9sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Pulau Kemaro"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
                         </RelativeLayout>
                     </androidx.cardview.widget.CardView>
                 </LinearLayout>
@@ -468,7 +661,11 @@
                     android:text="Lihat Semua &gt;"
                     android:textColor="#475569"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:padding="6dp"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
             </LinearLayout>
 
             <HorizontalScrollView

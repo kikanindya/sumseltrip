@@ -98,7 +98,15 @@ class JelajahActivity : BaseActivity() {
         }
 
         // ==========================================
-        // 3. NAVIGASI BAWAH OTOMATIS
+        // 3. FLOATING CHATBOT AI -> ASISTEN AI PAGE
+        // ==========================================
+
+        findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabChatbot)?.setOnClickListener {
+            startActivity(Intent(this, AsistenAiActivity::class.java))
+        }
+
+        // ==========================================
+        // 4. NAVIGASI BAWAH OTOMATIS
         // ==========================================
 
         setupGlobalNavigation(R.id.nav_jelajah)

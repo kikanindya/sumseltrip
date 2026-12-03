@@ -266,7 +266,7 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Embun Glamping", lokasi1 = "📍 Jln. Dempo, Kec. Pagar Alam", kamar1 = "4 Tenda", img1 = R.drawable.img_glamping,
+            nama1 = "Embun Glamping", lokasi1 = "📍 Jln. Dempo, Kec. Pagar Alam", kamar1 = "4 Tenda", img1 = R.drawable.embunglamping,
             nama2 = "Nature Highland", lokasi2 = "📍 Tugu Rimau Pagar Alam", kamar2 = "1 Tenda 4-6 Orang", img2 = R.drawable.img_villa
         )
 

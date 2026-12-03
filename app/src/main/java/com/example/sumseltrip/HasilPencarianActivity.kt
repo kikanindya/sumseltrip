@@ -91,9 +91,9 @@ class HasilPencarianActivity : BaseActivity() {
             Toast.makeText(this, "Fitur Filter diterapkan", Toast.LENGTH_SHORT).show()
         }
 
-        // 5. CHATBOT FAB
+        // 5. CHATBOT FAB -> ASISTEN AI PAGE
         findViewById<View>(R.id.fabChatbot)?.setOnClickListener {
-            Toast.makeText(this, "Asisten AI SumselTrip siap membantu Anda!", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, AsistenAiActivity::class.java))
         }
 
         // 6. AUTO-FILTER SAAT PENGGUNA MENGETIK
