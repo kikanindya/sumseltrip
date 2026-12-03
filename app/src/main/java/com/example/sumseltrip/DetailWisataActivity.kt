@@ -77,7 +77,6 @@ class DetailWisataActivity : AppCompatActivity() {
             lower.contains("kemaro") || lower == "5" -> "pulau_kemaro"
             lower.contains("maung") -> "curup_maung"
             lower.contains("ranau") || lower == "3" -> "danau_ranau"
-            lower.contains("serelo") || lower == "2" -> "bukit_serelo"
             lower.contains("sembilang") -> "taman_nasional_sembilang"
             else -> "kebun_teh"
         }
@@ -120,7 +119,6 @@ class DetailWisataActivity : AppCompatActivity() {
             "pulau_kemaro" -> tampilkanPulauKemaro()
             "curup_maung" -> tampilkanCurupMaung()
             "danau_ranau" -> tampilkanDanauRanau()
-            "bukit_serelo" -> tampilkanBukitSerelo()
             "taman_nasional_sembilang" -> tampilkanTamanNasionalSembilang()
             else -> tampilkanKebunTeh()
         }
@@ -359,7 +357,7 @@ class DetailWisataActivity : AppCompatActivity() {
             judulSection = "💧 Wahana di Sekitar Curup Maung",
             nama1 = "Rafting", desc1 = "Arung jeram di sungai deras sekitar air terjun", img1 = R.drawable.img_curup_maung,
             nama2 = "Canyoning", img2 = R.drawable.img_danau_ranau,
-            nama3 = "Jembatan Gantung", img3 = R.drawable.img_bukit_serelo
+            nama3 = "Jembatan Gantung", img3 = R.drawable.img_bukit_besak
         )
 
         isiUlasanList(
@@ -415,48 +413,7 @@ class DetailWisataActivity : AppCompatActivity() {
     }
 
     // ==========================================
-    // 8. BUKIT SERELO
-    // ==========================================
-    private fun tampilkanBukitSerelo() {
-        findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_bukit_serelo)
-
-        isiInformasi(
-            rating = "★ 4.6 (750 Review)",
-            judul = "Bukit Serelo",
-            lokasi = "📍 Merapi Selatan, Lahat",
-            jam = "🕒 Setiap hari : 24 jam",
-            harga = "🎟️ Rp5.000",
-            deskripsi = "Bukit Serelo dikenal dengan sebutan Bukit Telunjuk karena puncaknya menyerupai acungan jari telunjuk. Bukit ini menjadi salah satu ikon unik kabupaten Lahat.",
-            infoKiri = "🐘 Sekolah Gajah\nPusat latihan gajah",
-            infoKanan = "🏕️ Spot Camping\nPemandangan malam hari",
-            tips = "Siapkan kondisi fisik yang fit apabila ingin melakukan pendakian ke lereng Bukit Serelo."
-        )
-
-        isiPenginapan(
-            nama1 = "Hotel Santika Lahat", lokasi1 = "📍 Jl. Lubuk Beringin 138", kamar1 = "20 Kamar", img1 = R.drawable.img_glamping,
-            nama2 = "Lematang Riverside Glamping", lokasi2 = "📍 Cempaka Raya", kamar2 = "6 Kamar", img2 = R.drawable.img_villa
-        )
-
-        isiWahana(
-            judulSection = "⛰️ Daya Tarik Bukit Serelo",
-            nama1 = "Puncak Telunjuk", desc1 = "Puncak unik berbentuk acungan jari telunjuk", img1 = R.drawable.img_bukit_serelo,
-            nama2 = "Penangkaran Gajah", img2 = R.drawable.img_bukit_besak,
-            nama3 = "Spot Camping", img3 = R.drawable.img_glamping
-        )
-
-        isiUlasanList(
-            ratingUlasan = "★ 4.6 (75)", skorBesar = "4.6", totalLabel = "75 ULASAN",
-            ulasanList = listOf(
-                ReviewItem("YP", "Yudi Pratama", "1 minggu yang lalu", "Bentuk puncaknya sangat unik dan ikonik. Pemandangan dari bawah pun sudah sangat menakjubkan.", listOf(R.drawable.img_bukit_serelo, R.drawable.img_glamping), "👍 14"),
-                ReviewItem("SP", "Siska Putri", "3 minggu lalu", "Spot foto dengan latar Bukit Telunjuk sangat bagus dan instagramable.", emptyList(), "👍 10")
-            )
-        )
-
-        pasangTombolWhatsApp()
-    }
-
-    // ==========================================
-    // 9. TAMAN NASIONAL SEMBILANG (Figma node-id=1270-821)
+    // 8. TAMAN NASIONAL SEMBILANG (Figma node-id=1270-821)
     // ==========================================
     private fun tampilkanTamanNasionalSembilang() {
         findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_danau_shuji)

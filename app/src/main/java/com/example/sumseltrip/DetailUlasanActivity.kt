@@ -52,7 +52,6 @@ class DetailUlasanActivity : AppCompatActivity() {
             "bukit_besak" -> "Bukit Besak"
             "danau_shuji" -> "Danau Shuji"
             "curup_maung" -> "Curup Maung"
-            "bukit_serelo" -> "Bukit Serelo"
             else -> "Wisata Sumsel"
         }
     }
@@ -61,13 +60,12 @@ class DetailUlasanActivity : AppCompatActivity() {
         val (skor, totalLabel) = when (wisataId) {
             "pulau_kemaro" -> Pair("4.8", "1.2K ULASAN")
             "gunung_dempo" -> Pair("4.9", "1.2K ULASAN")
-            "danau_ranau" -> Pair("4.9", "124 ULASAN")
+            "danau_ranau" -> Pair("4.9", "1.2K ULASAN")
             "taman_nasional_sembilang" -> Pair("4.9", "124 ULASAN")
             "kebun_teh" -> Pair("4.9", "1.2K ULASAN")
             "bukit_besak" -> Pair("4.8", "1K ULASAN")
             "danau_shuji" -> Pair("4.6", "1.2K ULASAN")
-            "curup_maung" -> Pair("4.7", "124 ULASAN")
-            "bukit_serelo" -> Pair("4.6", "75 ULASAN")
+            "curup_maung" -> Pair("4.7", "1.2K ULASAN")
             else -> Pair("4.8", "500+ ULASAN")
         }
 
@@ -107,10 +105,14 @@ class DetailUlasanActivity : AppCompatActivity() {
             )
 
             "danau_ranau" -> listOf(
-                UlasanModel("SA", "Sarah Alamsyah", "2 hari yang lalu", 5f, "Gila sih, pengalaman ke Danau Ranau kemarin bener-bener seru banget! Pas lihat matahari terbit di sana dengan latar Gunung Seminung, rasanya tenang banget nggak ada obat. Fasilitasnya juga terjaga dan bersih, wajib banget ke sini pas pagi-pagi buta kalau mau dapet momen terbaiknya!", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 24),
-                UlasanModel("RD", "Rian Dewangga", "1 minggu yang lalu", 4f, "Seru banget buat wisata keluarga! Tapi saran aku, kalau bisa datang lebih awal karena antrean di dermaga sering panjang, meski sudah booking online. Jangan lupa bawa topi atau payung ya, karena cuaca di pinggir danau lumayan terik pas siang hari. Worth it banget kok buat liburan bareng anak-anak", emptyList(), 24),
-                UlasanModel("AR", "Ahmad Rizki", "5 hari yang lalu", 5f, "Pemandangan Danau Ranau berlatar Gunung Seminung luar biasa memanjakan mata.", listOf(R.drawable.img_danau_ranau), 27),
-                UlasanModel("BP", "Bella Puspita", "2 minggu lalu", 5f, "Suasana danau sangat segar dan tenang, pas banget untuk liburan keluarga.", emptyList(), 16)
+                UlasanModel("SA", "Sarah Alamsyah", "2 hari yang lalu", 5f, "Gila sih, pengalaman ke Danau Ranau kemarin bener-bener seru banget! Pas lihat matahari terbit di sana dengan latar Gunung Seminung, rasanya tenang banget nggak ada obat. Fasilitasnya juga terjaga dan bersih, wajib banget ke sini pas pagi-pagi buta kalau mau dapet momen terbaiknya!", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 59),
+                UlasanModel("RD", "Rian Dewangga", "1 minggu yang lalu", 5f, "Seru banget buat wisata keluarga! Tapi saran aku, kalau bisa datang lebih awal karena antrean di dermaga sering panjang, meski sudah booking online. Jangan lupa bawa topi atau payung ya, karena cuaca di pinggir danau lumayan terik pas siang hari. Worth it banget kok buat liburan bareng anak-anak", emptyList(), 15),
+                UlasanModel("BS", "Bima Sakti", "1 minggu yang lalu", 5f, "Nginap di sini worth it banget, apalagi dapet kamar yang langsung menghadap danau. Bangun tidur langsung disambut pemandangan Gunung Seminung itu rasanya magis. Fasilitas kamarnya bersih dan stafnya juga ramah banget. Recommended!", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 19),
+                UlasanModel("BL", "Bunga Lestari", "1 minggu yang lalu", 5f, "Air terjun Subik Tuha dekat danau juga wajib dikunjungi! Airnya jernih dan sejuk banget. Warga lokal ramah-ramah dan kuliner ikan mujair bakarnya juara!", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 19),
+                UlasanModel("HK", "Hendra Kurniawan", "2 minggu yang lalu", 5f, "Akses jalan dari Muaradua menuju Danau Ranau sudah jauh lebih mulus. Pemandangan sepanjang jalan bukit hijau memanjakan mata. Spot foto di dermaga ikonik banget waktu sore menjelang senja.", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 21),
+                UlasanModel("LL", "Lulu Lili", "3 minggu yang lalu", 5f, "Pengalaman camping di tepi Danau Ranau bareng teman komunitas sangat berkesan. Suasana malam tenang, dingin sejuk, dan pas pagi disambut kabut mistis Gunung Seminung. Fasilitas toilet umum juga cukup bersih.", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 24),
+                UlasanModel("BR", "Bagus Ramadhan", "3 minggu yang lalu", 5f, "Paling pas liat pemandangan nya waktu sore dan pagi pagi buta karna bisa liat sunrise dan sunset beuhhh pemandnagannya sangat bagus!!", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 24),
+                UlasanModel("SJ", "Suci Jayanti", "1 bulan yang lalu", 5f, "Intinya kalian semua harus kesini, karena secakep itu woy, udah jangan di raguin lagi tentang fasilitas dan keindahannya", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping), 24)
             )
 
             "taman_nasional_sembilang" -> listOf(
@@ -121,7 +123,7 @@ class DetailUlasanActivity : AppCompatActivity() {
             "bukit_besak" -> listOf(
                 UlasanModel("RK", "Rian Kurniawan", "2 hari yang lalu", 5f, "Pengalaman pertama camping di Bukit Besak yang tidak terlupakan. Suasananya sangat tenang, cocok untuk melepas penat dari keramaian kota. Penduduk lokal di sekitar juga sangat ramah dan membantu para pendaki.", listOf(R.drawable.img_bukit_besak, R.drawable.img_glamping), 24),
                 UlasanModel("ML", "Maya Liya", "2 hari yang lalu", 5f, "Tempatnya sangat asri dan bersih. Jalur pendakian sudah tertata dengan cukup baik. Udara di atas sangat segar dan dingin, jadi jangan lupa bawa jaket tebal. Pemandangan ke arah Gunung Dempo dari sini juga sangat cantik.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_hero_section), 38),
-                UlasanModel("RP", "Rizky Putra", "2 hari yang lalu", 5f, "Trekking santai sekitar 1,5 jam dari pos bawah, pas pagi bangun langsung disambut lautan kabut di atas awan dan siluet Bukit Serelo di kejauhan. Wajib bawa jaket tebal karena angin malam cukup kencang.", listOf(R.drawable.img_bukit_besak, R.drawable.img_bukit_serelo), 38),
+                UlasanModel("RP", "Rizky Putra", "2 hari yang lalu", 5f, "Trekking santai sekitar 1,5 jam dari pos bawah, pas pagi bangun langsung disambut lautan kabut di atas awan. Wajib bawa jaket tebal karena angin malam cukup kencang.", listOf(R.drawable.img_bukit_besak), 38),
                 UlasanModel("NA", "Nadia Aulia", "3 minggu yang lalu", 5f, "Trekking-nya ramah banget buat pemula! Area camping ground di atas luas dan bersih, banyak spot foto estetik menghadap langsung ke lembah Merapi Selatan. Sunrise-nya juara!", emptyList(), 38),
                 UlasanModel("AH", "Arif Hidayat", "1 bulan yang lalu", 5f, "Spot terbaik di Merapi Selatan buat healing! Parkiran motor dan mobil di bawah aman, warga lokalnya juga ramah-ramah. Pemandangan Bukit Jempol dari atas sini kelihatan megah banget.", emptyList(), 4),
                 UlasanModel("FW", "Fitri Wulandari", "2 hari yang lalu", 5f, "Pertama kali camping bareng teman-teman di Lahat dan langsung jatuh cinta sama Bukit Besak. Malamnya bisa lihat bintang-bintang jelas banget karena minim polusi cahaya.", listOf(R.drawable.img_bukit_besak, R.drawable.img_hero_section), 15),
@@ -149,13 +151,13 @@ class DetailUlasanActivity : AppCompatActivity() {
             )
 
             "curup_maung" -> listOf(
-                UlasanModel("SS", "Susi Susanti", "2 hari yang lalu", 5f, "Curup Maung benar-benar mahakarya alam yang luar biasa. Pemandangan air terjun yang lebar dengan tirai airnya sungguh memanjakan mata, ditambah lagi suasana perkebunan teh yang hijau di sepanjang perjalanan menuju lokasi.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), 24),
-                UlasanModel("SA", "Siti Aminah", "1 minggu yang lalu", 5f, "Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga. Jalur tracking-nya cukup menantang namun terbayar lunas saat melihat keindahan air terjun yang dikelilingi tebing hijau.", emptyList(), 24)
-            )
-
-            "bukit_serelo" -> listOf(
-                UlasanModel("YP", "Yudi Pratama", "1 minggu yang lalu", 5f, "Bentuk puncaknya sangat unik dan ikonik. Pemandangan dari bawah pun sudah sangat menakjubkan.", listOf(R.drawable.img_bukit_serelo, R.drawable.img_glamping), 14),
-                UlasanModel("SP", "Siska Putri", "3 minggu lalu", 4f, "Spot foto dengan latar Bukit Telunjuk sangat bagus dan instagramable.", emptyList(), 10)
+                UlasanModel("SS", "Susi Susanti", "2 hari yang lalu", 5f, "Curup Maung benar-benar mahakarya alam yang luar biasa. Pemandangan air terjun yang lebar dengan tirai airnya sungguh memanjakan mata, ditambah lagi suasana perkebunan teh yang hijau di sepanjang perjalanan menuju lokasi. Udaranya sangat segar dan dingin, membuat pikiran langsung tenang seketika sampai di sini.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), 24),
+                UlasanModel("SA", "Siti Aminah", "1 minggu yang lalu", 5f, "Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga. Jalur tracking-nya cukup menantang namun terbayar lunas saat melihat keindahan air terjun yang dikelilingi tebing hijau.", emptyList(), 9),
+                UlasanModel("BA", "Bayu Anggara", "1 minggu yang lalu", 5f, "Tirai air terjun bertingkat dengan lumut hijau alami di dinding tebingnya sangat magis! Suara gemuruh air yang tenang dan kesegaran air sungainya pas sekali untuk berenang. Saran: bawa sandal gunung atau sepatu anti selip karena bebatuan cukup licin.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), 11),
+                UlasanModel("RD", "Ratna Dewi", "2 minggu yang lalu", 5f, "Salah satu air terjun tercantik di Sumatera Selatan. Spot foto di tebing seberang air terjun sangat instagramable. Warga lokal pemandu jalan juga sangat ramah dan sigap membantu membawakan barang bawaan.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), 11),
+                UlasanModel("MJ", "Michel John", "2 minggu yang lalu", 5f, "Medan trekking turun sekitar 45 menit dari parkiran lumayan menguras tenaga, tapi begitu sampai di dasar jurang langsung terpesona. Airnya dingin menyegarkan! Jangan lupa bawa air minum cukup untuk perjalanan naik kembali.", emptyList(), 1),
+                UlasanModel("SS", "Sari Saputri", "3 minggu yang lalu", 5f, "Salah satu air terjun tercantik di Sumatera Selatan. Spot foto di tebing seberang air terjun sangat instagramable. Warga lokal pemandu jalan juga sangat ramah dan sigap membantu membawakan barang bawaan.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), 11),
+                UlasanModel("EM", "Eko Mulyadi", "2 minggu yang lalu", 5f, "Sangat direkomendasikan untuk pecinta wisata alam dan petualangan. Tiket masuk sangat terjangkau, keasrian hutannya masih terjaga. Pastikan datang pagi saat sinar matahari mulai menyinari kabut air terjun, pemandangannya luar biasa!", emptyList(), 1)
             )
 
             else -> listOf(

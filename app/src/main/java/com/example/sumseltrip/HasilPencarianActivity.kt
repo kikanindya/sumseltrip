@@ -31,7 +31,6 @@ class HasilPencarianActivity : BaseActivity() {
         DestinasiModel("taman_kurma", "Taman Kurma", "📍 Lubuk Linggau", "★ 4.5", "Lubuk Linggau", R.drawable.img_taman_kurma, null, "Gratis"),
         DestinasiModel("museum_sriwijaya", "Museum Sriwijaya", "📍 Lubuk Linggau", "★ 4.5", "Lubuk Linggau", R.drawable.img_museum_sriwijaya, null, "Rp 5.000"),
         DestinasiModel("gunung_dempo", "Kawah Gunung Dempo", "📍 Kota Pagar Alam", "★ 4.9", "DESTINASI POPULER", R.drawable.img_gunung_dempo, "Populer", "Rp 15.000"),
-        DestinasiModel("bukit_serelo", "Bukit Serelo", "📍 Kabupaten Lahat", "★ 4.6", "WISATA ALAM", R.drawable.img_bukit_serelo, null, "Gratis"),
         DestinasiModel("danau_ranau", "Danau Ranau", "📍 Kabupaten OKU Selatan", "★ 4.9", "DANAU & PEGUNUNGAN", R.drawable.img_danau_ranau, "Populer", "Rp 10.000"),
         DestinasiModel("danau_shuji", "Danau Shuji", "📍 Muara Enim", "★ 4.7", "WISATA AIR", R.drawable.img_danau_shuji, "Terlaris", "Rp 5.000"),
         DestinasiModel("pulau_kemaro", "Pulau Kemaro", "📍 Kota Palembang", "★ 4.5", "SEJARAH & BUDAYA", R.drawable.img_pulau_kemaro, "Warisan", "Gratis"),

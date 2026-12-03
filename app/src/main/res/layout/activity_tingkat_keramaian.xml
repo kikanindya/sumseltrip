@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainKeramaian"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#F8F9FA">
+
     <!-- 1. TOP BAR (DIAM / FIXED DI ATAS) -->
     <LinearLayout
+        android:id="@+id/topBarKeramaian"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:orientation="horizontal"
@@ -21,29 +24,41 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="?attr/homeAsUpIndicator"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
             app:tint="@android:color/black" />
 
         <TextView
+            android:id="@+id/tvHeaderTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Destinasi Wisata"
+            android:text="Tingkat Keramaian"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@android:color/black"
             android:layout_marginStart="16dp" />
 
         <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:id="@+id/btnRobotAi"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_robot_chatbot"
-            android:layout_marginEnd="12dp" />
+            android:layout_marginEnd="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true" />
 
         <ImageView
+            android:id="@+id/btnPemanduHeader"
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:src="@drawable/img_pemandu_andi"
-            android:scaleType="centerCrop" />
+            android:scaleType="centerCrop"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true" />
     </LinearLayout>
 
     <!-- 2. KONTEN UTAMA YANG BISA DI-SCROLL KE BAWAH -->
@@ -72,13 +87,22 @@
                     android:layout_height="match_parent">
 
                     <ImageView
+                        android:id="@+id/imgHeaderWisata"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:scaleType="centerCrop"
                         android:src="@drawable/img_gunung_dempo" />
 
+                    <!-- Gradient Overlay bawah foto agar teks putih terbaca -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="90dp"
+                        android:background="@drawable/bg_gradient_overlay"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
                     <!-- Badge Rating di Kanan Bawah Foto -->
                     <TextView
+                        android:id="@+id/tvRatingWisata"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="⭐ 4.9"
@@ -94,13 +118,16 @@
 
                     <!-- Judul & Lokasi di Kiri Bawah Foto -->
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="12dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvRatingWisata"
                         app:layout_constraintBottom_toBottomOf="parent">
 
                         <TextView
+                            android:id="@+id/tvJudulWisata"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Kebun Teh Pagar Alam"
@@ -109,6 +136,7 @@
                             android:textColor="@android:color/white" />
 
                         <TextView
+                            android:id="@+id/tvLokasiWisata"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="📍 Pagar Alam, Sumatera Selatan"
@@ -158,12 +186,14 @@
                             android:layout_marginBottom="4dp">
 
                             <View
+                                android:id="@+id/viewStatusIndicator"
                                 android:layout_width="8dp"
                                 android:layout_height="8dp"
                                 android:background="#FFB74D"
                                 android:layout_marginEnd="6dp" />
 
                             <TextView
+                                android:id="@+id/tvKondisiStatus"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Sedang"
@@ -173,6 +203,7 @@
                         </LinearLayout>
 
                         <TextView
+                            android:id="@+id/tvPengunjungCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="~1,240 Pengunjung"
@@ -207,6 +238,7 @@
                             android:layout_marginBottom="6dp" />
 
                         <TextView
+                            android:id="@+id/tvSaranWaktu"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="✨ 06:00 AM"
@@ -216,6 +248,7 @@
                             android:layout_marginBottom="4dp" />
 
                         <TextView
+                            android:id="@+id/tvSaranDeskripsi"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Paling Sepi"
@@ -265,12 +298,11 @@
                             android:textColor="#555555" />
                     </LinearLayout>
 
-                    <!-- Grafik Tren dari File PNG (img_grafik_tren) -->
-                    <ImageView
+                    <!-- Grafik Tren Keramaian (CrowdChartView) -->
+                    <com.example.sumseltrip.CrowdChartView
+                        android:id="@+id/crowdChartView"
                         android:layout_width="match_parent"
                         android:layout_height="120dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/img_grafik_tren"
                         android:layout_marginBottom="8dp" />
 
                     <!-- Label Hari (Sen - Min) -->
@@ -358,37 +390,63 @@
                 android:layout_marginBottom="20dp">
 
                 <TextView
+                    android:id="@+id/btnKontribusiSepi"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="😊\nSepi"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:background="@drawable/bg_badge_yellow_soft"
                     android:padding="10dp"
-                    android:layout_marginEnd="6dp" />
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:layout_marginEnd="4dp" />
 
                 <TextView
+                    android:id="@+id/btnKontribusiSedang"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="😐\nSedang"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:background="@drawable/bg_badge_yellow_soft"
                     android:padding="10dp"
-                    android:layout_marginEnd="6dp" />
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:layout_marginEnd="4dp" />
 
                 <TextView
+                    android:id="@+id/btnKontribusiRamai"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="🙁\nRamai"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:gravity="center"
                     android:background="@drawable/bg_badge_yellow_soft"
-                    android:padding="10dp" />
+                    android:padding="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:layout_marginEnd="4dp" />
+
+                <TextView
+                    android:id="@+id/btnKontribusiSangatRamai"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="😡\nSangat Ramai"
+                    android:textSize="11sp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_badge_yellow_soft"
+                    android:padding="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground" />
             </LinearLayout>
 
             <!-- KOMENTAR TERKINI -->
@@ -401,8 +459,9 @@
                 android:textColor="@android:color/black"
                 android:layout_marginBottom="12dp" />
 
-            <!-- Komentar 1: Siti Rahma -->
+            <!-- Komentar 1 -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardKomentar1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="12dp"
@@ -424,6 +483,7 @@
                         android:layout_marginBottom="6dp">
 
                         <ImageView
+                            android:id="@+id/imgAvatarKomentar1"
                             android:layout_width="28dp"
                             android:layout_height="28dp"
                             android:src="@drawable/img_pemandu_siti"
@@ -431,6 +491,7 @@
                             android:layout_marginEnd="8dp" />
 
                         <TextView
+                            android:id="@+id/tvNamaKomentar1"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -440,6 +501,7 @@
                             android:textColor="@android:color/black" />
 
                         <TextView
+                            android:id="@+id/tvWaktuKomentar1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="10 menit yang lalu"
@@ -448,6 +510,7 @@
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/tvIsiKomentar1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="&quot;Antrian di pintu masuk cukup lancar, tapi di area utama mulai padat. Sebaiknya datang sebelum jam 8 pagi.&quot;"
@@ -456,6 +519,7 @@
                         android:layout_marginBottom="6dp" />
 
                     <TextView
+                        android:id="@+id/tvBadgeKomentar1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="✔ Verified Visitor"
@@ -464,8 +528,9 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Komentar 2: Budi Santoso -->
+            <!-- Komentar 2 -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardKomentar2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="12dp"
@@ -487,6 +552,7 @@
                         android:layout_marginBottom="6dp">
 
                         <ImageView
+                            android:id="@+id/imgAvatarKomentar2"
                             android:layout_width="28dp"
                             android:layout_height="28dp"
                             android:src="@drawable/img_pemandu_andi"
@@ -494,6 +560,7 @@
                             android:layout_marginEnd="8dp" />
 
                         <TextView
+                            android:id="@+id/tvNamaKomentar2"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -503,6 +570,7 @@
                             android:textColor="@android:color/black" />
 
                         <TextView
+                            android:id="@+id/tvWaktuKomentar2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="45 menit yang lalu"
@@ -511,6 +579,7 @@
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/tvIsiKomentar2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="&quot;Cuaca cerah tapi terik. Keramaian masih di level sedang, nyaman untuk foto-foto.&quot;"
@@ -519,6 +588,7 @@
                         android:layout_marginBottom="6dp" />
 
                     <TextView
+                        android:id="@+id/tvBadgeKomentar2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="✔ Verified Visitor"
