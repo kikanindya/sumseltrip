@@ -98,10 +98,26 @@ class JelajahActivity : BaseActivity() {
         }
 
         // ==========================================
+        // 0. TOP BAR ACTIONS
+        // ==========================================
+
+        findViewById<ImageView>(R.id.btnMenu)?.setOnClickListener {
+            finish()
+        }
+
+        findViewById<ImageView>(R.id.btnNotification)?.setOnClickListener {
+            android.widget.Toast.makeText(this, "Belum ada notifikasi baru", android.widget.Toast.LENGTH_SHORT).show()
+        }
+
+        findViewById<ImageView>(R.id.ivProfile)?.setOnClickListener {
+            startActivity(Intent(this, ProfilActivity::class.java))
+        }
+
+        // ==========================================
         // 3. FLOATING CHATBOT AI -> ASISTEN AI PAGE
         // ==========================================
 
-        findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabChatbot)?.setOnClickListener {
+        findViewById<android.view.View>(R.id.fabChatbot)?.setOnClickListener {
             startActivity(Intent(this, AsistenAiActivity::class.java))
         }
 

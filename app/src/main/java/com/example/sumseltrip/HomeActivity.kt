@@ -41,7 +41,7 @@ class HomeActivity : BaseActivity() {
         }
 
         findViewById<View>(R.id.btnBackOrDrawer)?.setOnClickListener {
-            Toast.makeText(this, "Menu SumselTrip", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, JelajahActivity::class.java))
         }
 
         // 2. BANNER SLIDER & CAROUSEL DOTS
