@@ -43,6 +43,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".InformasiPribadiActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".HasilPencarianActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -75,6 +79,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".AiPlannerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DetailRencanaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/bg_app">
 
-    <!-- Area Slicing Halaman Profil (di atas bottomNavigation yang sudah ada) -->
+    <!-- ScrollView Halaman Profil -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -57,6 +57,16 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- Ikon Pengaturan / Target Kanan Atas -->
+                <ImageView
+                    android:id="@+id/btnCompassHeader"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Target"
+                    android:src="@drawable/ic_compass"
+                    app:layout_constraintBottom_toBottomOf="@id/tvTitleHeader"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tvTitleHeader"
+                    app:tint="#FFFFFF" />
 
                 <!-- Avatar Merah -->
                 <FrameLayout
@@ -232,8 +242,8 @@
                     android:id="@+id/itemNotifikasiPrivasi"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
+                    android:clickable="false"
+                    android:focusable="false"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
@@ -294,8 +304,8 @@
                     android:id="@+id/itemPusatBantuan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
+                    android:clickable="false"
+                    android:focusable="false"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
@@ -335,55 +345,6 @@
                         app:tint="#9AA2AC" />
                 </LinearLayout>
 
-                <!-- Divider -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
-                    android:background="@color/divider_color" />
-
-                <!-- Item 4: Dark Mode -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingTop="14dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
-
-                    <FrameLayout
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_icon_circle">
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Dark Mode"
-                            android:src="@drawable/ic_notifications_outline"
-                            app:tint="#7B8490" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:text="Dark Mode"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchDarkMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-
             </LinearLayout>
 
             <!-- Tombol Keluar Akun -->
@@ -405,7 +366,6 @@
 
         </LinearLayout>
     </ScrollView>
-
 
     <!-- CONTAINER BOTTOM NAVIGATION & TOMBOL PEMANDU MELAYANG -->
     <FrameLayout

@@ -1,6 +1,7 @@
 package com.example.sumseltrip
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -223,12 +224,25 @@ class AiPlannerActivity : AppCompatActivity() {
 
         btnHitungAi.setOnClickListener {
             recalculateBudget()
-            Toast.makeText(this, "✨ AI berhasil menghitung & mengoptimalkan rencana perjalananmu!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "✨ AI berhasil menghitung & merancang rencana perjalananmu!", Toast.LENGTH_SHORT).show()
+            openDetailRencanaActivity()
         }
 
         btnLihatRencana.setOnClickListener {
-            showItineraryBottomSheet()
+            recalculateBudget()
+            openDetailRencanaActivity()
         }
+    }
+
+    private fun openDetailRencanaActivity() {
+        val intent = Intent(this, DetailRencanaActivity::class.java).apply {
+            putExtra("EXTRA_TOTAL_BUDGET", tvTotalAiCost.text.toString())
+            val dateStr = if (isRoundTrip) "${tvTanggalPergi.text} – ${tvTanggalPulang.text}" else tvTanggalPergi.text.toString()
+            putExtra("EXTRA_TANGGAL", dateStr)
+            putExtra("EXTRA_GUESTS", tvJumlahWisatawan.text.toString())
+            putExtra("EXTRA_TRANSPORT", "$selectedTransport${if (isRoundTrip) " PP" else ""}")
+        }
+        startActivity(intent)
     }
 
     private fun updateTripTypeUI() {
