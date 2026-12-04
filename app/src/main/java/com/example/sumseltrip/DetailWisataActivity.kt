@@ -184,22 +184,22 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Cempaka Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
-            nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_villa
+            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Cempaka Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_lematang_riverisde_glamping,
+            nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_hotel_santika
         )
 
         isiWahana(
             judulSection = "🥾 Wahana di Sekitar Bukit Besak",
-            nama1 = "Jembatan Love", desc1 = "Jembatan gantung berlatar belakang bukit hijau, dan suasana malam hari yang memenangkan", img1 = R.drawable.img_bukit_besak,
-            nama2 = "ATV", img2 = R.drawable.img_hero_section,
-            nama3 = "Area Camping", img3 = R.drawable.img_glamping
+            nama1 = "Jembatan Love", desc1 = "Jembatan gantung berlatar belakang bukit hijau, dan suasana malam hari yang memenangkan", img1 = R.drawable.img_jembatan_love,
+            nama2 = "ATV", img2 = R.drawable.img_atv,
+            nama3 = "Area Camping", img3 = R.drawable.img_area_camping
         )
 
         isiUlasanList(
             ratingUlasan = "★ 4.8 (124)", skorBesar = "4.8", totalLabel = "124 ULASAN",
             ulasanList = listOf(
-                ReviewItem("RK", "Rian Kurniawan", "2 hari yang lalu", "Pengalaman pertama camping di Bukit Besak yang tidak terlupakan. Suasananya sangat tenang, cocok untuk melepas penat dari keramaian kota. Penduduk lokal di sekitar juga sangat ramah dan membantu para pendaki.", listOf(R.drawable.img_bukit_besak, R.drawable.img_glamping), "👍 24"),
-                ReviewItem("MS", "Maya Sari", "1 minggu yang lalu", "Tempatnya sangat asri dan bersih. Jalur pendakian sudah tertata dengan cukup baik. Udara di atas sangat segar dan dingin, jadi jangan lupa bawa jaket tebal. Pemandangan ke arah Gunung Dempo dari sini juga sangat cantik.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_hero_section), "👍 24")
+                ReviewItem("RK", "Rian Kurniawan", "2 hari yang lalu", "Pengalaman pertama camping di Bukit Besak yang tidak terlupakan. Suasananya sangat tenang, cocok untuk melepas penat dari keramaian kota. Penduduk lokal di sekitar juga sangat ramah dan membantu para pendaki.", listOf(R.drawable.img_ratingrian1, R.drawable.img_ratingrian2), "👍 24"),
+                ReviewItem("MS", "Maya Sari", "1 minggu yang lalu", "Tempatnya sangat asri dan bersih. Jalur pendakian sudah tertata dengan cukup baik. Udara di atas sangat segar dan dingin, jadi jangan lupa bawa jaket tebal. Pemandangan ke arah Gunung Dempo dari sini juga sangat cantik.", listOf(R.drawable.img_ratingmaya1, R.drawable.img_ratingmaya2), "👍 24")
             )
         )
 
@@ -225,22 +225,22 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Resort Bukit Barisan", lokasi1 = "📍 Penyangdingan, Tj. Agung", kamar1 = "7 Kamar, 2-8 Orang", img1 = R.drawable.img_glamping,
-            nama2 = "Hotel Griya Sintesa Enim", lokasi2 = "📍 Pusat Kota Muara Enim", kamar2 = "15 Kamar", img2 = R.drawable.img_villa
+            nama1 = "Resort Bukit Barisan", lokasi1 = "📍 Penyangdingan, Tj. Agung", kamar1 = "7 Kamar, 2-8 Orang", img1 = R.drawable.img_resortbukit,
+            nama2 = "Hotel Griya Sintesa Enim", lokasi2 = "📍 Pusat Kota Muara Enim", kamar2 = "15 Kamar", img2 = R.drawable.img_hotelgriya
         )
 
         isiWahana(
             judulSection = "🚣 Wahana di Sekitar Danau Shuji",
-            nama1 = "Sepeda Apung", desc1 = "Penyewaan perahu bebek dan wahana air modern untuk menjelajahi danau", img1 = R.drawable.img_danau_shuji,
-            nama2 = "Saung", img2 = R.drawable.img_taman_bunga,
-            nama3 = "Perahu", img3 = R.drawable.img_kampung_warna
+            nama1 = "Sepeda Apung", desc1 = "Penyewaan perahu bebek dan wahana air modern untuk menjelajahi danau", img1 = R.drawable.img_sepedaapung,
+            nama2 = "Saung", img2 = R.drawable.img_saung,
+            nama3 = "Perahu", img3 = R.drawable.img_perahu
         )
 
         isiUlasanList(
             ratingUlasan = "★ 4.6 (124)", skorBesar = "4.6", totalLabel = "124 ULASAN",
             ulasanList = listOf(
-                ReviewItem("AS", "Andi Saputra", "2 hari yang lalu", "Tempatnya sangat asri dan menenangkan. Saya sangat menikmati waktu bersantai di saung sambil melihat pemandangan danau yang luas. Fasilitas perahu kecilnya juga sangat seru untuk dicoba bersama keluarga. Sangat direkomendasikan untuk liburan akhir pekan!", listOf(R.drawable.img_danau_shuji, R.drawable.img_glamping), "👍 24"),
-                ReviewItem("DL", "Dewi Lestari", "1 minggu yang lalu", "Pemandangan sunset di Danau Shuji luar biasa indah. Udaranya segar dan areanya cukup bersih. Hanya saja antrean untuk sewa perahu agak panjang di hari libur. Saran saya datang lebih pagi agar bisa menikmati semua fasilitas tanpa terburu-buru.", listOf(R.drawable.img_danau_shuji, R.drawable.img_taman_bunga), "👍 24")
+                ReviewItem("AS", "Andi Saputra", "2 hari yang lalu", "Tempatnya sangat asri dan menenangkan. Saya sangat menikmati waktu bersantai di saung sambil melihat pemandangan danau yang luas. Fasilitas perahu kecilnya juga sangat seru untuk dicoba bersama keluarga. Sangat direkomendasikan untuk liburan akhir pekan!", listOf(R.drawable.img_ulasanandi1, R.drawable.img_ulasanandi2), "👍 24"),
+                ReviewItem("DL", "Dewi Lestari", "1 minggu yang lalu", "Pemandangan sunset di Danau Shuji luar biasa indah. Udaranya segar dan areanya cukup bersih. Hanya saja antrean untuk sewa perahu agak panjang di hari libur. Saran saya datang lebih pagi agar bisa menikmati semua fasilitas tanpa terburu-buru.", listOf(R.drawable.img_ulasandewi1, R.drawable.img_ulasandewi2), "👍 24")
             )
         )
 
@@ -272,17 +272,17 @@ class DetailWisataActivity : AppCompatActivity() {
 
         isiWahana(
             judulSection = "🏔️ Wahana di Sekitar Gunung Dempo",
-            nama1 = "Hiking Dempo", desc1 = "Jalur pendakian dari Kampung IV, Pemukiman tertinggi kaki Dempo. Butuh waktu sekitar 7 hingga 10 jam", img1 = R.drawable.img_gunung_dempo,
-            nama2 = "Paralayang", img2 = R.drawable.img_flying_fox,
-            nama3 = "Outbound", img3 = R.drawable.carousel_kebun_teh
+            nama1 = "Hiking Dempo", desc1 = "Jalur pendakian dari Kampung IV, Pemukiman tertinggi kaki Dempo. Butuh waktu sekitar 7 hingga 10 jam", img1 = R.drawable.img_hiking,
+            nama2 = "Paralayang", img2 = R.drawable.img_peralayang,
+            nama3 = "Outbound", img3 = R.drawable.img_outbound
         )
 
         isiUlasanList(
             ratingUlasan = "★ 4.8 (124)", skorBesar = "4.8", totalLabel = "124 ULASAN",
             ulasanList = listOf(
-                ReviewItem("AP", "Andi Pratama", "2 hari yang lalu", "Pemandangannya luar biasa, sangat worth it! Jalur pendakian cukup terawat dan cuacanya sangat mendukung saat saya di puncak.", listOf(R.drawable.img_gunung_dempo, R.drawable.img_glamping), "👍 12"),
+                ReviewItem("AP", "Andi Pratama", "2 hari yang lalu", "Pemandangannya luar biasa, sangat worth it! Jalur pendakian cukup terawat dan cuacanya sangat mendukung saat saya di puncak.", listOf(R.drawable.img_ulsanandi1, R.drawable.img_ulsnandi2), "👍 12"),
                 ReviewItem("SA", "Siti Aminah", "1 minggu yang lalu", "Jalannya menantang tapi seru. Sangat disarankan untuk mendaki di pagi hari supaya tidak terlalu terik. Persiapkan fisik dengan baik ya!", emptyList(), "👍 12"),
-                ReviewItem("RD", "Rizky Darmawan", "2 minggu yang lalu", "Salah satu gunung favorit di Sumatera Selatan. Puncak Dempo selalu memberikan ketenangan tersendiri.", listOf(R.drawable.img_gunung_dempo), "👍 38")
+                ReviewItem("RD", "Rizky Darmawan", "2 minggu yang lalu", "Salah satu gunung favorit di Sumatera Selatan. Puncak Dempo selalu memberikan ketenangan tersendiri.", listOf(R.drawable.img_ulasanrizki), "👍 38")
             )
         )
 
@@ -308,14 +308,14 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Hotel Aryaduta Palembang", lokasi1 = "📍 Jl. POM IX, Palembang", kamar1 = "20+ Kamar Available", img1 = R.drawable.img_glamping,
+            nama1 = "Hotel Aryaduta Palembang", lokasi1 = "📍 Jl. POM IX, Palembang", kamar1 = "20+ Kamar Available", img1 = R.drawable.img_hotelgriya,
             nama2 = "Aston Palembang Hotel", lokasi2 = "📍 Jl. Jend. Basuki Rachmat", kamar2 = "15+ Kamar Available", img2 = R.drawable.img_villa
         )
 
         isiWahana(
             judulSection = "🏯 Daya Tarik Pulau Kemaro",
-            nama1 = "Pagoda 9 Lantai", desc1 = "Pagoda megah ikonik di tengah sungai Musi", img1 = R.drawable.img_pulau_kemaro,
-            nama2 = "Klenteng Hok Tjing", img2 = R.drawable.img_museum_sriwijaya,
+            nama1 = "Pagoda 9 Lantai", desc1 = "Pagoda megah ikonik di tengah sungai Musi", img1 = R.drawable.img_hiking,
+            nama2 = "Klenteng Hok Tjing", img2 = R.drawable.img_hiking,
             nama3 = "Legenda Cinta", img3 = R.drawable.img_taman_kurma
         )
 
@@ -349,21 +349,21 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Desa Kuta Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
-            nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_villa
+            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Desa Kuta Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_lematang_riverisde_glamping,
+            nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_hotel_santika
         )
 
         isiWahana(
             judulSection = "💧 Wahana di Sekitar Curup Maung",
-            nama1 = "Rafting", desc1 = "Arung jeram di sungai deras sekitar air terjun", img1 = R.drawable.img_curup_maung,
-            nama2 = "Canyoning", img2 = R.drawable.img_danau_ranau,
-            nama3 = "Jembatan Gantung", img3 = R.drawable.img_bukit_besak
+            nama1 = "Rafting", desc1 = "Arung jeram di sungai deras sekitar air terjun", img1 = R.drawable.img_wahana1,
+            nama2 = "Canyoning", img2 = R.drawable.img_wahana2,
+            nama3 = "Jembatan Gantung", img3 = R.drawable.img_wahana3
         )
 
         isiUlasanList(
             ratingUlasan = "★ 4.7 (124)", skorBesar = "4.7", totalLabel = "124 ULASAN",
             ulasanList = listOf(
-                ReviewItem("SS", "Susi Susanti", "2 hari yang lalu", "Curup Maung benar-benar mahakarya alam yang luar biasa. Pemandangan air terjun yang lebar dengan tirai airnya sungguh memanjakan mata, ditambah lagi suasana perkebunan teh yang hijau di sepanjang perjalanan menuju lokasi. Udaranya sangat segar dan dingin, membuat pikiran langsung tenang seketika sampai di sini.", listOf(R.drawable.img_curup_maung, R.drawable.img_danau_ranau), "👍 24"),
+                ReviewItem("SS", "Susi Susanti", "2 hari yang lalu", "Curup Maung benar-benar mahakarya alam yang luar biasa. Pemandangan air terjun yang lebar dengan tirai airnya sungguh memanjakan mata, ditambah lagi suasana perkebunan teh yang hijau di sepanjang perjalanan menuju lokasi. Udaranya sangat segar dan dingin, membuat pikiran langsung tenang seketika sampai di sini.", listOf(R.drawable.img_ulasaansusi1, R.drawable.img_ulasansusi2), "👍 24"),
                 ReviewItem("SA", "Siti Aminah", "1 minggu yang lalu", "Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga. Jalur tracking-nya cukup menantang namun terbayar lunas saat melihat keindahan air terjun yang dikelilingi tebing hijau.", emptyList(), "👍 24")
             )
         )
@@ -390,21 +390,21 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Homestay Athallah", lokasi1 = "📍 Desa Surabaya Timur", kamar1 = "2 Rumah", img1 = R.drawable.img_glamping,
-            nama2 = "Wisma Pusri", lokasi2 = "📍 Sukamarga", kamar2 = "6 Kamar", img2 = R.drawable.img_villa
+            nama1 = "Penginapan Pelangi", lokasi1 = "📍 Desa Surabaya Timur", kamar1 = "2 Rumah", img1 = R.drawable.img_penginapanpelangi,
+            nama2 = "Wisma Pusri", lokasi2 = "📍 Sukamarga", kamar2 = "6 Kamar", img2 = R.drawable.img_wismaputri
         )
 
         isiWahana(
             judulSection = "🛟 Wahana di Sekitar Danau Ranau",
-            nama1 = "JetSki", desc1 = "Cara yang menarik menikmati pemandangan Danau Ranau dan mencapai Bidadari Beach", img1 = R.drawable.img_danau_ranau,
-            nama2 = "Waterfall", img2 = R.drawable.img_danau_shuji,
-            nama3 = "Banana Boat", img3 = R.drawable.img_pempek_kuliner
+            nama1 = "JetSki", desc1 = "Cara yang menarik menikmati pemandangan Danau Ranau dan mencapai Bidadari Beach", img1 = R.drawable.img_jatsky,
+            nama2 = "Waterfall", img2 = R.drawable.img_waterfal,
+            nama3 = "Banana Boat", img3 = R.drawable.img_banana
         )
 
         isiUlasanList(
             ratingUlasan = "★ 4.9 (124)", skorBesar = "4.9", totalLabel = "124 ULASAN",
             ulasanList = listOf(
-                ReviewItem("SA", "Sarah Alamsyah", "2 hari yang lalu", "Gila sih, pengalaman ke Danau Ranau kemarin bener-bener seru banget! Pas lihat matahari terbit di sana dengan latar Gunung Seminung, rasanya tenang banget nggak ada obat. Fasilitasnya juga terjaga dan bersih, wajib banget ke sini pas pagi-pagi buta kalau mau dapet momen terbaiknya!", listOf(R.drawable.img_danau_ranau, R.drawable.img_glamping, R.drawable.img_gunung_dempo), "👍 24"),
+                ReviewItem("SA", "Sarah Alamsyah", "2 hari yang lalu", "Gila sih, pengalaman ke Danau Ranau kemarin bener-bener seru banget! Pas lihat matahari terbit di sana dengan latar Gunung Seminung, rasanya tenang banget nggak ada obat. Fasilitasnya juga terjaga dan bersih, wajib banget ke sini pas pagi-pagi buta kalau mau dapet momen terbaiknya!", listOf(R.drawable.img_ulasansarah1, R.drawable.img_ulasansarah2, R.drawable.img_ulasansarah3), "👍 24"),
                 ReviewItem("RD", "Rian Dewangga", "1 minggu yang lalu", "Seru banget buat wisata keluarga! Tapi saran aku, kalau bisa datang lebih awal karena antrean di dermaga sering panjang, meski sudah booking online. Jangan lupa bawa topi atau payung ya, karena cuaca di pinggir danau lumayan terik pas siang hari. Worth it banget kok buat liburan bareng anak-anak", emptyList(), "👍 24")
             )
         )
@@ -416,7 +416,7 @@ class DetailWisataActivity : AppCompatActivity() {
     // 8. TAMAN NASIONAL SEMBILANG (Figma node-id=1270-821)
     // ==========================================
     private fun tampilkanTamanNasionalSembilang() {
-        findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_danau_shuji)
+        findViewById<ImageView>(R.id.imgHeader).setImageResource(R.drawable.img_tamannasional)
 
         isiInformasi(
             rating = "★ 4.9 (1.2k Review)",
@@ -431,21 +431,21 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Penginapan Syarina", lokasi1 = "📍 Banyuasin, Sumatera Selatan", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
-            nama2 = "Pavilion Hotel", lokasi2 = "📍 Sekayu", kamar2 = "10 Kamar", img2 = R.drawable.img_villa
+            nama1 = "Penginapan Syarina", lokasi1 = "📍 Banyuasin, Sumatera Selatan", kamar1 = "6 Kamar", img1 = R.drawable.img_syarina,
+            nama2 = "Pavilion Hotel", lokasi2 = "📍 Sekayu", kamar2 = "10 Kamar", img2 = R.drawable.img_pavillon
         )
 
         isiWahana(
             judulSection = "🌿 Wahana di Sekitar Taman Nasional Sembilang",
-            nama1 = "Perahu Kanal Mangrove", desc1 = "Menyusuri lorong mangrove alami dengan perahu", img1 = R.drawable.img_danau_shuji,
-            nama2 = "Boardwalk", img2 = R.drawable.img_taman_bunga,
-            nama3 = "Birdwatching", img3 = R.drawable.img_pulau_kemaro
+            nama1 = "Perahu Kanal Mangrove", desc1 = "Menyusuri lorong mangrove alami dengan perahu", img1 = R.drawable.img_perahukanal,
+            nama2 = "Boardwalk", img2 = R.drawable.img_boardwalka,
+            nama3 = "Birdwatching", img3 = R.drawable.img_birtdwacthing
         )
 
         isiUlasanList(
             ratingUlasan = "★ 4.9 (124)", skorBesar = "4.9", totalLabel = "124 ULASAN",
             ulasanList = listOf(
-                ReviewItem("RP", "Raka Pratama", "2 hari yang lalu", "Tenang banget suasananya pas menyusuri hutan mangrove pagi hari, apalagi kalau beruntung lihat burung-burung terbang di atas rawa.", listOf(R.drawable.img_danau_shuji, R.drawable.img_glamping), "👍 24"),
+                ReviewItem("RP", "Raka Pratama", "2 hari yang lalu", "Tenang banget suasananya pas menyusuri hutan mangrove pagi hari, apalagi kalau beruntung lihat burung-burung terbang di atas rawa.", listOf(R.drawable.img_boardwalka, R.drawable.img_raka1), "👍 24"),
                 ReviewItem("BS", "Basuki", "1 minggu yang lalu", "Pengalaman susur perahu ke area pesisirnya berkesan banget, paling pas datang pagi biar udara masih adem dan cahaya fotonya dapet.", emptyList(), "👍 24")
             )
         )
