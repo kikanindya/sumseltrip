@@ -308,21 +308,21 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Hotel Aryaduta Palembang", lokasi1 = "📍 Jl. POM IX, Palembang", kamar1 = "20+ Kamar Available", img1 = R.drawable.img_hotelgriya,
-            nama2 = "Aston Palembang Hotel", lokasi2 = "📍 Jl. Jend. Basuki Rachmat", kamar2 = "15+ Kamar Available", img2 = R.drawable.img_villa
+            nama1 = "Hotel Aryaduta Palembang", lokasi1 = "📍 Jl. POM IX, Palembang", kamar1 = "20+ Kamar Available", img1 = R.drawable.img_aryadutaplg,
+            nama2 = "Aston Palembang Hotel", lokasi2 = "📍 Jl. Jend. Basuki Rachmat", kamar2 = "15+ Kamar Available", img2 = R.drawable.img_batiqoplg
         )
 
         isiWahana(
             judulSection = "🏯 Daya Tarik Pulau Kemaro",
-            nama1 = "Pagoda 9 Lantai", desc1 = "Pagoda megah ikonik di tengah sungai Musi", img1 = R.drawable.img_hiking,
-            nama2 = "Klenteng Hok Tjing", img2 = R.drawable.img_hiking,
-            nama3 = "Legenda Cinta", img3 = R.drawable.img_taman_kurma
+            nama1 = "Pagoda 9 Lantai", desc1 = "Pagoda megah ikonik di tengah sungai Musi", img1 = R.drawable.img_perahuketek,
+            nama2 = "Klenteng Hok Tjing", img2 = R.drawable.img_galeribarangantik,
+            nama3 = "Legenda Cinta", img3 = R.drawable.img_kampungair
         )
 
         isiUlasanList(
             ratingUlasan = "★ 4.5 (98)", skorBesar = "4.5", totalLabel = "98 ULASAN",
             ulasanList = listOf(
-                ReviewItem("HK", "Hendra Kurniawan", "3 hari yang lalu", "Pagoda 9 lantainya sangat megah, cocok untuk wisata sejarah dan budaya di Palembang.", listOf(R.drawable.img_pulau_kemaro, R.drawable.img_museum_sriwijaya), "👍 21"),
+                ReviewItem("HK", "Hendra Kurniawan", "3 hari yang lalu", "Pagoda 9 lantainya sangat megah, cocok untuk wisata sejarah dan budaya di Palembang.", listOf(R.drawable.img_hendra1, R.drawable.img_hendra2), "👍 21"),
                 ReviewItem("MS", "Maya Sari", "2 minggu lalu", "Sensasi naik perahu ketek menyusuri Sungai Musi menuju pulau sangat menyenangkan.", emptyList(), "👍 12")
             )
         )

@@ -351,7 +351,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_gunung_dempo" />
+                                android:src="@drawable/img_cvtras" />
 
                             <TextView
                                 android:layout_width="18dp"
@@ -515,7 +515,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_pulau_kemaro" />
+                                android:src="@drawable/img_putrawijaya" />
 
                             <TextView
                                 android:layout_width="18dp"
@@ -679,7 +679,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_villa" />
+                                android:src="@drawable/img_kenzitour" />
 
                             <TextView
                                 android:layout_width="18dp"
