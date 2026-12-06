@@ -5,7 +5,7 @@
     android:id="@+id/mainDetailRencana"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF9FC"
+    android:background="@color/bg_app"
     tools:context=".DetailRencanaActivity">
 
     <!-- Top Action Header Bar -->
@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_alignParentTop="true"
-        android:background="#FAF9FC"
+        android:background="@color/bg_topbar"
         android:elevation="4dp"
         android:paddingHorizontal="16dp">
 

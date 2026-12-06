@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF9FC">
+    android:background="@color/bg_app">
 
     <!-- 1. TOP HEADER APP BAR -->
     <RelativeLayout
@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_alignParentTop="true"
-        android:background="#FAF9FC"
+        android:background="@color/bg_topbar"
         android:elevation="2dp"
         android:paddingHorizontal="16dp">
 

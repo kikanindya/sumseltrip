@@ -184,7 +184,7 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Cempaka Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_lematang_riverisde_glamping,
+            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Cempaka Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
             nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_hotel_santika
         )
 
@@ -349,7 +349,7 @@ class DetailWisataActivity : AppCompatActivity() {
         )
 
         isiPenginapan(
-            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Desa Kuta Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_lematang_riverisde_glamping,
+            nama1 = "Lematang Riverside Glamping", lokasi1 = "📍 Desa Kuta Raya", kamar1 = "6 Kamar", img1 = R.drawable.img_glamping,
             nama2 = "Hotel Santika", lokasi2 = "📍 Jl. Lubuk Beringin 138, Bandara Lahat", kamar2 = "20 Kamar", img2 = R.drawable.img_hotel_santika
         )
 

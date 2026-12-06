@@ -2,13 +2,35 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- App & Card Backgrounds -->
     <color name="bg_app">#121212</color>
     <color name="bg_card">#1E1E1E</color>
     <color name="bg_topbar">#1E1E1E</color>
     <color name="bg_header">#1A2234</color>
     <color name="bg_input">#2A2A2A</color>
-    <color name="text_primary">#F1F5F9</color>
-    <color name="text_secondary">#94A3B8</color>
-    <color name="text_muted">#A0AEC0</color>
+    <color name="bg_subcard">#2A2A2A</color>
+    <color name="bg_tip_box">#2D2605</color>
+    <color name="bg_icon_circle">#2A2A2A</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_subtle">#64748B</color>
+    <color name="text_tip_box">#FEF08A</color>
+    <color name="text_amber">#FBBF24</color>
+
+    <!-- Structural & Borders -->
     <color name="divider_color">#2D3748</color>
+    <color name="card_stroke">#334155</color>
+    <color name="handle_bar">#475569</color>
+    <color name="icon_tint">#94A3B8</color>
+
+    <!-- Navy & Brand Accent Colors -->
+    <color name="navy_primary">#1A2436</color>
+    <color name="navy_card">#1A2436</color>
+    <color name="navy_card_text">#F8FAFC</color>
+    <color name="accent_yellow">#FACC15</color>
+    <color name="badge_yellow_text">#0F172A</color>
 </resources>

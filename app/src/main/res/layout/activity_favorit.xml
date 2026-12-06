@@ -4,7 +4,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC">
+    android:background="@color/bg_app">
 
     <!-- 1. TOP BAR -->
     <LinearLayout
@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="SumselTrip"
-            android:textColor="#0F172A"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -34,7 +34,7 @@
             android:layout_marginEnd="14dp"
             android:contentDescription="Notifikasi"
             android:src="@android:drawable/ic_popup_reminder"
-            app:tint="#0F172A" />
+            app:tint="@color/text_primary" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/btnProfileFavorit"
@@ -68,7 +68,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Favorit Kamu"
-            android:textColor="#0F172A"
+            android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -84,7 +84,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="16dp"
             android:text="Jelajahi kembali koleksi destinasi impianmu di Sumatera Selatan."
-            android:textColor="#64748B"
+            android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
         <androidx.recyclerview.widget.RecyclerView

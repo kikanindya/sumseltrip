@@ -92,6 +92,10 @@ class CrowdChartView @JvmOverloads constructor(
         val h = height.toFloat()
         if (w <= 0 || h <= 0) return
 
+        val isDark = (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        gridPaint.color = if (isDark) "#334155".toColorInt() else "#E5E7EB".toColorInt()
+        dotBorderPaint.color = if (isDark) "#1E1E1E".toColorInt() else Color.WHITE
+
         val paddingVert = 20f
         val chartHeight = h - (paddingVert * 2)
 

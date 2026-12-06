@@ -180,17 +180,17 @@ class DetailRencanaActivity : AppCompatActivity() {
     }
 
     private fun updateDayTabsUI() {
-        val activeBg = Color.parseColor("#000E21")
-        val inactiveBg = Color.WHITE
+        val activeBg = androidx.core.content.ContextCompat.getColor(this, R.color.navy_card)
+        val inactiveBg = androidx.core.content.ContextCompat.getColor(this, R.color.bg_card)
 
         val activeHeaderColor = Color.parseColor("#FFBF0C")
-        val inactiveHeaderColor = Color.parseColor("#43474E")
+        val inactiveHeaderColor = androidx.core.content.ContextCompat.getColor(this, R.color.text_muted)
 
         val activeTitleColor = Color.WHITE
-        val inactiveTitleColor = Color.parseColor("#1A1C1E")
+        val inactiveTitleColor = androidx.core.content.ContextCompat.getColor(this, R.color.text_primary)
 
         val activeSubColor = Color.parseColor("#B0BEC5")
-        val inactiveSubColor = Color.parseColor("#43474E")
+        val inactiveSubColor = androidx.core.content.ContextCompat.getColor(this, R.color.text_secondary)
 
         // Reset all tabs
         setDayTabStyle(cvDay1, tvDay1Header, tvDay1Title, tvDay1Sub, false, activeBg, inactiveBg, activeHeaderColor, inactiveHeaderColor, activeTitleColor, inactiveTitleColor, activeSubColor, inactiveSubColor)

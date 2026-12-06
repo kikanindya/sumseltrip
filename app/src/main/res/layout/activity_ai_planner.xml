@@ -5,7 +5,7 @@
     android:id="@+id/mainPlanner"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF9FC">
+    android:background="@color/bg_app">
 
     <!-- 1. HEADER TOP BAR -->
     <LinearLayout
@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:background="#FAF9FC"
+        android:background="@color/bg_topbar"
         android:elevation="2dp"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"

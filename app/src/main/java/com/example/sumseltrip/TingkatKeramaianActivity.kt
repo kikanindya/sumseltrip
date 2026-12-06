@@ -120,7 +120,7 @@ class TingkatKeramaianActivity : AppCompatActivity() {
                     btn?.setTextColor("#0F172A".toColorInt())
                 } else {
                     btn?.setBackgroundResource(R.drawable.bg_badge_yellow_soft)
-                    btn?.setTextColor("#334155".toColorInt())
+                    btn?.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.text_tip_box))
                 }
             }
         }

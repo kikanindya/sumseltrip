@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.switchmaterial.SwitchMaterial
 
 class ProfilActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,6 +30,21 @@ class ProfilActivity : BaseActivity() {
         // Navigasi ke Informasi Pribadi
         findViewById<LinearLayout>(R.id.itemInformasiPribadi)?.setOnClickListener {
             startActivity(Intent(this, InformasiPribadiActivity::class.java))
+        }
+
+        // Mode Gelap Switch
+        val switchDarkMode = findViewById<SwitchMaterial>(R.id.switchDarkMode)
+        val prefs = getSharedPreferences("settings_prefs", MODE_PRIVATE)
+        val isDark = prefs.getBoolean("dark_mode", false)
+        switchDarkMode?.isChecked = isDark
+
+        switchDarkMode?.setOnCheckedChangeListener { _, isChecked ->
+            prefs.edit().putBoolean("dark_mode", isChecked).apply()
+            if (isChecked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
         }
 
         // Notifikasi & Privasi serta Pusat Bantuan tidak diarahkan ke mana-mana

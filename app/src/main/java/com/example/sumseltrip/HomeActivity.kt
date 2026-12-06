@@ -52,10 +52,6 @@ class HomeActivity : BaseActivity() {
             bukaDetailWisata("gunung_dempo")
         }
 
-        findViewById<CardView>(R.id.cardPopulerKuliner)?.setOnClickListener {
-            bukaDetailWisata("danau_shuji")
-        }
-
         findViewById<CardView>(R.id.cardPopulerKemaro)?.setOnClickListener {
             bukaDetailWisata("pulau_kemaro")
         }
@@ -92,10 +88,6 @@ class HomeActivity : BaseActivity() {
         dot1 = findViewById(R.id.dot1)
         dot2 = findViewById(R.id.dot2)
         dot3 = findViewById(R.id.dot3)
-
-        findViewById<View>(R.id.bannerAmpera)?.setOnClickListener {
-            bukaDetailWisata("pulau_kemaro")
-        }
 
         findViewById<View>(R.id.bannerKebunTeh)?.setOnClickListener {
             bukaDetailWisata("kebun_teh")
