@@ -4,14 +4,21 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.switchmaterial.SwitchMaterial
+import kotlinx.coroutines.launch
 
 class ProfilActivity : BaseActivity() {
+
+    private val authRepository = AuthRepository()
+    private val userRepository = UserRepository()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -20,6 +27,26 @@ class ProfilActivity : BaseActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
+        }
+
+        val tvUsername = findViewById<TextView>(R.id.tvUsername)
+        val tvRole = findViewById<TextView>(R.id.tvRole)
+        val tvMemberId = findViewById<TextView>(R.id.tvMemberId)
+
+        // Ambil data nama asli user secara asynchronous dari Cloud Firestore (collection "users" berdasarkan UID)
+        val currentUid = authRepository.getCurrentUserUid()
+        if (currentUid != null) {
+            lifecycleScope.launch {
+                val result = userRepository.getUserProfile(currentUid)
+                if (result.isSuccess) {
+                    val profile = result.getOrNull()
+                    if (profile != null && profile.nama.isNotEmpty()) {
+                        tvUsername?.text = profile.nama
+                        tvRole?.text = if (profile.noHp.isNotEmpty()) profile.noHp else "Umum"
+                        tvMemberId?.text = "ID: ${profile.uid.take(8).uppercase()}"
+                    }
+                }
+            }
         }
 
         // Tombol kembali di header
@@ -47,12 +74,13 @@ class ProfilActivity : BaseActivity() {
             }
         }
 
-        // Notifikasi & Privasi serta Pusat Bantuan tidak diarahkan ke mana-mana
+        // Notifikasi & Privasi serta Pusat Bantuan
         findViewById<LinearLayout>(R.id.itemNotifikasiPrivasi)?.setOnClickListener(null)
         findViewById<LinearLayout>(R.id.itemPusatBantuan)?.setOnClickListener(null)
 
-        // Keluar Akun mengarahkan ke halaman login awal (MainActivity)
+        // Keluar Akun
         findViewById<AppCompatButton>(R.id.btnKeluarAkun)?.setOnClickListener {
+            authRepository.logout()
             val intent = Intent(this, MainActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -7,6 +8,7 @@
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="340dp"
+        android:contentDescription="Ampera"
         android:scaleType="centerCrop"
         android:src="@drawable/ampera" />
 
@@ -92,7 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="EMAIL"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -105,8 +107,8 @@
                     android:hint="Masukkan Email Anda"
                     android:inputType="textEmailAddress"
                     android:paddingHorizontal="16dp"
-                    android:textColor="#111827"
-                    android:textColorHint="#9CA3AF"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
                     android:textSize="14sp" />
 
                 <TextView
@@ -114,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="NAMA LENGKAP"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -127,8 +129,8 @@
                     android:hint="Masukkan Nama Lengkap Anda"
                     android:inputType="textPersonName"
                     android:paddingHorizontal="16dp"
-                    android:textColor="#111827"
-                    android:textColorHint="#9CA3AF"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
                     android:textSize="14sp" />
 
                 <TextView
@@ -136,7 +138,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="NO. TELEPON"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -149,8 +151,8 @@
                     android:hint="Masukkan No. Telepon Anda"
                     android:inputType="phone"
                     android:paddingHorizontal="16dp"
-                    android:textColor="#111827"
-                    android:textColorHint="#9CA3AF"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
                     android:textSize="14sp" />
 
                 <TextView
@@ -158,22 +160,30 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="PASSWORD"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <EditText
-                    android:id="@+id/etRegPassword"
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
-                    android:layout_height="46dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="Masukkan Password Anda"
-                    android:inputType="textPassword"
-                    android:paddingHorizontal="16dp"
-                    android:textColor="#111827"
-                    android:textColorHint="#9CA3AF"
-                    android:textSize="14sp" />
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="@color/text_secondary"
+                    app:hintEnabled="false">
+
+                    <EditText
+                        android:id="@+id/etRegPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_input"
+                        android:hint="Masukkan Password Anda"
+                        android:inputType="textPassword"
+                        android:paddingHorizontal="16dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnRegister"
@@ -199,7 +209,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Sudah Punya Akun? "
-                        android:textColor="#6B7280"
+                        android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
 
                     <TextView

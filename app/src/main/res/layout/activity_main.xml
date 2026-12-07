@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -8,6 +9,7 @@
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="380dp"
+        android:contentDescription="Ampera"
         android:scaleType="centerCrop"
         android:src="@drawable/ampera" />
 
@@ -81,7 +83,7 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- 3. Kotak Putih Melengkung (Form Login) -->
+        <!-- 3. Kotak Form Login -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -95,7 +97,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="EMAIL"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -108,8 +110,8 @@
                 android:hint="Masukkan Email Anda"
                 android:inputType="textEmailAddress"
                 android:paddingHorizontal="16dp"
-                android:textColor="#111827"
-                android:textColorHint="#9CA3AF"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
                 android:textSize="14sp" />
 
             <!-- Label & Input Password -->
@@ -118,22 +120,30 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="PASSWORD"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/etPassword"
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:background="@drawable/bg_input"
-                android:hint="Masukkan Password Anda"
-                android:inputType="textPassword"
-                android:paddingHorizontal="16dp"
-                android:textColor="#111827"
-                android:textColorHint="#9CA3AF"
-                android:textSize="14sp" />
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/text_secondary"
+                app:hintEnabled="false">
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="Masukkan Password Anda"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
+                    android:textSize="14sp" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Tombol Login -->
             <androidx.appcompat.widget.AppCompatButton
@@ -160,7 +170,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Belum Punya Akun? "
-                    android:textColor="#6B7280"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
                 <TextView
