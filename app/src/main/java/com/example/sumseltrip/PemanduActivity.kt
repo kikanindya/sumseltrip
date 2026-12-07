@@ -22,12 +22,10 @@ class PemanduActivity : BaseActivity() {
             insets
         }
 
-        // Tombol Kembali
         findViewById<ImageView>(R.id.btnBackPemandu)?.setOnClickListener {
             finish()
         }
 
-        // Hubungkan setiap tombol "Hubungi" ke WhatsApp
         hubungkanWhatsApp(
             buttonId = R.id.btnHubungiTransNusa,
             nomorWa = "083891501965",

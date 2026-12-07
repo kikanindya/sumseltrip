@@ -37,10 +37,10 @@
         <androidx.cardview.widget.CardView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/bg_card"
             app:cardCornerRadius="16dp"
             app:cardElevation="1dp"
-            app:strokeColor="#F1F5F9"
+            app:strokeColor="@color/card_stroke"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -56,7 +56,7 @@
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="3dp"
                     android:text="Mokasih tanyonyo Kanti!"
-                    android:textColor="#1A1C1E"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
                 <!-- Optional Recommendation Card inside Bot Message -->
@@ -116,7 +116,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="#F8FAFC"
+                        android:background="@color/bg_subcard"
                         android:orientation="vertical"
                         android:padding="10dp">
 
@@ -125,7 +125,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Pempek Musi Riverside Resto"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -135,7 +135,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="⭐ 4.9 (850+) • 📍 Kawasan Pasar 16 Ilir"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
 
                         <TextView
@@ -144,7 +144,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Kapal Selam Spesial • Cuko Pedas Gurih"
-                            android:textColor="#334155"
+                            android:textColor="@color/text_muted"
                             android:textSize="10sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -178,15 +178,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="36dp"
                         android:layout_marginTop="6dp"
-                        android:backgroundTint="#FFFFFF"
+                        android:backgroundTint="@color/bg_card"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:text="Rancang Itinerary 1 Hari"
                         android:textAllCaps="false"
-                        android:textColor="#002446"
+                        android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         app:cornerRadius="18dp"
-                        app:strokeColor="#CBD5E1"
+                        app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp" />
                 </LinearLayout>
 
@@ -200,7 +200,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginTop="3dp"
             android:text="10:14 • Asisten AI Sumsel"
-            android:textColor="#64748B"
+            android:textColor="@color/text_muted"
             android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

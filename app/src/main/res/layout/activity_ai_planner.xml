@@ -33,10 +33,10 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="1dp"
-                app:strokeColor="#E2E8F0"
+                app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
                 <ImageView
@@ -45,7 +45,7 @@
                     android:layout_gravity="center"
                     android:contentDescription="Kembali"
                     android:src="@drawable/ic_arrow_back_ios_new"
-                    app:tint="#002446" />
+                    app:tint="@color/text_primary" />
             </androidx.cardview.widget.CardView>
 
             <LinearLayout
@@ -72,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Atur Rencana Perjalanan"
-                    android:textColor="#002446"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -84,7 +84,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="4dp"
             android:text="Rencanakan liburan pintar &amp; estimasi budget otomatis"
-            android:textColor="#64748B"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -160,7 +160,7 @@
                         android:layout_height="14dp"
                         android:contentDescription="Pulang Pergi"
                         android:src="@drawable/ic_swap_horiz"
-                        app:tint="#475569" />
+                        app:tint="@color/text_secondary" />
 
                     <TextView
                         android:id="@+id/tvTabPulangPergi"
@@ -168,7 +168,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:text="Pulang Pergi"
-                        android:textColor="#475569"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -178,10 +178,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="2dp"
-                app:strokeColor="#F1F5F9"
+                app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -195,7 +195,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="KOTA ASAL"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -217,7 +217,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Pin"
                             android:src="@drawable/ic_location_pin"
-                            app:tint="#002446" />
+                            app:tint="@color/icon_tint" />
 
                         <TextView
                             android:id="@+id/tvKotaAsal"
@@ -227,7 +227,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_toEndOf="@id/ivIconKotaAsal"
                             android:text="Jakarta (CGK / HLP)"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -238,7 +238,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Dropdown"
                             android:src="@android:drawable/arrow_down_float"
-                            app:tint="#64748B" />
+                            app:tint="@color/text_secondary" />
                     </RelativeLayout>
 
                     <!-- Route Divider Indicator -->
@@ -251,7 +251,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_centerInParent="true"
-                            android:background="#E2E8F0" />
+                            android:background="@color/divider_color" />
 
                         <!-- Sekali Jalan Arrow Divider -->
                         <androidx.cardview.widget.CardView
@@ -259,7 +259,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:layout_centerInParent="true"
-                            app:cardBackgroundColor="#F1F5F9"
+                            app:cardBackgroundColor="@color/bg_input"
                             app:cardCornerRadius="12dp"
                             app:cardElevation="1dp">
 
@@ -268,7 +268,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:text="↓"
-                                android:textColor="#002446"
+                                android:textColor="@color/text_primary"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
                         </androidx.cardview.widget.CardView>
@@ -294,7 +294,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="DESTINASI WISATA TUJUAN"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -316,7 +316,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Compass"
                             android:src="@drawable/ic_compass"
-                            app:tint="#002446" />
+                            app:tint="@color/icon_tint" />
 
                         <TextView
                             android:id="@+id/tvDestinasiTujuan"
@@ -326,7 +326,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_toEndOf="@id/ivIconDestinasi"
                             android:text="Palembang (Ampera &amp; Kuliner)"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -337,7 +337,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Dropdown"
                             android:src="@android:drawable/arrow_down_float"
-                            app:tint="#64748B" />
+                            app:tint="@color/text_secondary" />
                     </RelativeLayout>
 
                 </LinearLayout>
@@ -348,10 +348,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="2dp"
-                app:strokeColor="#F1F5F9"
+                app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -365,7 +365,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="JUMLAH WISATAWAN"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -387,7 +387,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Wisatawan"
                             android:src="@drawable/ic_people"
-                            app:tint="#002446" />
+                            app:tint="@color/icon_tint" />
 
                         <TextView
                             android:id="@+id/tvJumlahWisatawan"
@@ -397,7 +397,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_toEndOf="@id/ivIconPeople"
                             android:text="2 Dewasa, 1 Anak"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -408,7 +408,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Dropdown"
                             android:src="@android:drawable/arrow_down_float"
-                            app:tint="#64748B" />
+                            app:tint="@color/text_secondary" />
                     </RelativeLayout>
 
                     <!-- Dates Row -->
@@ -429,7 +429,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="TANGGAL PERGI"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
 
@@ -451,7 +451,7 @@
                                     android:layout_centerVertical="true"
                                     android:contentDescription="Kalender"
                                     android:src="@drawable/ic_calendar"
-                                    app:tint="#002446" />
+                                    app:tint="@color/icon_tint" />
 
                                 <TextView
                                     android:id="@+id/tvTanggalPergi"
@@ -461,7 +461,7 @@
                                     android:layout_marginStart="8dp"
                                     android:layout_toEndOf="@id/ivIconCal1"
                                     android:text="24/03/2026"
-                                    android:textColor="#002446"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="13sp"
                                     android:textStyle="bold" />
                             </RelativeLayout>
@@ -482,7 +482,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="TANGGAL PULANG"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
 
@@ -504,7 +504,7 @@
                                     android:layout_centerVertical="true"
                                     android:contentDescription="Kalender"
                                     android:src="@drawable/ic_calendar"
-                                    app:tint="#002446" />
+                                    app:tint="@color/icon_tint" />
 
                                 <TextView
                                     android:id="@+id/tvTanggalPulang"
@@ -514,7 +514,7 @@
                                     android:layout_marginStart="8dp"
                                     android:layout_toEndOf="@id/ivIconCal2"
                                     android:text="27/03/2026"
-                                    android:textColor="#002446"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="13sp"
                                     android:textStyle="bold" />
                             </RelativeLayout>
@@ -527,7 +527,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="DURASI MENGINAP"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -549,7 +549,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Durasi"
                             android:src="@drawable/ic_moon"
-                            app:tint="#002446" />
+                            app:tint="@color/icon_tint" />
 
                         <TextView
                             android:id="@+id/tvDurasiMenginap"
@@ -559,7 +559,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_toEndOf="@id/ivIconMoon"
                             android:text="3 Malam"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -570,7 +570,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Dropdown"
                             android:src="@android:drawable/arrow_down_float"
-                            app:tint="#64748B" />
+                            app:tint="@color/text_secondary" />
                     </RelativeLayout>
 
                 </LinearLayout>
@@ -581,10 +581,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="2dp"
-                app:strokeColor="#F1F5F9"
+                app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -601,7 +601,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="PILIHAN TRANSPORTASI"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -611,7 +611,7 @@
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
                             android:text="Pilihan: Pesawat"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </RelativeLayout>
@@ -641,14 +641,14 @@
                                 android:layout_height="20dp"
                                 android:contentDescription="Bus"
                                 android:src="@drawable/ic_bus"
-                                app:tint="#334155" />
+                                app:tint="@color/text_secondary" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="Bus / Travel"
-                                android:textColor="#334155"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -671,14 +671,14 @@
                                 android:layout_height="20dp"
                                 android:contentDescription="Mobil"
                                 android:src="@drawable/ic_car"
-                                app:tint="#334155" />
+                                app:tint="@color/text_secondary" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="Mobil Pribadi"
-                                android:textColor="#334155"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -739,7 +739,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="TIPE PENGINAPAN"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -761,7 +761,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Hotel"
                             android:src="@drawable/ic_hotel"
-                            app:tint="#002446" />
+                            app:tint="@color/icon_tint" />
 
                         <TextView
                             android:id="@+id/tvTipePenginapan"
@@ -771,7 +771,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_toEndOf="@id/ivIconHotel"
                             android:text="Hotel Berbintang (⭐ 4/5)"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -782,7 +782,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Dropdown"
                             android:src="@android:drawable/arrow_down_float"
-                            app:tint="#64748B" />
+                            app:tint="@color/text_secondary" />
                     </RelativeLayout>
 
                 </LinearLayout>
@@ -793,15 +793,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="24dp"
-                app:cardElevation="2dp">
+                app:cardElevation="2dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_banner_navy_gradient"
-                    android:backgroundTint="#0D002446"
                     android:padding="16dp">
 
                     <androidx.cardview.widget.CardView
@@ -842,7 +842,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Gunakan Tour Guide"
-                                android:textColor="#002446"
+                                android:textColor="@color/text_primary"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
 
@@ -864,7 +864,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Didampingi pemandu lokal terverifikasi"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -884,10 +884,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="2dp"
-                app:strokeColor="#F1F5F9"
+                app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -904,7 +904,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="TARGET BUDGET PERJALANAN"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -913,7 +913,7 @@
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
                             android:text="Bisa disesuaikan"
-                            android:textColor="#94A3B8"
+                            android:textColor="@color/text_muted"
                             android:textSize="11sp" />
                     </RelativeLayout>
 
@@ -932,7 +932,7 @@
                             android:layout_alignParentStart="true"
                             android:layout_centerVertical="true"
                             android:text="Rp"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -947,7 +947,7 @@
                             android:background="@null"
                             android:inputType="number"
                             android:text="4.250.000"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -959,7 +959,7 @@
                             android:layout_centerVertical="true"
                             android:contentDescription="Calculated"
                             android:src="@drawable/ic_sparkles"
-                            app:tint="#002446" />
+                            app:tint="@color/icon_tint" />
                     </RelativeLayout>
 
                     <!-- Calculate Button -->
@@ -971,7 +971,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:foreground="?attr/selectableItemBackground"
-                        app:cardBackgroundColor="#002446"
+                        app:cardBackgroundColor="@color/navy_card"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="3dp">
 
@@ -994,7 +994,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
                                 android:text="Hitung &amp; Rancang dengan AI"
-                                android:textColor="#FFFFFF"
+                                android:textColor="@color/navy_card_text"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -1035,7 +1035,7 @@
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="Berdasarkan 4 Hari 3 Malam"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
                 </RelativeLayout>
 
@@ -1052,10 +1052,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardBackgroundColor="@color/bg_card"
                         app:cardCornerRadius="20dp"
                         app:cardElevation="2dp"
-                        app:strokeColor="#F1F5F9"
+                        app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -1086,7 +1086,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:text="Transportasi (PP)"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
 
                             <TextView
@@ -1095,7 +1095,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="Rp 2.000.000"
-                                android:textColor="#002446"
+                                android:textColor="@color/text_primary"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -1107,10 +1107,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardBackgroundColor="@color/bg_card"
                         app:cardCornerRadius="20dp"
                         app:cardElevation="2dp"
-                        app:strokeColor="#F1F5F9"
+                        app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -1140,7 +1140,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:text="Penginapan (Hotel)"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
 
                             <TextView
@@ -1149,7 +1149,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="Rp 900.000"
-                                android:textColor="#002446"
+                                android:textColor="@color/text_primary"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -1162,10 +1162,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="2dp"
-                    app:strokeColor="#F1F5F9"
+                    app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <RelativeLayout
@@ -1205,7 +1205,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Tiket Wisata &amp; Kuliner"
-                                android:textColor="#1E293B"
+                                android:textColor="@color/text_primary"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
@@ -1214,7 +1214,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="Museum, perahu Musi &amp; pempek"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
                         </LinearLayout>
 
@@ -1225,7 +1225,7 @@
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:text="Rp 1.350.000"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
                     </RelativeLayout>
@@ -1237,10 +1237,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="2dp"
-                    app:strokeColor="#F1F5F9"
+                    app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <RelativeLayout
@@ -1280,7 +1280,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Pemandu Lokal Berlisensi"
-                                android:textColor="#1E293B"
+                                android:textColor="@color/text_primary"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
@@ -1289,7 +1289,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="2 hari pendampingan rute"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
                         </LinearLayout>
 
@@ -1300,7 +1300,7 @@
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:text="Rp 450.000"
-                            android:textColor="#002446"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
                     </RelativeLayout>
@@ -1311,7 +1311,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    app:cardBackgroundColor="#002446"
+                    app:cardBackgroundColor="@color/navy_card"
                     app:cardCornerRadius="24dp"
                     app:cardElevation="4dp">
 
@@ -1383,7 +1383,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="#FAF9FC"
+        android:background="@color/bg_card"
         android:elevation="8dp"
         android:paddingHorizontal="20dp"
         android:paddingTop="12dp"
@@ -1396,7 +1396,7 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="#002446"
+            app:cardBackgroundColor="@color/navy_card"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp">
 
@@ -1411,7 +1411,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Lihat Rencana Perjalanan"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/navy_card_text"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -1421,7 +1421,7 @@
                     android:layout_marginStart="8dp"
                     android:contentDescription="Lanjut"
                     android:src="@drawable/ic_chevron_right"
-                    app:tint="#FFFFFF" />
+                    app:tint="@color/navy_card_text" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
     </LinearLayout>
