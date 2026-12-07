@@ -43,6 +43,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".InformasiPribadiActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".HasilPencarianActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -51,10 +55,34 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".DetailUlasanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".TingkatKeramaianActivity"
             android:exported="false" />
         <activity
             android:name=".PemanduActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DestinasiPopulerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".AsistenAiActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SumselTrip.Translucent" />
+        <activity
+            android:name=".ChatbotActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".AiPlannerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DetailRencanaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

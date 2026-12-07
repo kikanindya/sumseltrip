@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Top Grab Handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:background="#CBD5E1" />
+
+    <TextView
+        android:id="@+id/tvItineraryTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Rencana Perjalanan Palembang"
+        android:textColor="#002446"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvItinerarySubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Tipe: Pulang Pergi • Total Budget Rp 4.700.000"
+        android:textColor="#64748B"
+        android:textSize="12sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="12dp"
+        android:background="#E2E8F0" />
+
+    <!-- Day 1 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_yellow_soft"
+            android:backgroundTint="#FFBF0C"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:text="HARI 1 • Kedatangan &amp; Kuliner Tepi Musi"
+            android:textColor="#002446"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2dp"
+            android:text="• Tiba di Palembang &amp; Check-in Hotel Berbintang\n• Menikmati sunset Jembatan Ampera di Pempek Musi Riverside Resto"
+            android:textColor="#334155"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Day 2 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_yellow_soft"
+            android:backgroundTint="#FFBF0C"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:text="HARI 2 • Wisata Ikonik &amp; Pulau Kemaro"
+            android:textColor="#002446"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2dp"
+            android:text="• Penyeberangan Perahu Ketek ke Pulau Kemaro &amp; Pagoda 9 Lantai\n• Keliling Benteng Kuto Besak (BKB) &amp; Naik LRT Sumsel Stasiun Ampera"
+            android:textColor="#334155"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Day 3 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_yellow_soft"
+            android:backgroundTint="#FFBF0C"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:text="HARI 3 • Sejarah Sriwijaya &amp; Souvenir Khas"
+            android:textColor="#002446"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2dp"
+            android:text="• Kunjungan Museum Sriwijaya &amp; Candi Bumi Ayu\n• Belanja kain Songket &amp; oleh-oleh Pempek Vico Paket Vakum"
+            android:textColor="#334155"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnCloseItinerary"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#002446"
+        android:text="Tutup Rencana"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="14dp" />
+</LinearLayout>

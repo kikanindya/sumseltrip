@@ -4,7 +4,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/bg_app"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -69,8 +69,7 @@
                     android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:contentDescription="Favorit"
-                    android:src="@android:drawable/btn_star_big_off"
-                    app:tint="#FFFFFF" />
+                    android:src="@drawable/ic_heart_outline" />
             </androidx.cardview.widget.CardView>
 
             <!-- Badge Rating, Judul & Lokasi -->
@@ -164,14 +163,14 @@
                     android:layout_height="4dp"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="14dp"
-                    android:background="#CBD5E1" />
+                    android:background="@color/handle_bar" />
 
                 <!-- DESKRIPSI -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Deskripsi"
-                    android:textColor="#0F172A"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -221,7 +220,7 @@
                     android:layout_marginTop="12dp"
                     android:lineSpacingExtra="4dp"
                     android:text="Kebun Teh Pagar Alam adalah perkebunan teh luas di kaki Gunung Dempo dengan pemandangan hijau yang indah dan udara sejuk. Tempat ini cocok untuk bersantai, berfoto, dan menikmati suasana alam yang asri."
-                    android:textColor="#475569"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
                 <!-- FASILITAS -->
@@ -230,7 +229,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:text="Fasilitas"
-                    android:textColor="#002B49"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -242,7 +241,7 @@
                     app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="1dp"
-                    app:strokeColor="#FACC15"
+                    app:strokeColor="@color/accent_yellow"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -255,14 +254,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="🛏️ Penginapan"
-                            android:textColor="#0F172A"
-                            android:textSize="15sp"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
                             android:textStyle="bold" />
 
                         <HorizontalScrollView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="12dp"
                             android:scrollbars="none">
 
                             <LinearLayout
@@ -272,23 +271,23 @@
 
                                 <!-- Penginapan 1 -->
                                 <androidx.cardview.widget.CardView
-                                    android:layout_width="210dp"
+                                    android:layout_width="240dp"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginEnd="12dp"
+                                    android:layout_marginEnd="14dp"
                                     app:cardBackgroundColor="@color/bg_card"
-                                    app:cardCornerRadius="12dp"
-                                    app:cardElevation="1dp">
+                                    app:cardCornerRadius="16dp"
+                                    app:cardElevation="2dp">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
                                         android:orientation="vertical"
-                                        android:padding="10dp">
+                                        android:padding="12dp">
 
                                         <ImageView
                                             android:id="@+id/imgPenginapan1"
                                             android:layout_width="match_parent"
-                                            android:layout_height="100dp"
+                                            android:layout_height="120dp"
                                             android:contentDescription="Penginapan 1"
                                             android:scaleType="centerCrop"
                                             android:src="@drawable/img_glamping" />
@@ -297,25 +296,29 @@
                                             android:id="@+id/tvNamaPenginapan1"
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="8dp"
+                                            android:layout_marginTop="10dp"
+                                            android:ellipsize="end"
+                                            android:maxLines="1"
                                             android:text="Dempo Highland Glamping"
-                                            android:textColor="#0F172A"
-                                            android:textSize="13sp"
+                                            android:textColor="@color/text_primary"
+                                            android:textSize="14sp"
                                             android:textStyle="bold" />
 
                                         <TextView
                                             android:id="@+id/tvLokasiPenginapan1"
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="2dp"
+                                            android:layout_marginTop="3dp"
+                                            android:ellipsize="end"
+                                            android:maxLines="1"
                                             android:text="📍 Kampung II, Gunung Dempo"
-                                            android:textColor="#64748B"
-                                            android:textSize="10sp" />
+                                            android:textColor="@color/text_muted"
+                                            android:textSize="11sp" />
 
                                         <LinearLayout
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="10dp"
+                                            android:layout_marginTop="12dp"
                                             android:gravity="center_vertical"
                                             android:orientation="horizontal">
 
@@ -324,45 +327,52 @@
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
-                                                android:text="8 Kamar, 4 Orang"
-                                                android:textColor="#854D0E"
-                                                android:textSize="10sp"
+                                                android:ellipsize="end"
+                                                android:maxLines="1"
+                                                android:text="8 Kamar"
+                                                android:textColor="@color/text_amber"
+                                                android:textSize="12sp"
                                                 android:textStyle="bold" />
 
-                                            <Button
+                                            <com.google.android.material.button.MaterialButton
                                                 android:id="@+id/btnHubungiGlamping"
                                                 android:layout_width="wrap_content"
-                                                android:layout_height="28dp"
-                                                android:backgroundTint="#002B49"
+                                                android:layout_height="36dp"
                                                 android:minWidth="0dp"
                                                 android:minHeight="0dp"
-                                                android:paddingHorizontal="12dp"
+                                                android:paddingHorizontal="16dp"
+                                                android:paddingVertical="0dp"
                                                 android:text="Hubungi"
                                                 android:textAllCaps="false"
-                                                android:textColor="#FFFFFF"
-                                                android:textSize="10sp" />
+                                                android:textColor="@color/navy_card_text"
+                                                android:textSize="12sp"
+                                                android:textStyle="bold"
+                                                app:backgroundTint="@color/navy_card"
+                                                app:cornerRadius="18dp"
+                                                android:insetTop="0dp"
+                                                android:insetBottom="0dp" />
                                         </LinearLayout>
                                     </LinearLayout>
                                 </androidx.cardview.widget.CardView>
 
                                 <!-- Penginapan 2 -->
                                 <androidx.cardview.widget.CardView
-                                    android:layout_width="210dp"
+                                    android:layout_width="240dp"
                                     android:layout_height="wrap_content"
                                     app:cardBackgroundColor="@color/bg_card"
-                                    app:cardCornerRadius="12dp"
-                                    app:cardElevation="1dp">
+                                    app:cardCornerRadius="16dp"
+                                    app:cardElevation="2dp">
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
                                         android:orientation="vertical"
-                                        android:padding="10dp">
+                                        android:padding="12dp">
 
                                         <ImageView
                                             android:id="@+id/imgPenginapan2"
                                             android:layout_width="match_parent"
-                                            android:layout_height="100dp"
+                                            android:layout_height="120dp"
                                             android:contentDescription="Penginapan 2"
                                             android:scaleType="centerCrop"
                                             android:src="@drawable/img_villa" />
@@ -371,25 +381,29 @@
                                             android:id="@+id/tvNamaPenginapan2"
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="8dp"
+                                            android:layout_marginTop="10dp"
+                                            android:ellipsize="end"
+                                            android:maxLines="1"
                                             android:text="Villa Rumah Terbuka"
-                                            android:textColor="#0F172A"
-                                            android:textSize="13sp"
+                                            android:textColor="@color/text_primary"
+                                            android:textSize="14sp"
                                             android:textStyle="bold" />
 
                                         <TextView
                                             android:id="@+id/tvLokasiPenginapan2"
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="2dp"
+                                            android:layout_marginTop="3dp"
+                                            android:ellipsize="end"
+                                            android:maxLines="1"
                                             android:text="📍 Jl. Laskar Wanita Mentri"
-                                            android:textColor="#64748B"
-                                            android:textSize="10sp" />
+                                            android:textColor="@color/text_muted"
+                                            android:textSize="11sp" />
 
                                         <LinearLayout
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginTop="10dp"
+                                            android:layout_marginTop="12dp"
                                             android:gravity="center_vertical"
                                             android:orientation="horizontal">
 
@@ -398,28 +412,61 @@
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
-                                                android:text="2 kamar"
-                                                android:textColor="#854D0E"
-                                                android:textSize="10sp"
+                                                android:ellipsize="end"
+                                                android:maxLines="1"
+                                                android:text="2 Kamar"
+                                                android:textColor="@color/text_amber"
+                                                android:textSize="12sp"
                                                 android:textStyle="bold" />
 
-                                            <Button
+                                            <com.google.android.material.button.MaterialButton
                                                 android:id="@+id/btnHubungiVilla"
                                                 android:layout_width="wrap_content"
-                                                android:layout_height="28dp"
-                                                android:backgroundTint="#002B49"
+                                                android:layout_height="36dp"
                                                 android:minWidth="0dp"
                                                 android:minHeight="0dp"
-                                                android:paddingHorizontal="12dp"
+                                                android:paddingHorizontal="16dp"
+                                                android:paddingVertical="0dp"
                                                 android:text="Hubungi"
                                                 android:textAllCaps="false"
-                                                android:textColor="#FFFFFF"
-                                                android:textSize="10sp" />
+                                                android:textColor="@color/navy_card_text"
+                                                android:textSize="12sp"
+                                                android:textStyle="bold"
+                                                app:backgroundTint="@color/navy_card"
+                                                app:cornerRadius="18dp"
+                                                android:insetTop="0dp"
+                                                android:insetBottom="0dp" />
                                         </LinearLayout>
                                     </LinearLayout>
                                 </androidx.cardview.widget.CardView>
                             </LinearLayout>
                         </HorizontalScrollView>
+
+                        <!-- Indikator Titik (Pagination Dots) -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="14dp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:background="@drawable/bg_dot_active" />
+
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_dot_inactive" />
+
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_dot_inactive" />
+                        </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -431,7 +478,7 @@
                     app:cardBackgroundColor="@color/bg_card"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="1dp"
-                    app:strokeColor="#FACC15"
+                    app:strokeColor="@color/accent_yellow"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -446,7 +493,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="12dp"
                             android:text="🪂 Wahana di Sekitar Kebun Teh"
-                            android:textColor="#0F172A"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -623,7 +670,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="10dp"
                             android:text="ⓘ Informasi Tambahan"
-                            android:textColor="#0F172A"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -639,10 +686,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="6dp"
                                 android:layout_weight="1"
-                                android:background="#F8FAFC"
+                                android:background="@color/bg_subcard"
                                 android:padding="10dp"
                                 android:text="✔ Konfirmasi instan\nE-tiket langsung aktif"
-                                android:textColor="#334155"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="10sp" />
 
                             <TextView
@@ -651,10 +698,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
                                 android:layout_weight="1"
-                                android:background="#F8FAFC"
+                                android:background="@color/bg_subcard"
                                 android:padding="10dp"
                                 android:text="🛡 Non-refundable\nSesudah hari ditukar"
-                                android:textColor="#334155"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="10sp" />
                         </LinearLayout>
 
@@ -662,27 +709,30 @@
                             android:id="@+id/tvTipsWisata"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="#FEF9C3"
+                            android:background="@color/bg_tip_box"
                             android:lineSpacingExtra="2dp"
                             android:padding="10dp"
                             android:text="Dianjurkan datang saat pagi hari sebelum pukul 08.00 untuk menikmati panorama kabut tipis dan udara terdingin lereng Gunung Dempo."
-                            android:textColor="#854D0E"
+                            android:textColor="@color/text_tip_box"
                             android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <!-- TOMBOL LIHAT TINGKAT KERAMAIAN -->
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnKeramaian"
                     android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="16dp"
-                    android:backgroundTint="#FACC15"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="18dp"
                     android:text="Lihat Tingkat Keramaian  &gt;"
                     android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/badge_yellow_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/accent_yellow"
+                    app:cornerRadius="14dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
 
                 <!-- 3. ULASAN PENGUNJUNG (RINGKASAN + 2 KARTU ULASAN BARU) -->
                 <LinearLayout
@@ -697,7 +747,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Ulasan Pengunjung"
-                        android:textColor="#0F172A"
+                        android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -706,7 +756,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="★ 4.9 (124)"
-                        android:textColor="#0F172A"
+                        android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -731,7 +781,7 @@
                         <LinearLayout
                             android:layout_width="82dp"
                             android:layout_height="82dp"
-                            android:background="#002B49"
+                            android:background="@color/navy_card"
                             android:gravity="center"
                             android:orientation="vertical">
 
@@ -775,8 +825,8 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
-                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="5" android:textColor="#0F172A" android:textSize="10sp" android:textStyle="bold" />
-                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="85" android:progressBackgroundTint="#E2E8F0" android:progressTint="#FACC15" />
+                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="5" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="85" android:progressBackgroundTint="@color/divider_color" android:progressTint="#FACC15" />
                             </LinearLayout>
 
                             <!-- Baris 4 -->
@@ -786,8 +836,8 @@
                                 android:layout_marginTop="4dp"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
-                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="4" android:textColor="#0F172A" android:textSize="10sp" android:textStyle="bold" />
-                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="75" android:progressBackgroundTint="#E2E8F0" android:progressTint="#FACC15" />
+                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="4" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="75" android:progressBackgroundTint="@color/divider_color" android:progressTint="#FACC15" />
                             </LinearLayout>
 
                             <!-- Baris 3 -->
@@ -797,8 +847,8 @@
                                 android:layout_marginTop="4dp"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
-                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="3" android:textColor="#0F172A" android:textSize="10sp" android:textStyle="bold" />
-                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="30" android:progressBackgroundTint="#E2E8F0" android:progressTint="#FACC15" />
+                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="3" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="30" android:progressBackgroundTint="@color/divider_color" android:progressTint="#FACC15" />
                             </LinearLayout>
 
                             <!-- Baris 2 -->
@@ -808,8 +858,8 @@
                                 android:layout_marginTop="4dp"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
-                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="2" android:textColor="#0F172A" android:textSize="10sp" android:textStyle="bold" />
-                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="10" android:progressBackgroundTint="#E2E8F0" android:progressTint="#FACC15" />
+                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="2" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="10" android:progressBackgroundTint="@color/divider_color" android:progressTint="#FACC15" />
                             </LinearLayout>
 
                             <!-- Baris 1 -->
@@ -819,8 +869,8 @@
                                 android:layout_marginTop="4dp"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
-                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="1" android:textColor="#0F172A" android:textSize="10sp" android:textStyle="bold" />
-                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="4" android:progressBackgroundTint="#E2E8F0" android:progressTint="#FACC15" />
+                                <TextView android:layout_width="14dp" android:layout_height="wrap_content" android:text="1" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="6dp" android:layout_marginStart="6dp" android:layout_weight="1" android:max="100" android:progress="4" android:progressBackgroundTint="@color/divider_color" android:progressTint="#FACC15" />
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
@@ -871,7 +921,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Budi Santoso"
-                                    android:textColor="#0F172A"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="12sp"
                                     android:textStyle="bold" />
 
@@ -888,7 +938,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="2 hari yang lalu"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/text_muted"
                                 android:textSize="10sp" />
                         </LinearLayout>
 
@@ -899,11 +949,12 @@
                             android:layout_marginTop="8dp"
                             android:lineSpacingExtra="3dp"
                             android:text="Udara sejuk dan pemandangan hamparan tehnya bikin betah."
-                            android:textColor="#334155"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
 
                         <!-- Foto Lampiran Ulasan 1 -->
                         <LinearLayout
+                            android:id="@+id/layoutFotoUlasan1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
@@ -940,7 +991,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="👍 24"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_muted"
                                 android:textSize="11sp" />
 
                             <TextView
@@ -949,7 +1000,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="16dp"
                                 android:text="💬 Balas"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_muted"
                                 android:textSize="11sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -1000,7 +1051,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Siti Aminah"
-                                    android:textColor="#0F172A"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="12sp"
                                     android:textStyle="bold" />
 
@@ -1017,7 +1068,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="1 minggu yang lalu"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/text_muted"
                                 android:textSize="10sp" />
                         </LinearLayout>
 
@@ -1028,8 +1079,34 @@
                             android:layout_marginTop="8dp"
                             android:lineSpacingExtra="3dp"
                             android:text="Pengalaman yang sangat berkesan berkunjung ke sini bersama keluarga."
-                            android:textColor="#334155"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
+
+                        <!-- Foto Lampiran Ulasan 2 -->
+                        <LinearLayout
+                            android:id="@+id/layoutFotoUlasan2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan2A"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:layout_marginEnd="8dp"
+                                android:contentDescription="Foto Ulasan 2A"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_gunung_dempo" />
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan2B"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:contentDescription="Foto Ulasan 2B"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_glamping" />
+                        </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -1043,7 +1120,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="👍 24"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_muted"
                                 android:textSize="11sp" />
 
                             <TextView
@@ -1052,7 +1129,137 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="16dp"
                                 android:text="💬 Balas"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_muted"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- KARTU ULASAN 3 -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardUlasanKetiga"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/bg_card"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvInisialUlasan3"
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:background="#DBEAFE"
+                                android:gravity="center"
+                                android:text="RD"
+                                android:textColor="#0F172A"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvNamaUlasan3"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Rizky Darmawan"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="★★★★★"
+                                    android:textColor="#FACC15"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvWaktuUlasan3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="2 minggu yang lalu"
+                                android:textColor="@color/text_muted"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvIsiUlasan3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Salah satu gunung favorit di Sumatera Selatan."
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+
+                        <!-- Foto Lampiran Ulasan 3 -->
+                        <LinearLayout
+                            android:id="@+id/layoutFotoUlasan3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan3A"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:layout_marginEnd="8dp"
+                                android:contentDescription="Foto Ulasan 3A"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_gunung_dempo" />
+
+                            <ImageView
+                                android:id="@+id/imgFotoUlasan3B"
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:contentDescription="Foto Ulasan 3B"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/img_glamping" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvLikeUlasan3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="👍 38"
+                                android:textColor="@color/text_muted"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvBalasUlasan3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="16dp"
+                                android:text="💬 Balas"
+                                android:textColor="@color/text_muted"
                                 android:textSize="11sp" />
                         </LinearLayout>
                     </LinearLayout>

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/bg_app"
     tools:context=".PemanduActivity">
 
     <!-- TOP BAR: TOUR GUIDE SUMATERA SELATAN -->
@@ -29,7 +29,7 @@
             android:layout_height="28dp"
             android:padding="4dp"
             android:src="?attr/homeAsUpIndicator"
-            app:tint="#0F172A" />
+            app:tint="@color/text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -42,7 +42,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tour Guide"
-                android:textColor="#0F172A"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="SUMATERA SELATAN"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -85,7 +85,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Rekomendasi "
-                    android:textColor="#1E293B"
+                    android:textColor="@color/text_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
@@ -98,7 +98,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Terbaik"
-                        android:textColor="#0F172A"
+                        android:textColor="@color/text_primary"
                         android:textSize="22sp"
                         android:textStyle="bold" />
 
@@ -106,7 +106,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="3dp"
                         android:layout_marginTop="1dp"
-                        android:background="#F59E0B" />
+                        android:background="@color/accent_yellow" />
                 </LinearLayout>
 
                 <TextView
@@ -137,7 +137,7 @@
                         android:layout_height="wrap_content"
                         android:lineSpacingExtra="3dp"
                         android:text="Semua pemandu kami telah melewati proses verifikasi ketat untuk keamanan dan kenyamanan Anda."
-                        android:textColor="#475569"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
                     <!-- Badge Row 1 -->
@@ -145,7 +145,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:background="#0F172A"
+                        android:background="@color/navy_primary"
                         android:orientation="horizontal"
                         android:paddingVertical="10dp">
 
@@ -159,15 +159,15 @@
                             <ImageView
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
-                                android:src="@android:drawable/ic_secure"
-                                app:tint="#F59E0B" />
+                                android:src="@drawable/ic_verified_check"
+                                app:tint="@color/accent_yellow" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="3dp"
                                 android:text="KEAMANAN"
-                                android:textColor="#FFFFFF"
+                                android:textColor="@color/navy_card_text"
                                 android:textSize="8sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -175,7 +175,7 @@
                         <View
                             android:layout_width="1dp"
                             android:layout_height="match_parent"
-                            android:background="#334155" />
+                            android:background="@color/card_stroke" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -187,76 +187,15 @@
                             <ImageView
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
-                                android:src="@android:drawable/checkbox_on_background"
-                                app:tint="#F59E0B" />
+                                android:src="@drawable/ic_check"
+                                app:tint="@color/accent_yellow" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="3dp"
                                 android:text="TERVERIFIKASI"
-                                android:textColor="#FFFFFF"
-                                android:textSize="8sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Badge Row 2 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:background="#0F172A"
-                        android:orientation="horizontal"
-                        android:paddingVertical="10dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@android:drawable/ic_menu_myplaces"
-                                app:tint="#F59E0B" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp"
-                                android:text="TERPERCAYA"
-                                android:textColor="#FFFFFF"
-                                android:textSize="8sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="1dp"
-                            android:layout_height="match_parent"
-                            android:background="#334155" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@android:drawable/ic_menu_help"
-                                app:tint="#F59E0B" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp"
-                                android:text="24/7 SUPPORT"
-                                android:textColor="#FFFFFF"
+                                android:textColor="@color/navy_card_text"
                                 android:textSize="8sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -268,7 +207,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="0.95"
-                    app:cardBackgroundColor="#002B49"
+                    app:cardBackgroundColor="@color/navy_primary"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
 
@@ -289,23 +228,23 @@
                                 android:layout_width="26dp"
                                 android:layout_height="26dp"
                                 android:src="@drawable/ic_nav_profil"
-                                app:tint="#FFFFFF" />
+                                app:tint="@color/navy_card_text" />
 
                             <ImageView
                                 android:layout_width="26dp"
                                 android:layout_height="26dp"
                                 android:layout_marginStart="-6dp"
                                 android:src="@drawable/ic_nav_profil"
-                                app:tint="#E2E8F0" />
+                                app:tint="@color/text_muted" />
 
                             <TextView
                                 android:layout_width="26dp"
                                 android:layout_height="26dp"
                                 android:layout_marginStart="-6dp"
-                                android:background="#FACC15"
+                                android:background="@color/accent_yellow"
                                 android:gravity="center"
                                 android:text="+5k"
-                                android:textColor="#0F172A"
+                                android:textColor="@color/badge_yellow_text"
                                 android:textSize="9sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -316,7 +255,7 @@
                             android:layout_marginTop="8dp"
                             android:gravity="center"
                             android:text="Dipercaya oleh\nribuan\npenjelajah"
-                            android:textColor="#FFFFFF"
+                            android:textColor="@color/navy_card_text"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -330,7 +269,9 @@
                 android:layout_marginTop="20dp"
                 app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="3dp">
+                app:cardElevation="3dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -351,16 +292,16 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_gunung_dempo" />
+                                android:src="@drawable/img_cvtras" />
 
                             <TextView
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
                                 android:layout_gravity="bottom|end"
-                                android:background="#FACC15"
+                                android:background="@color/accent_yellow"
                                 android:gravity="center"
                                 android:text="✓"
-                                android:textColor="#0F172A"
+                                android:textColor="@color/badge_yellow_text"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
                         </FrameLayout>
@@ -385,7 +326,7 @@
                                     android:ellipsize="end"
                                     android:maxLines="1"
                                     android:text="CV Trans Antar Nusa"
-                                    android:textColor="#0F172A"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
 
@@ -393,11 +334,11 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="6dp"
-                                    android:background="#DBEAFE"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="5+ YEARS"
-                                    android:textColor="#1D4ED8"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="9sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -407,7 +348,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="⭐ 4.9 (120 reviews)"
-                                android:textColor="#475569"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
 
                             <LinearLayout
@@ -419,22 +360,22 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:background="#EFF6FF"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="Sejarah &amp; Budaya"
-                                    android:textColor="#1E40AF"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="6dp"
-                                    android:background="#EFF6FF"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="Kuliner Lokal"
-                                    android:textColor="#1E40AF"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
                             </LinearLayout>
                         </LinearLayout>
@@ -444,7 +385,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginVertical="14dp"
-                        android:background="#F1F5F9" />
+                        android:background="@color/divider_color" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -462,14 +403,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Tarif harian"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_muted"
                                 android:textSize="11sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Rp 200.000 / hari"
-                                android:textColor="#0F172A"
+                                android:textColor="@color/text_primary"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -478,10 +419,10 @@
                             android:id="@+id/btnHubungiTransNusa"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:backgroundTint="#002B49"
+                            android:backgroundTint="@color/navy_primary"
                             android:paddingHorizontal="18dp"
                             android:text="Hubungi"
-                            android:textColor="#FFFFFF"
+                            android:textColor="@color/navy_card_text"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -494,7 +435,9 @@
                 android:layout_marginTop="18dp"
                 app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="3dp">
+                app:cardElevation="3dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -515,16 +458,16 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_pulau_kemaro" />
+                                android:src="@drawable/img_putrawijaya" />
 
                             <TextView
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
                                 android:layout_gravity="bottom|end"
-                                android:background="#FACC15"
+                                android:background="@color/accent_yellow"
                                 android:gravity="center"
                                 android:text="✓"
-                                android:textColor="#0F172A"
+                                android:textColor="@color/badge_yellow_text"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
                         </FrameLayout>
@@ -549,7 +492,7 @@
                                     android:ellipsize="end"
                                     android:maxLines="1"
                                     android:text="Putra Wijaya"
-                                    android:textColor="#0F172A"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
 
@@ -557,11 +500,11 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="6dp"
-                                    android:background="#DBEAFE"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="3+ YEARS"
-                                    android:textColor="#1D4ED8"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="9sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -571,7 +514,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="⭐ 4.8 (95 reviews)"
-                                android:textColor="#475569"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
 
                             <LinearLayout
@@ -583,22 +526,22 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:background="#EFF6FF"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="Fotografi"
-                                    android:textColor="#1E40AF"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="6dp"
-                                    android:background="#EFF6FF"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="Kuliner Lokal"
-                                    android:textColor="#1E40AF"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
                             </LinearLayout>
                         </LinearLayout>
@@ -608,7 +551,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginVertical="14dp"
-                        android:background="#F1F5F9" />
+                        android:background="@color/divider_color" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -626,14 +569,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Tarif harian"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_muted"
                                 android:textSize="11sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Rp 150.000 / hari"
-                                android:textColor="#0F172A"
+                                android:textColor="@color/text_primary"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -642,10 +585,10 @@
                             android:id="@+id/btnHubungiPutraWijaya"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:backgroundTint="#002B49"
+                            android:backgroundTint="@color/navy_primary"
                             android:paddingHorizontal="18dp"
                             android:text="Hubungi"
-                            android:textColor="#FFFFFF"
+                            android:textColor="@color/navy_card_text"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -658,7 +601,9 @@
                 android:layout_marginTop="18dp"
                 app:cardBackgroundColor="@color/bg_card"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="3dp">
+                app:cardElevation="3dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -679,16 +624,16 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:scaleType="centerCrop"
-                                android:src="@drawable/img_villa" />
+                                android:src="@drawable/img_kenzitour" />
 
                             <TextView
                                 android:layout_width="18dp"
                                 android:layout_height="18dp"
                                 android:layout_gravity="bottom|end"
-                                android:background="#FACC15"
+                                android:background="@color/accent_yellow"
                                 android:gravity="center"
                                 android:text="✓"
-                                android:textColor="#0F172A"
+                                android:textColor="@color/badge_yellow_text"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
                         </FrameLayout>
@@ -713,7 +658,7 @@
                                     android:ellipsize="end"
                                     android:maxLines="1"
                                     android:text="Kenzi Tour Palembang"
-                                    android:textColor="#0F172A"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
 
@@ -721,11 +666,11 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="6dp"
-                                    android:background="#DBEAFE"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="10+ YEARS"
-                                    android:textColor="#1D4ED8"
+                                    android:textColor="@color/text_primary"
                                     android:textSize="9sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -735,7 +680,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="⭐ 5.0 (210 reviews)"
-                                android:textColor="#475569"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="11sp" />
 
                             <LinearLayout
@@ -747,22 +692,22 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:background="#EFF6FF"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="Sejarah &amp; Budaya"
-                                    android:textColor="#1E40AF"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="6dp"
-                                    android:background="#EFF6FF"
+                                    android:background="@color/bg_subcard"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="3dp"
                                     android:text="VIP Transport"
-                                    android:textColor="#1E40AF"
+                                    android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
                             </LinearLayout>
                         </LinearLayout>
@@ -772,7 +717,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginVertical="14dp"
-                        android:background="#F1F5F9" />
+                        android:background="@color/divider_color" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -790,14 +735,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Tarif harian"
-                                android:textColor="#64748B"
+                                android:textColor="@color/text_muted"
                                 android:textSize="11sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Rp 250.000 / hari"
-                                android:textColor="#0F172A"
+                                android:textColor="@color/text_primary"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -806,10 +751,10 @@
                             android:id="@+id/btnHubungiKenziTour"
                             android:layout_width="wrap_content"
                             android:layout_height="38dp"
-                            android:backgroundTint="#002B49"
+                            android:backgroundTint="@color/navy_primary"
                             android:paddingHorizontal="18dp"
                             android:text="Hubungi"
-                            android:textColor="#FFFFFF"
+                            android:textColor="@color/navy_card_text"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -859,7 +804,7 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="56dp"
                 android:layout_height="56dp"
-                app:cardBackgroundColor="#EAB308"
+                app:cardBackgroundColor="@color/accent_yellow"
                 app:cardCornerRadius="28dp"
                 app:cardElevation="6dp">
 
@@ -869,7 +814,7 @@
                     android:layout_gravity="center"
                     android:contentDescription="Pemandu"
                     android:src="@drawable/ic_nav_profil"
-                    app:tint="#FFFFFF" />
+                    app:tint="@color/badge_yellow_text" />
             </androidx.cardview.widget.CardView>
 
             <TextView
@@ -877,7 +822,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Pemandu"
-                android:textColor="#EAB308"
+                android:textColor="@color/accent_yellow"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>

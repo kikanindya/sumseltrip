@@ -6,5 +6,7 @@ data class DestinasiModel(
     val lokasi: String,
     val rating: String,
     val kategori: String,
-    val imageResId: Int
+    val imageResId: Int,
+    val badge: String? = null,
+    val harga: String = "Gratis"
 )
