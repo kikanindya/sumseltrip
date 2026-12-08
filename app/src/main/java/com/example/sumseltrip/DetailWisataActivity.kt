@@ -17,10 +17,13 @@ import androidx.core.graphics.toColorInt
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class DetailWisataActivity : AppCompatActivity() {
 
     private lateinit var wisataId: String
+    private val wisataRepository = WisataRepository()
 
     data class ReviewItem(
         val inisial: String,
@@ -99,11 +102,23 @@ class DetailWisataActivity : AppCompatActivity() {
         var isFav = FavoritManager.isFavorite(this, wisataId)
         updateFavoriteUI(isFav)
 
-        val toggleAction = View.OnClickListener {
-            isFav = FavoritManager.toggleFavorite(this, wisataId)
+        lifecycleScope.launch {
+            val favIds = wisataRepository.getFavoriteIds(this@DetailWisataActivity)
+            isFav = favIds.contains(wisataId) || FavoritManager.isFavorite(this@DetailWisataActivity, wisataId)
             updateFavoriteUI(isFav)
-            val msg = if (isFav) "Berhasil ditambahkan ke Favorit ❤️" else "Dihapus dari Favorit"
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        }
+
+        val toggleAction = View.OnClickListener {
+            lifecycleScope.launch {
+                val masterItem = wisataRepository.masterDestinasiList.find { it.stableId() == wisataId }
+                val model = masterItem ?: DestinasiModel(id = wisataId, nama = wisataId.replace("_", " "))
+
+                isFav = wisataRepository.toggleFavorite(this@DetailWisataActivity, model)
+                updateFavoriteUI(isFav)
+
+                val msg = if (isFav) "Berhasil ditambahkan ke Favorit ❤️" else "Dihapus dari Favorit"
+                Toast.makeText(this@DetailWisataActivity, msg, Toast.LENGTH_SHORT).show()
+            }
         }
 
         btnFavorite?.setOnClickListener(toggleAction)

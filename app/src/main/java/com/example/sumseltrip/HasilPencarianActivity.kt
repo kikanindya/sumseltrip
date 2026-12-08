@@ -13,8 +13,10 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.launch
 
 class HasilPencarianActivity : BaseActivity() {
 
@@ -25,20 +27,8 @@ class HasilPencarianActivity : BaseActivity() {
     private lateinit var layoutEmptyState: View
     private lateinit var adapter: HasilPencarianAdapter
 
-    private val masterDestinasiList = listOf(
-        DestinasiModel("kampung_warna", "Kampung Warna-Warni", "📍 Lubuk Linggau Barat", "★ 4.9", "Lubuk Linggau", R.drawable.img_kampung_warna, "Populer", "Gratis"),
-        DestinasiModel("taman_bunga", "Taman Bunga Teletubbies", "📍 Lubuk Linggau", "★ 4.7", "Lubuk Linggau", R.drawable.img_taman_bunga, "Terlaris", "Rp 10.000"),
-        DestinasiModel("taman_kurma", "Taman Kurma", "📍 Lubuk Linggau", "★ 4.5", "Lubuk Linggau", R.drawable.img_taman_kurma, null, "Gratis"),
-        DestinasiModel("museum_sriwijaya", "Museum Sriwijaya", "📍 Lubuk Linggau", "★ 4.5", "Lubuk Linggau", R.drawable.img_museum_sriwijaya, null, "Rp 5.000"),
-        DestinasiModel("gunung_dempo", "Kawah Gunung Dempo", "📍 Kota Pagar Alam", "★ 4.9", "DESTINASI POPULER", R.drawable.img_gunung_dempo, "Populer", "Rp 15.000"),
-        DestinasiModel("danau_ranau", "Danau Ranau", "📍 Kabupaten OKU Selatan", "★ 4.9", "DANAU & PEGUNUNGAN", R.drawable.img_danau_ranau, "Populer", "Rp 10.000"),
-        DestinasiModel("danau_shuji", "Danau Shuji", "📍 Muara Enim", "★ 4.7", "WISATA AIR", R.drawable.img_danau_shuji, "Terlaris", "Rp 5.000"),
-        DestinasiModel("pulau_kemaro", "Pulau Kemaro", "📍 Kota Palembang", "★ 4.5", "SEJARAH & BUDAYA", R.drawable.img_pulau_kemaro, "Warisan", "Gratis"),
-        DestinasiModel("bukit_besak", "Bukit Besak", "📍 Kabupaten Lahat", "★ 4.9", "WISATA ALAM", R.drawable.img_bukit_besak, null, "Gratis"),
-        DestinasiModel("kebun_teh", "Kebun Teh Pagar Alam", "📍 Kota Pagar Alam", "★ 4.9", "DESTINASI POPULER", R.drawable.img_gunung_dempo, "Populer", "Gratis"),
-        DestinasiModel("curup_maung", "Curup Maung", "📍 Kabupaten Lahat", "★ 4.7", "AIR TERJUN", R.drawable.img_curup_maung, "Terlaris", "Rp 10.000"),
-        DestinasiModel("taman_nasional_sembilang", "Taman Nasional Sembilang", "📍 Banyuasin, Sumatera Selatan", "★ 4.9", "WISATA ALAM", R.drawable.img_danau_shuji, "Konservasi", "Rp 15.000")
-    )
+    private val wisataRepository = WisataRepository()
+    private var currentWisataList = mutableListOf<DestinasiModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,18 +55,22 @@ class HasilPencarianActivity : BaseActivity() {
         // 2. RECYCLERVIEW SETUP (GRID 2 KOLOM)
         rvHasilPencarian.layoutManager = GridLayoutManager(this, 2)
         adapter = HasilPencarianAdapter(
-            listDestinasi = masterDestinasiList,
+            listDestinasi = currentWisataList,
+            favoriteIds = emptySet(),
             onItemClick = { destinasi ->
                 val intent = Intent(this, DetailWisataActivity::class.java)
-                intent.putExtra("WISATA_ID", destinasi.id)
+                intent.putExtra("WISATA_ID", destinasi.stableId())
                 intent.putExtra("EXTRA_WISATA_NAMA", destinasi.nama)
                 startActivity(intent)
             },
-            onFavoriteClick = { destinasi, position ->
-                val isFav = FavoritManager.toggleFavorite(this, destinasi.id)
-                adapter.notifyItemChanged(position)
-                val msg = if (isFav) "Ditambahkan ke Favorit ❤️" else "Dihapus dari Favorit"
-                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            onFavoriteClick = { destinasi, _ ->
+                lifecycleScope.launch {
+                    val isFav = wisataRepository.toggleFavorite(this@HasilPencarianActivity, destinasi)
+                    val favIds = wisataRepository.getFavoriteIds(this@HasilPencarianActivity)
+                    adapter.updateFavoriteIds(favIds)
+                    val msg = if (isFav) "Ditambahkan ke Favorit ❤️" else "Dihapus dari Favorit"
+                    Toast.makeText(this@HasilPencarianActivity, msg, Toast.LENGTH_SHORT).show()
+                }
             }
         )
         rvHasilPencarian.adapter = adapter
@@ -134,36 +128,32 @@ class HasilPencarianActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Refresh status favorit di item
-        adapter.notifyDataSetChanged()
+        filterDestinasi(etSearchKeyword.text.toString().trim())
     }
 
     // FUNGSI MEMFILTER DESTINASI SESUAI KATA KUNCI
     private fun filterDestinasi(query: String) {
-        val filteredList = if (query.isEmpty()) {
-            masterDestinasiList
-        } else {
-            masterDestinasiList.filter { destinasi ->
-                destinasi.nama.contains(query, ignoreCase = true) ||
-                        destinasi.lokasi.contains(query, ignoreCase = true) ||
-                        destinasi.kategori.contains(query, ignoreCase = true)
+        lifecycleScope.launch {
+            val result = wisataRepository.searchWisata(query)
+            val filteredList = result.getOrDefault(emptyList())
+
+            val favIds = wisataRepository.getFavoriteIds(this@HasilPencarianActivity)
+
+            adapter.updateData(filteredList, favIds)
+
+            if (query.isNotEmpty()) {
+                tvHasilCount.text = "Menampilkan ${filteredList.size} hasil untuk \"$query\""
+            } else {
+                tvHasilCount.text = "Menampilkan ${filteredList.size} destinasi"
             }
-        }
 
-        adapter.updateData(filteredList)
-
-        if (query.isNotEmpty()) {
-            tvHasilCount.text = "Menampilkan ${filteredList.size} hasil untuk \"$query\""
-        } else {
-            tvHasilCount.text = "Menampilkan ${filteredList.size} destinasi"
-        }
-
-        if (filteredList.isEmpty()) {
-            rvHasilPencarian.visibility = View.GONE
-            layoutEmptyState.visibility = View.VISIBLE
-        } else {
-            rvHasilPencarian.visibility = View.VISIBLE
-            layoutEmptyState.visibility = View.GONE
+            if (filteredList.isEmpty()) {
+                rvHasilPencarian.visibility = View.GONE
+                layoutEmptyState.visibility = View.VISIBLE
+            } else {
+                rvHasilPencarian.visibility = View.VISIBLE
+                layoutEmptyState.visibility = View.GONE
+            }
         }
     }
 }

@@ -40,12 +40,19 @@ class MainActivity : AppCompatActivity() {
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val tvDaftar = findViewById<TextView>(R.id.tvDaftar)
 
+        // Pre-fill email jika baru saja menyelesaikan registrasi
+        val registeredEmail = intent.getStringExtra("registered_email")
+        if (!registeredEmail.isNullOrEmpty()) {
+            etEmail?.setText(registeredEmail)
+            etPassword?.requestFocus()
+        }
+
         // Login dengan Email & Password
         btnLogin?.setOnClickListener {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
 
-            // 1. Validasi Input Kosong & Format Email
+            // Validasi Input Kosong & Format Email
             if (email.isEmpty()) {
                 etEmail.error = "Email wajib diisi"
                 etEmail.requestFocus()

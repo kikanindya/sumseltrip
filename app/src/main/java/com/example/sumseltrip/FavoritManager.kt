@@ -12,11 +12,6 @@ object FavoritManager {
 
     fun isFavorite(context: Context, wisataId: String): Boolean {
         val prefs = getPrefs(context)
-        if (!prefs.contains(wisataId)) {
-            // Standard initial defaults
-            val defaultFavorites = setOf("gunung_dempo", "danau_ranau", "danau_shuji", "pulau_kemaro")
-            return defaultFavorites.contains(wisataId)
-        }
         return prefs.getBoolean(wisataId, false)
     }
 

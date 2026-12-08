@@ -1,6 +1,7 @@
 package com.example.sumseltrip
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -27,26 +28,6 @@ class ProfilActivity : BaseActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
-        }
-
-        val tvUsername = findViewById<TextView>(R.id.tvUsername)
-        val tvRole = findViewById<TextView>(R.id.tvRole)
-        val tvMemberId = findViewById<TextView>(R.id.tvMemberId)
-
-        // Ambil data nama asli user secara asynchronous dari Cloud Firestore (collection "users" berdasarkan UID)
-        val currentUid = authRepository.getCurrentUserUid()
-        if (currentUid != null) {
-            lifecycleScope.launch {
-                val result = userRepository.getUserProfile(currentUid)
-                if (result.isSuccess) {
-                    val profile = result.getOrNull()
-                    if (profile != null && profile.nama.isNotEmpty()) {
-                        tvUsername?.text = profile.nama
-                        tvRole?.text = if (profile.noHp.isNotEmpty()) profile.noHp else "Umum"
-                        tvMemberId?.text = "ID: ${profile.uid.take(8).uppercase()}"
-                    }
-                }
-            }
         }
 
         // Tombol kembali di header
@@ -88,5 +69,42 @@ class ProfilActivity : BaseActivity() {
         }
 
         setupGlobalNavigation(R.id.nav_profil)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        muatDataProfilLive()
+    }
+
+    private fun muatDataProfilLive() {
+        val tvUsername = findViewById<TextView>(R.id.tvUsername)
+        val tvRole = findViewById<TextView>(R.id.tvRole)
+        val tvMemberId = findViewById<TextView>(R.id.tvMemberId)
+        val ivProfilAvatar = findViewById<ImageView>(R.id.ivProfilAvatar)
+
+        val currentUid = authRepository.getCurrentUserUid()
+        if (currentUid != null) {
+            lifecycleScope.launch {
+                val result = userRepository.getUserProfile(currentUid)
+                if (result.isSuccess) {
+                    val profile = result.getOrNull()
+                    if (profile != null) {
+                        if (profile.nama.isNotEmpty()) {
+                            tvUsername?.text = profile.nama
+                        }
+                        tvRole?.text = if (profile.noHp.isNotEmpty()) profile.noHp else "Umum"
+                        tvMemberId?.text = "ID: ${profile.uid.take(8).uppercase()}"
+
+                        // Tampilkan foto profil terbaru jika ada
+                        if (profile.photoUrl.isNotEmpty()) {
+                            try {
+                                ivProfilAvatar?.setImageURI(Uri.parse(profile.photoUrl))
+                                ivProfilAvatar?.imageTintList = null
+                            } catch (_: Exception) {}
+                        }
+                    }
+                }
+            }
+        }
     }
 }

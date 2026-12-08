@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -82,17 +83,25 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Indikator loading / proses
             btnRegister.isEnabled = false
             Toast.makeText(this, "Mendaftarkan akun...", Toast.LENGTH_SHORT).show()
 
             lifecycleScope.launch {
                 val result = authRepository.registerWithEmail(nama, email, password, telepon)
                 if (result.isSuccess) {
-                    Toast.makeText(this@RegisterActivity, "Pendaftaran berhasil! Selamat datang.", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this@RegisterActivity, HomeActivity::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
-                    finish()
+                    // Sign out sesi sementara
+                    authRepository.logout()
+
+                    // Tampilkan AlertDialog Notifikasi Sukses
+                    AlertDialog.Builder(this@RegisterActivity)
+                        .setTitle("Registrasi Berhasil 🎉")
+                        .setMessage("Akun Anda ($email) berhasil didaftarkan. Silakan login terlebih dahulu untuk melanjutkan.")
+                        .setCancelable(false)
+                        .setPositiveButton("Ke Halaman Login") { _, _ ->
+                            pindahKeLogin(email)
+                        }
+                        .show()
                 } else {
                     btnRegister.isEnabled = true
                     val pesanError = result.exceptionOrNull()?.localizedMessage ?: "Pendaftaran gagal. Silakan coba lagi."
@@ -104,5 +113,13 @@ class RegisterActivity : AppCompatActivity() {
         tvMasuk?.setOnClickListener {
             finish()
         }
+    }
+
+    private fun pindahKeLogin(emailTerdaftar: String) {
+        val intent = Intent(this, MainActivity::class.java)
+        intent.putExtra("registered_email", emailTerdaftar)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 }

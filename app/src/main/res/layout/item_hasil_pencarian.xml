@@ -8,20 +8,22 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?android:attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/bg_card"
     app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
-    app:cardUseCompatPadding="false">
+    app:strokeColor="@color/card_stroke"
+    app:strokeWidth="1dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_card">
+        android:layout_height="wrap_content">
 
         <!-- Gambar Wisata -->
         <ImageView
             android:id="@+id/imgWisataHasil"
             android:layout_width="match_parent"
             android:layout_height="145dp"
+            android:contentDescription="Foto Wisata"
             android:scaleType="centerCrop"
             android:src="@drawable/img_kampung_warna" />
 
@@ -49,7 +51,7 @@
             android:layout_margin="8dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="#CCFFFFFF"
+            app:cardBackgroundColor="@color/bg_card"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp">
 
@@ -58,8 +60,9 @@
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:layout_gravity="center"
+                android:contentDescription="Favorit"
                 android:src="@drawable/ic_heart_outline"
-                app:tint="#64748B" />
+                app:tint="@color/text_secondary" />
         </androidx.cardview.widget.CardView>
 
         <!-- Informasi Wisata -->
@@ -77,7 +80,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Kampung Warna-Warni"
-                android:textColor="#0F172A"
+                android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -89,7 +92,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="📍 Lubuk Linggau Barat"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
 
             <LinearLayout
@@ -105,7 +108,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="⭐ 4.9"
-                    android:textColor="#0F172A"
+                    android:textColor="@color/text_primary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 

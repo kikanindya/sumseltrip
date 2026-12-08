@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 class DestinasiPopulerAdapter(
     private var listDestinasi: List<DestinasiModel>,
+    private var favoriteIds: Set<String> = emptySet(),
     private val onItemClick: (DestinasiModel) -> Unit,
     private val onFavoriteClick: (DestinasiModel, Int) -> Unit
 ) : RecyclerView.Adapter<DestinasiPopulerAdapter.PopulerViewHolder>() {
@@ -44,8 +45,13 @@ class DestinasiPopulerAdapter(
         holder.imgWisata.setImageResource(item.imageResId)
         holder.tvKategoriBadge.text = item.kategori
 
-        // Status Favorit
-        val isFav = FavoritManager.isFavorite(context, item.id)
+        // Status Favorit (Cek dari Firestore favoriteIds jika ada, atau SharedPreferences)
+        val isFav = if (favoriteIds.isNotEmpty()) {
+            favoriteIds.contains(item.stableId())
+        } else {
+            FavoritManager.isFavorite(context, item.stableId())
+        }
+
         if (isFav) {
             holder.ivFavoriteIcon.setImageResource(R.drawable.ic_heart_filled)
             holder.ivFavoriteIcon.imageTintList = ColorStateList.valueOf("#EF4444".toColorInt())
@@ -68,8 +74,14 @@ class DestinasiPopulerAdapter(
 
     override fun getItemCount(): Int = listDestinasi.size
 
-    fun updateData(newList: List<DestinasiModel>) {
+    fun updateData(newList: List<DestinasiModel>, newFavIds: Set<String> = favoriteIds) {
         listDestinasi = newList
+        favoriteIds = newFavIds
+        notifyDataSetChanged()
+    }
+
+    fun updateFavoriteIds(newFavIds: Set<String>) {
+        favoriteIds = newFavIds
         notifyDataSetChanged()
     }
 }

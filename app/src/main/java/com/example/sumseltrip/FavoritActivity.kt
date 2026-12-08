@@ -2,26 +2,20 @@ package com.example.sumseltrip
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.launch
 
 class FavoritActivity : BaseActivity() {
 
     private lateinit var rvFavorit: RecyclerView
-
-    private val masterDestinasiList = listOf(
-        DestinasiModel("gunung_dempo", "Kawah Gunung Dempo", "📍 Kota Pagar Alam", "★ 4.9", "DESTINASI POPULER", R.drawable.img_gunung_dempo),
-        DestinasiModel("danau_ranau", "Danau Ranau", "📍 Kabupaten OKU Selatan", "★ 4.9", "DANAU & PEGUNUNGAN", R.drawable.img_danau_ranau),
-        DestinasiModel("danau_shuji", "Danau Shuji", "📍 Muara Enim", "★ 4.7", "WISATA AIR", R.drawable.img_danau_shuji),
-        DestinasiModel("pulau_kemaro", "Pulau Kemaro", "📍 Kota Palembang", "★ 4.5", "SEJARAH & BUDAYA", R.drawable.img_pulau_kemaro),
-        DestinasiModel("bukit_besak", "Bukit Besak", "📍 Kabupaten Lahat", "★ 4.9", "WISATA ALAM", R.drawable.img_bukit_besak),
-        DestinasiModel("kebun_teh", "Kebun Teh", "📍 Kota Pagar Alam", "★ 4.9", "DESTINASI POPULER", R.drawable.img_gunung_dempo),
-        DestinasiModel("curup_maung", "Curup Maung", "📍 Kabupaten Lahat", "★ 4.7", "AIR TERJUN", R.drawable.img_curup_maung),
-        DestinasiModel("taman_nasional_sembilang", "Taman Nasional Sembilang", "📍 Banyuasin, Sumatera Selatan", "★ 4.9", "WISATA ALAM", R.drawable.img_danau_shuji)
-    )
+    private lateinit var layoutEmptyFavorit: View
+    private val wisataRepository = WisataRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +29,7 @@ class FavoritActivity : BaseActivity() {
         }
 
         rvFavorit = findViewById(R.id.rvFavorit)
+        layoutEmptyFavorit = findViewById(R.id.layoutEmptyFavorit)
         rvFavorit.layoutManager = LinearLayoutManager(this)
 
         setupGlobalNavigation(R.id.nav_favorit)
@@ -46,16 +41,24 @@ class FavoritActivity : BaseActivity() {
     }
 
     private fun muatDataFavorit() {
-        val filteredList = masterDestinasiList.filter { destinasi ->
-            FavoritManager.isFavorite(this, destinasi.id)
-        }
+        lifecycleScope.launch {
+            val favoriteWisataList = wisataRepository.getFavoriteWisata(this@FavoritActivity)
 
-        val adapter = FavoritAdapter(filteredList) { destinasi ->
-            val intent = Intent(this, DetailWisataActivity::class.java)
-            intent.putExtra("WISATA_ID", destinasi.id)
-            intent.putExtra("EXTRA_WISATA_NAMA", destinasi.nama)
-            startActivity(intent)
+            if (favoriteWisataList.isEmpty()) {
+                rvFavorit.visibility = View.GONE
+                layoutEmptyFavorit.visibility = View.VISIBLE
+            } else {
+                rvFavorit.visibility = View.VISIBLE
+                layoutEmptyFavorit.visibility = View.GONE
+
+                val adapter = FavoritAdapter(favoriteWisataList) { destinasi ->
+                    val intent = Intent(this@FavoritActivity, DetailWisataActivity::class.java)
+                    intent.putExtra("WISATA_ID", destinasi.stableId())
+                    intent.putExtra("EXTRA_WISATA_NAMA", destinasi.nama)
+                    startActivity(intent)
+                }
+                rvFavorit.adapter = adapter
+            }
         }
-        rvFavorit.adapter = adapter
     }
 }

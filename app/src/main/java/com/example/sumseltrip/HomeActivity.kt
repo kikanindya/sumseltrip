@@ -11,7 +11,9 @@ import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import kotlinx.coroutines.launch
 
 class HomeActivity : BaseActivity() {
 
@@ -19,6 +21,7 @@ class HomeActivity : BaseActivity() {
     private lateinit var dot1: View
     private lateinit var dot2: View
     private lateinit var dot3: View
+    private val wisataRepository = WisataRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +32,11 @@ class HomeActivity : BaseActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
+        }
+
+        // Seed Cloud Firestore koleksi "wisata" jika masih kosong
+        lifecycleScope.launch {
+            wisataRepository.seedWisataIfEmpty()
         }
 
         // 1. TOP BAR ACTIONS

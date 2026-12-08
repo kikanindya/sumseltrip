@@ -11,25 +11,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.launch
 
 class DestinasiPopulerActivity : BaseActivity() {
 
     private lateinit var rvDestinasiPopuler: RecyclerView
     private lateinit var adapter: DestinasiPopulerAdapter
     private lateinit var etSearchKeyword: EditText
+    private val wisataRepository = WisataRepository()
 
-    private val masterDestinasiList = listOf(
-        DestinasiModel("kebun_teh", "Kebun Teh Dempo", "📍 Pagar Alam", "★ 4.9", "Wisata Alam", R.drawable.img_gunung_dempo, "Populer", "Rp 25rb"),
-        DestinasiModel("danau_shuji", "Danau Shuji", "📍 Muara Enim", "★ 4.7", "Wisata Air", R.drawable.img_danau_shuji, "Terlaris", "Rp 5.000"),
-        DestinasiModel("pulau_kemaro", "Pulau Kemaro", "📍 Palembang", "★ 4.5", "Sejarah & Budaya", R.drawable.img_pulau_kemaro, "Warisan", "Gratis"),
-        DestinasiModel("curup_maung", "Air Terjun Curup Maung", "📍 Lahat", "★ 4.7", "Petualangan", R.drawable.img_curup_maung, "Terlaris", "Rp 30rb"),
-        DestinasiModel("bukit_besak", "Bukit Besak", "📍 Lahat", "★ 4.9", "Wisata Alam", R.drawable.img_bukit_besak, null, "Gratis"),
-        DestinasiModel("danau_ranau", "Danau Ranau", "📍 OKU Selatan", "★ 4.9", "Danau & Gunung", R.drawable.img_danau_ranau, "Populer", "Rp 10.000"),
-        DestinasiModel("gunung_dempo", "Kawah Gunung Dempo", "📍 Pagar Alam", "★ 4.9", "Destinasi Populer", R.drawable.img_gunung_dempo, "Populer", "Rp 15.000"),
-        DestinasiModel("taman_nasional_sembilang", "Taman Nasional Sembilang", "📍 Banyuasin", "★ 4.9", "Konservasi Alam", R.drawable.img_danau_shuji, "Konservasi", "Rp 15.000")
-    )
+    private var currentWisataList = mutableListOf<DestinasiModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -83,15 +77,19 @@ class DestinasiPopulerActivity : BaseActivity() {
         rvDestinasiPopuler = findViewById(R.id.rvDestinasiPopuler)
         rvDestinasiPopuler.layoutManager = GridLayoutManager(this, 2)
         adapter = DestinasiPopulerAdapter(
-            listDestinasi = masterDestinasiList,
+            listDestinasi = currentWisataList,
+            favoriteIds = emptySet(),
             onItemClick = { destinasi ->
-                bukaDetailWisata(destinasi.id)
+                bukaDetailWisata(destinasi.stableId())
             },
-            onFavoriteClick = { destinasi, position ->
-                val isFav = FavoritManager.toggleFavorite(this, destinasi.id)
-                adapter.notifyItemChanged(position)
-                val msg = if (isFav) "Ditambahkan ke Favorit ❤️" else "Dihapus dari Favorit"
-                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            onFavoriteClick = { destinasi, _ ->
+                lifecycleScope.launch {
+                    val isFav = wisataRepository.toggleFavorite(this@DestinasiPopulerActivity, destinasi)
+                    val favIds = wisataRepository.getFavoriteIds(this@DestinasiPopulerActivity)
+                    adapter.updateFavoriteIds(favIds)
+                    val msg = if (isFav) "Ditambahkan ke Favorit ❤️" else "Dihapus dari Favorit"
+                    Toast.makeText(this@DestinasiPopulerActivity, msg, Toast.LENGTH_SHORT).show()
+                }
             }
         )
         rvDestinasiPopuler.adapter = adapter
@@ -102,7 +100,19 @@ class DestinasiPopulerActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        adapter.notifyDataSetChanged()
+        muatDataWisata()
+    }
+
+    private fun muatDataWisata() {
+        lifecycleScope.launch {
+            val result = wisataRepository.getAllWisata()
+            val list = result.getOrDefault(wisataRepository.masterDestinasiList)
+            currentWisataList.clear()
+            currentWisataList.addAll(list)
+
+            val favIds = wisataRepository.getFavoriteIds(this@DestinasiPopulerActivity)
+            adapter.updateData(currentWisataList, favIds)
+        }
     }
 
     private fun lakukanPencarian() {
