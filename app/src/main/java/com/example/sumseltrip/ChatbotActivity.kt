@@ -2,8 +2,7 @@ package com.example.sumseltrip
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
@@ -16,8 +15,17 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -29,6 +37,8 @@ class ChatbotActivity : AppCompatActivity() {
     private lateinit var btnSendMessage: CardView
     private lateinit var adapter: ChatAdapter
     private val messagesList = mutableListOf<ChatMessage>()
+
+    private val wisataRepository = WisataRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,7 +59,7 @@ class ChatbotActivity : AppCompatActivity() {
         val resetClickListener = View.OnClickListener {
             messagesList.clear()
             adapter.notifyDataSetChanged()
-            kirimPesanBot("Chat telah direset. Ada lagi yang ingin kamu tanyakan seputar wisata & kuliner Sumatera Selatan? 😊")
+            kirimPesanBot("Chat telah direset. Ada lagi yang ingin kamu tanyakan seputar destinasi, tiket, jam buka, atau kuliner Sumatera Selatan? 😊")
         }
 
         findViewById<ImageView>(R.id.btnResetChat)?.setOnClickListener(resetClickListener)
@@ -63,18 +73,15 @@ class ChatbotActivity : AppCompatActivity() {
             Toast.makeText(this, "Mendengarkan suara... Bicara sekarang 🎤", Toast.LENGTH_SHORT).show()
         }
 
-        // 2. RECYCLERVIEW SETUP
+        // 2. RECYCLERVIEW SETUP (CHAT MURNI)
         rvChatMessages = findViewById(R.id.rvChatMessages)
         val layoutManager = LinearLayoutManager(this)
         layoutManager.stackFromEnd = true
         rvChatMessages.layoutManager = layoutManager
 
         adapter = ChatAdapter(messagesList) { actionLabel ->
-            if (actionLabel.contains("Itinerary", ignoreCase = true) || actionLabel.contains("Planner", ignoreCase = true)) {
-                val intent = Intent(this, AiPlannerActivity::class.java)
-                startActivity(intent)
-            } else if (actionLabel.contains("Jadwal LRT", ignoreCase = true)) {
-                Toast.makeText(this, "Jadwal LRT Sumsel: Kereta beroperasi pukul 06:00 - 20:30 WIB setiap 15 menit 🚊", Toast.LENGTH_LONG).show()
+            if (actionLabel.contains("Jadwal LRT", ignoreCase = true)) {
+                Toast.makeText(this, "Jadwal LRT Sumsel: Beroperasi pukul 06:00 - 20:30 WIB setiap 15 menit 🚊", Toast.LENGTH_LONG).show()
             } else {
                 prosesKirimTeks(actionLabel)
             }
@@ -120,13 +127,7 @@ class ChatbotActivity : AppCompatActivity() {
         }
 
         // 5. INITIAL WELCOME MESSAGE
-        val mode = intent.getStringExtra("EXTRA_MODE") ?: "CHAT"
-        if (mode == "PLANNER") {
-            startActivity(Intent(this, AiPlannerActivity::class.java))
-            finish()
-        } else {
-            kirimPesanBot("Halo Kanti Pengelana! 👋 Saya **Asisten AI SumselTrip**.\n\nTanyakan seputar kuliner pempek, rute LRT, Pulau Kemaro, hingga sejuknya Gunung Dempo. Saya siap membantumu!")
-        }
+        kirimPesanBot("Halo! 👋 Saya **Asisten AI SumselTrip**.\n\nTanyakan apa saja seputar destinasi wisata, kuliner, rute transportasi, estimasi budget, atau rekomendasi penginapan di Sumatera Selatan.")
     }
 
     private fun getWaktuSekarang(): String {
@@ -147,9 +148,8 @@ class ChatbotActivity : AppCompatActivity() {
         adapter.addMessage(userMsg)
         rvChatMessages.smoothScrollToPosition(adapter.itemCount - 1)
 
-        Handler(Looper.getMainLooper()).postDelayed({
-            generateResponBot(teks)
-        }, 800)
+        // Panggil Gemini API v1beta HTTP di background thread (Dispatchers.IO)
+        panggilGeminiApi(teks)
     }
 
     private fun kirimPesanBot(
@@ -157,58 +157,107 @@ class ChatbotActivity : AppCompatActivity() {
         recCard: RecommendationCard? = null,
         chips: List<ActionChip>? = null
     ) {
-        val botMsg = ChatMessage(teks, false, "${getWaktuSekarang()} • Asisten AI Sumsel", recCard, chips)
+        val botMsg = ChatMessage(teks, false, "${getWaktuSekarang()} • Gemini 3.5 AI", recCard, chips)
         adapter.addMessage(botMsg)
         rvChatMessages.smoothScrollToPosition(adapter.itemCount - 1)
     }
 
-    private fun generateResponBot(query: String) {
-        val lower = query.lowercase()
-        when {
-            lower.contains("pempek") || lower.contains("makan") || lower.contains("kuliner") -> {
-                val recCard = RecommendationCard(
-                    title = "Pempek Musi Riverside Resto",
-                    rating = "4.9 (850+)",
-                    location = "Kawasan Pasar 16 Ilir • Tepi Musi",
-                    tags = listOf("Kapal Selam Spesial", "Cuko Pedas Gurih", "Indoor & Outdoor"),
-                    imageResId = R.drawable.img_pempek_kuliner,
-                    badgeText = "Populer & Ikonik"
-                )
-                kirimPesanBot(
-                    "Mokasih tanyonyo Kanti! Ini tempat makan pempek legendaris dengan panorama langsung ke Jembatan Ampera dan Sungai Musi nan menawan:",
-                    recCard
-                )
-            }
-            lower.contains("transportasi") || lower.contains("lrt") || lower.contains("bkb") || lower.contains("ampera") -> {
-                val actionChips = listOf(
-                    ActionChip("Jadwal LRT Real-Time", isPrimary = true),
-                    ActionChip("Rancang Itinerary 1 Hari", isPrimary = false)
-                )
-                kirimPesanBot(
-                    "Paling praktis dan anti-macet naik **LRT Sumatera Selatan**! 🚊\n\nTurun tepat di **Stasiun Ampera**, lalu jalan santai 3 menit menuruni jembatan langsung ke Dermaga BKB. Tarif hanya Rp 5.000 (antar stasiun kota).",
-                    null,
-                    actionChips
-                )
-            }
-            lower.contains("dempo") || lower.contains("pagar alam") || lower.contains("teh") -> {
-                kirimPesanBot(
-                    "🍃 **Panduan Wisata Kebun Teh Gunung Dempo:**\n\n" +
-                            "• **Lokasi**: Pagar Alam (~6 jam dari Palembang).\n" +
-                            "• **Aktivitas**: Petik daun teh, spot foto Villa Gunung Dempo, dan wisata Air Terjun Lematang Indah.\n" +
-                            "• **Suhu**: Udara sejuk 18°C - 22°C."
-                )
-            }
-            lower.contains("candi") || lower.contains("sejarah") || lower.contains("kemaro") -> {
-                kirimPesanBot(
-                    "🏰 **Situs Warisan Candi Bumi Ayu & Pulau Kemaro:**\n\n" +
-                            "• **Candi Bumi Ayu (PALI)**: Kompleks candi Hindu terbesar di Sumsel abad ke-9 hingga ke-13.\n" +
-                            "• **Pulau Kemaro**: Pagoda 9 lantai nan megah & Klenteng Hok Tjiang Rio di tengah Sungai Musi."
-                )
-            }
-            else -> {
-                kirimPesanBot(
-                    "Terima kasih atas pertanyaannya! 🌟 Sumatera Selatan memiliki beragam destinasi menarik seperti **Jembatan Ampera**, **Kebun Teh Dempo**, **Danau Ranau**, **Pulau Kemaro**, dan kuliner khas **Pempek**. Ada lokasi spesifik yang ingin kamu ketahui informasinya?"
-                )
+    private fun panggilGeminiApi(query: String) {
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                // Ambil konteks data wisata dari WisataRepository
+                val allWisata = wisataRepository.getAllWisata().getOrDefault(wisataRepository.masterDestinasiList)
+                val contextSummary = allWisata.joinToString("\n") {
+                    "- ${it.nama} (${it.lokasi}): Kategori ${it.kategori}, Harga ${it.harga}, Rating ${it.rating}, Deskripsi: ${it.deskripsi}, Jam Buka: ${it.jamBuka}"
+                }
+
+                val apiKey = BuildConfig.GEMINI_API_KEY
+                val apiKeyConfigured = apiKey.isNotEmpty() && !apiKey.contains("Dummy")
+
+                val aiAnswer = if (!apiKeyConfigured) {
+                    "Maaf, API Key Gemini belum dikonfigurasi di file local.properties."
+                } else {
+                    val systemPrompt = """
+                    Kamu adalah Asisten AI pariwisata resmi untuk aplikasi SumselTrip di Sumatera Selatan.
+                    TUGAS UTAMA: Jawab setiap pertanyaan user secara dinamis, kontekstual, dan variatif seputar pariwisata di Sumatera Selatan (destinasi wisata, kuliner khas Sumsel seperti pempek/pindang, sejarah/budaya, jam buka, tiket masuk, rute/transportasi LRT/bus, tips berkunjung, estimasi budget perjalanan, serta rekomendasi penginapan di sekitar wisata Sumatera Selatan).
+                    ATURAN ANGGARAN/BUDGET: Jika pengguna menanyakan soal budget (misal "budgetku cuma 500k bisa ga ya") atau penginapan (misal "hotel dekat ampera"), berikan estimasi biaya dan rekomendasi yang realistis dan membantu khusus untuk pariwisata di Sumsel.
+                    GUARDRAIL KETAT: Jika pengguna menanyakan hal di luar konteks pariwisata dan perjalanan di Sumatera Selatan (seperti matematika, tugas sekolah, coding, politik, atau pengetahuan umum di luar Sumsel), jawab secara sopan, tegas, dan linear: tolak dengan ramah dan arahkan kembali percakapan ke topik wisata Sumatera Selatan.
+                    NADA BICARA: Profesional, ramah, informatif, objektif. Jangan gunakan sapaan "Kanti" atau frasa template kaku yang berulang.
+                    Berikut referensi data resmi destinasi SumselTrip:
+                    $contextSummary
+                    """.trimIndent()
+
+                    // Panggilan HTTP langsung ke endpoint v1beta model "gemini-3.5-flash-lite"
+                    val urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=$apiKey"
+                    val url = URL(urlString)
+                    val conn = (url.openConnection() as HttpURLConnection).apply {
+                        requestMethod = "POST"
+                        setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                        doOutput = true
+                        connectTimeout = 15000
+                        readTimeout = 15000
+                    }
+
+                    val jsonBody = JSONObject().apply {
+                        put("system_instruction", JSONObject().apply {
+                            put("parts", JSONObject().apply {
+                                put("text", systemPrompt)
+                            })
+                        })
+                        put("contents", org.json.JSONArray().apply {
+                            put(JSONObject().apply {
+                                put("parts", org.json.JSONArray().apply {
+                                    put(JSONObject().apply {
+                                        put("text", query)
+                                    })
+                                })
+                            })
+                        })
+                    }
+
+                    conn.outputStream.use { os ->
+                        val input = jsonBody.toString().toByteArray(Charsets.UTF_8)
+                        os.write(input, 0, input.size)
+                    }
+
+                    val responseCode = conn.responseCode
+                    val responseStream = if (responseCode in 200..299) {
+                        conn.inputStream
+                    } else {
+                        conn.errorStream
+                    }
+
+                    val responseString = responseStream?.bufferedReader()?.use { it.readText() } ?: ""
+
+                    if (responseCode in 200..299) {
+                        val jsonResponse = JSONObject(responseString)
+                        val candidates = jsonResponse.optJSONArray("candidates")
+                        if (candidates != null && candidates.length() > 0) {
+                            val firstCandidate = candidates.getJSONObject(0)
+                            val content = firstCandidate.optJSONObject("content")
+                            val parts = content?.optJSONArray("parts")
+                            if (parts != null && parts.length() > 0) {
+                                parts.getJSONObject(0).optString("text", "Maaf, tidak dapat menghasilkan respon saat ini.")
+                            } else {
+                                "Maaf, respons AI kosong."
+                            }
+                        } else {
+                            "Maaf, tidak ada kandidat jawaban dari AI."
+                        }
+                    } else {
+                        Log.e("GeminiAPI", "Error response $responseCode: $responseString")
+                        "Maaf, layanan AI sedang mengalami gangguan koneksi. Silakan coba beberapa saat lagi."
+                    }
+                }
+
+                withContext(Dispatchers.Main) {
+                    kirimPesanBot(aiAnswer)
+                }
+            } catch (e: Exception) {
+                Log.e("GeminiAPI", "Exception calling Gemini HTTP API", e)
+                withContext(Dispatchers.Main) {
+                    kirimPesanBot("Maaf, layanan AI sedang mengalami gangguan koneksi. Silakan coba beberapa saat lagi.")
+                }
             }
         }
     }

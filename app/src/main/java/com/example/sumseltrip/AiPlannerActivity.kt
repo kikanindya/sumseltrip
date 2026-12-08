@@ -152,13 +152,15 @@ class AiPlannerActivity : AppCompatActivity() {
             val options = arrayOf("Jakarta (CGK / HLP)", "Bandung (BDO)", "Surabaya (SUB)", "Medan (KNO)", "Palembang (PLM)")
             showSingleChoiceDialog("Pilih Kota Asal", options) { selected ->
                 tvKotaAsal.text = selected
+                recalculateBudget()
             }
         }
 
         findViewById<RelativeLayout>(R.id.spDestinasiTujuan)?.setOnClickListener {
-            val options = arrayOf("Palembang (Ampera & Kuliner)", "Pagar Alam (Gunung Dempo & Teh)", "OKU Selatan (Danau Ranau)", "Lahat (Bukit Serelo)")
+            val options = arrayOf("Palembang (Ampera & Kuliner)", "Pagar Alam (Gunung Dempo & Teh)", "OKU Selatan (Danau Ranau)", "Lahat (Bukit Serelo)", "Banyuasin (Taman Nasional Sembilang)")
             showSingleChoiceDialog("Pilih Destinasi Tujuan", options) { selected ->
                 tvDestinasiTujuan.text = selected
+                recalculateBudget()
             }
         }
 
@@ -173,12 +175,14 @@ class AiPlannerActivity : AppCompatActivity() {
         findViewById<RelativeLayout>(R.id.spTanggalPergi)?.setOnClickListener {
             showDatePicker { date ->
                 tvTanggalPergi.text = date
+                recalculateBudget()
             }
         }
 
         findViewById<RelativeLayout>(R.id.spTanggalPulang)?.setOnClickListener {
             showDatePicker { date ->
                 tvTanggalPulang.text = date
+                recalculateBudget()
             }
         }
 
@@ -224,12 +228,34 @@ class AiPlannerActivity : AppCompatActivity() {
 
         btnHitungAi.setOnClickListener {
             recalculateBudget()
-            Toast.makeText(this, "✨ AI berhasil menghitung & merancang rencana perjalananmu!", Toast.LENGTH_SHORT).show()
-            openDetailRencanaActivity()
+            checkBudgetAndOpenDetail()
         }
 
         btnLihatRencana.setOnClickListener {
             recalculateBudget()
+            checkBudgetAndOpenDetail()
+        }
+    }
+
+    private fun checkBudgetAndOpenDetail() {
+        val targetBudgetStr = etTargetBudget.text.toString().replace(".", "").replace(",", "").trim()
+        val targetBudget = targetBudgetStr.toIntOrNull() ?: 0
+
+        // Hitung total dari view
+        val totalCostStr = tvTotalAiCost.text.toString().replace("Rp", "").replace(".", "").trim()
+        val totalCost = totalCostStr.toIntOrNull() ?: 0
+
+        if (targetBudget > 0 && targetBudget < totalCost / 2) {
+            AlertDialog.Builder(this)
+                .setTitle("Catatan Target Budget 💡")
+                .setMessage("Target budget Anda (${formatRupiah(targetBudget)}) berada di bawah estimasi realistis kami (${formatRupiah(totalCost)}).\n\nTips AI: Pertimbangkan menggunakan Bus/Travel, homestay hemat, atau sesuaikan durasi agar perjalanan tetap nyaman.")
+                .setPositiveButton("Lanjutkan Anyway") { _, _ ->
+                    openDetailRencanaActivity()
+                }
+                .setNegativeButton("Sesuaikan Budget", null)
+                .show()
+        } else {
+            Toast.makeText(this, "✨ AI berhasil menghitung & merancang rencana perjalananmu!", Toast.LENGTH_SHORT).show()
             openDetailRencanaActivity()
         }
     }
@@ -237,10 +263,20 @@ class AiPlannerActivity : AppCompatActivity() {
     private fun openDetailRencanaActivity() {
         val intent = Intent(this, DetailRencanaActivity::class.java).apply {
             putExtra("EXTRA_TOTAL_BUDGET", tvTotalAiCost.text.toString())
+            putExtra("EXTRA_ORIGIN", tvKotaAsal.text.toString())
+            putExtra("EXTRA_DESTINATION", tvDestinasiTujuan.text.toString())
             val dateStr = if (isRoundTrip) "${tvTanggalPergi.text} – ${tvTanggalPulang.text}" else tvTanggalPergi.text.toString()
             putExtra("EXTRA_TANGGAL", dateStr)
             putExtra("EXTRA_GUESTS", tvJumlahWisatawan.text.toString())
             putExtra("EXTRA_TRANSPORT", "$selectedTransport${if (isRoundTrip) " PP" else ""}")
+            putExtra("EXTRA_DURATION", tvDurasiMenginap.text.toString())
+            putExtra("EXTRA_PENGINAPAN", tvTipePenginapan.text.toString())
+            putExtra("EXTRA_BUDGET_TARGET", etTargetBudget.text.toString())
+            putExtra("EXTRA_COST_TRANSPORT", tvCostTransport.text.toString())
+            putExtra("EXTRA_COST_PENGINAPAN", tvCostPenginapan.text.toString())
+            putExtra("EXTRA_COST_KULINER", tvCostKuliner.text.toString())
+            putExtra("EXTRA_COST_GUIDE", tvCostGuide.text.toString())
+            putExtra("EXTRA_SEASON_NOTE", tvEstimasiNote.text.toString())
         }
         startActivity(intent)
     }
@@ -262,7 +298,6 @@ class AiPlannerActivity : AppCompatActivity() {
 
             tvDurasiMenginap.text = "3 Malam (4 Hari)"
             etTargetBudget.setText("5.000.000")
-            tvEstimasiNote.text = "Berdasarkan 4 Hari 3 Malam (PP)"
             tvTotalSubtitle.text = "Sesuai kalkulasi tiket PP & 3 malam"
             tvTotalBadge.text = "Paket PP Hemat"
         } else {
@@ -281,7 +316,6 @@ class AiPlannerActivity : AppCompatActivity() {
 
             tvDurasiMenginap.text = "3 Malam"
             etTargetBudget.setText("4.250.000")
-            tvEstimasiNote.text = "Berdasarkan 4 Hari 3 Malam"
             tvTotalSubtitle.text = "Sesuai kalkulasi tiket Sekali Jalan & 3 malam"
             tvTotalBadge.text = "Paket Sekali Jalan Hemat"
         }
@@ -304,23 +338,79 @@ class AiPlannerActivity : AppCompatActivity() {
     }
 
     private fun recalculateBudget() {
-        val baseTransportCost = when (selectedTransport) {
-            "Bus" -> if (isRoundTrip) 800_000 else 400_000
-            "Mobil" -> if (isRoundTrip) 1_200_000 else 600_000
-            else -> if (isRoundTrip) 2_000_000 else 1_100_000
+        val guestsText = tvJumlahWisatawan.text.toString()
+        val guestMultiplier = when {
+            guestsText.contains("Solo", ignoreCase = true) -> 1
+            guestsText.contains("Pasangan", ignoreCase = true) -> 2
+            guestsText.contains("Keluarga", ignoreCase = true) -> 3
+            guestsText.contains("Grup", ignoreCase = true) -> 4
+            else -> 2
         }
 
-        val penginapanCost = 900_000
-        val kulinerCost = 1_350_000
-        val guideCost = if (isGuideEnabled) 450_000 else 0
+        val durasiText = tvDurasiMenginap.text.toString()
+        val nights = when {
+            durasiText.contains("1 Malam", ignoreCase = true) -> 1
+            durasiText.contains("2 Malam", ignoreCase = true) -> 2
+            durasiText.contains("3 Malam", ignoreCase = true) -> 3
+            durasiText.contains("4 Malam", ignoreCase = true) -> 4
+            else -> 3
+        }
 
-        val totalCost = baseTransportCost + penginapanCost + kulinerCost + guideCost
+        // Deteksi Peak Season / Tuslah tanggal pergi (20 Des - 5 Jan)
+        val tanggalPergiStr = tvTanggalPergi.text.toString()
+        var isPeakSeason = false
+        try {
+            val parts = tanggalPergiStr.split("/")
+            if (parts.size >= 2) {
+                val day = parts[0].toInt()
+                val month = parts[1].toInt()
+                if ((month == 12 && day >= 20) || (month == 1 && day <= 5)) {
+                    isPeakSeason = true
+                }
+            }
+        } catch (_: Exception) {}
 
-        tvCostTransport.text = formatRupiah(baseTransportCost)
-        tvCostPenginapan.text = formatRupiah(penginapanCost)
-        tvCostKuliner.text = formatRupiah(kulinerCost)
-        tvCostGuide.text = formatRupiah(guideCost)
+        // Faktor asal kota & tujuan (antar provinsi vs dalam provinsi)
+        val asal = tvKotaAsal.text.toString()
+        val tujuan = tvDestinasiTujuan.text.toString()
+        val isIntercity = !asal.contains("Palembang", ignoreCase = true) || !tujuan.contains("Palembang", ignoreCase = true)
+
+        val baseTransportPerPerson = when (selectedTransport) {
+            "Bus" -> if (isRoundTrip) 350_000 else 200_000
+            "Mobil" -> if (isRoundTrip) 600_000 else 350_000
+            else -> if (isRoundTrip) (if (isIntercity) 1_800_000 else 1_200_000) else (if (isIntercity) 1_000_000 else 700_000)
+        }
+        val baseTransport = baseTransportPerPerson * guestMultiplier
+
+        val penginapanPerMalam = when {
+            tvTipePenginapan.text.toString().contains("Glamping", ignoreCase = true) -> 650_000
+            tvTipePenginapan.text.toString().contains("Homestay", ignoreCase = true) -> 300_000
+            else -> 450_000
+        }
+        val basePenginapan = penginapanPerMalam * nights
+
+        val baseKuliner = 300_000 * guestMultiplier * (nights + 1)
+        val baseGuide = if (isGuideEnabled) 150_000 * (nights + 1) else 0
+
+        val tuslahMultiplier = if (isPeakSeason) 1.25 else 1.0
+        val totalTransport = (baseTransport * tuslahMultiplier).toInt()
+        val totalPenginapan = (basePenginapan * tuslahMultiplier).toInt()
+        val totalKuliner = baseKuliner
+        val totalGuide = baseGuide
+
+        val totalCost = totalTransport + totalPenginapan + totalKuliner + totalGuide
+
+        tvCostTransport.text = formatRupiah(totalTransport)
+        tvCostPenginapan.text = formatRupiah(totalPenginapan)
+        tvCostKuliner.text = formatRupiah(totalKuliner)
+        tvCostGuide.text = formatRupiah(totalGuide)
         tvTotalAiCost.text = formatRupiah(totalCost)
+
+        if (isPeakSeason) {
+            tvEstimasiNote.text = "Berdasarkan ${nights + 1} Hari $nights Malam • ⚠️ Liburan Nataru (Tuslah +25% applied)"
+        } else {
+            tvEstimasiNote.text = "Berdasarkan ${nights + 1} Hari $nights Malam"
+        }
     }
 
     private fun formatRupiah(amount: Int): String {
@@ -348,24 +438,5 @@ class AiPlannerActivity : AppCompatActivity() {
             onDateSelected(formattedDate)
         }, year, month, day)
         dpd.show()
-    }
-
-    private fun showItineraryBottomSheet() {
-        val dialog = BottomSheetDialog(this)
-        val dialogView = layoutInflater.inflate(R.layout.dialog_itinerary_detail, null)
-        dialog.setContentView(dialogView)
-
-        val destination = tvDestinasiTujuan.text.toString()
-        val tripType = if (isRoundTrip) "Pulang Pergi (PP)" else "Sekali Jalan"
-        val total = tvTotalAiCost.text.toString()
-
-        dialogView.findViewById<TextView>(R.id.tvItineraryTitle)?.text = "Rencana Perjalanan $destination"
-        dialogView.findViewById<TextView>(R.id.tvItinerarySubtitle)?.text = "Tipe: $tripType • Total Budget $total"
-
-        dialogView.findViewById<Button>(R.id.btnCloseItinerary)?.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        dialog.show()
     }
 }

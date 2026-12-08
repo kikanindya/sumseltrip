@@ -3,8 +3,8 @@ package com.example.sumseltrip
 import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.util.Log
 import android.view.View
-import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -13,10 +13,20 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
+import kotlinx.coroutines.launch
 
 class TingkatKeramaianActivity : AppCompatActivity() {
 
     private lateinit var wisataId: String
+    private val firestore = FirebaseFirestore.getInstance()
+    private val authRepository = AuthRepository()
+    private val userRepository = UserRepository()
+    private var currentUserName = "Wisatawan Sumsel"
 
     data class CommentItem(
         val nama: String,
@@ -80,8 +90,25 @@ class TingkatKeramaianActivity : AppCompatActivity() {
             Toast.makeText(this, "Fitur Asisten AI Keramaian aktif!", Toast.LENGTH_SHORT).show()
         }
 
+        muatProfilUser()
         setupKontribusiButtons()
-        tampilkanDataKeramaian()
+        tampilkanDataKeramaianStatic()
+        setupRealtimeFirestoreListeners()
+    }
+
+    private fun muatProfilUser() {
+        val uid = authRepository.getCurrentUserUid()
+        if (uid != null) {
+            lifecycleScope.launch {
+                val result = userRepository.getUserProfile(uid)
+                if (result.isSuccess) {
+                    val profile = result.getOrNull()
+                    if (profile != null && profile.nama.isNotEmpty()) {
+                        currentUserName = profile.nama
+                    }
+                }
+            }
+        }
     }
 
     private fun normalizeWisataId(rawId: String?): String {
@@ -97,6 +124,89 @@ class TingkatKeramaianActivity : AppCompatActivity() {
             lower.contains("ranau") || lower == "3" -> "danau_ranau"
             lower.contains("sembilang") -> "taman_nasional_sembilang"
             else -> "kebun_teh"
+        }
+    }
+
+    private fun setupRealtimeFirestoreListeners() {
+        // 1. Listen Crowd Reports Real-Time
+        firestore.collection("wisata").document(wisataId)
+            .collection("crowd_reports")
+            .addSnapshotListener { snapshot, e ->
+                if (e != null) {
+                    Log.e("TingkatKeramaian", "Listen crowd_reports failed", e)
+                    return@addSnapshotListener
+                }
+
+                if (snapshot != null && !snapshot.isEmpty) {
+                    val reports = snapshot.documents
+                    val totalReports = reports.size
+                    // Hitung level terbanyak dari laporan terbaru
+                    val levels = reports.mapNotNull { it.getString("level") }
+                    if (levels.isNotEmpty()) {
+                        val mostFrequentLevel = levels.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: levels.last()
+                        updateCrowdStatusUI(mostFrequentLevel, "~${1200 + totalReports * 15} Pengunjung")
+                    }
+                }
+            }
+
+        // 2. Listen Crowd Comments Real-Time
+        firestore.collection("wisata").document(wisataId)
+            .collection("crowd_comments")
+            .orderBy("createdAt", Query.Direction.DESCENDING)
+            .limit(10)
+            .addSnapshotListener { snapshot, e ->
+                if (e != null) {
+                    Log.e("TingkatKeramaian", "Listen crowd_comments failed", e)
+                    return@addSnapshotListener
+                }
+
+                if (snapshot != null && !snapshot.isEmpty) {
+                    val docs = snapshot.documents
+                    if (docs.size >= 1) {
+                        val d1 = docs[0]
+                        findViewById<TextView>(R.id.tvNamaKomentar1)?.text = d1.getString("namaUser") ?: "Wisatawan"
+                        findViewById<TextView>(R.id.tvWaktuKomentar1)?.text = formatRelativeTime(d1.getTimestamp("createdAt"))
+                        findViewById<TextView>(R.id.tvIsiKomentar1)?.text = "\"${d1.getString("isi") ?: ""}\""
+                    }
+                    if (docs.size >= 2) {
+                        val d2 = docs[1]
+                        findViewById<TextView>(R.id.tvNamaKomentar2)?.text = d2.getString("namaUser") ?: "Wisatawan"
+                        findViewById<TextView>(R.id.tvWaktuKomentar2)?.text = formatRelativeTime(d2.getTimestamp("createdAt"))
+                        findViewById<TextView>(R.id.tvIsiKomentar2)?.text = "\"${d2.getString("isi") ?: ""}\""
+                    }
+                }
+            }
+    }
+
+    private fun updateCrowdStatusUI(statusText: String, visitorCount: String) {
+        val (colorInt, indicatorInt) = when (statusText.lowercase()) {
+            "sepi" -> Pair("#16A34A".toColorInt(), "#4ADE80".toColorInt())
+            "sedang" -> Pair("#D97706".toColorInt(), "#FFB74D".toColorInt())
+            "ramai" -> Pair("#EA580C".toColorInt(), "#FB923C".toColorInt())
+            "sangat ramai" -> Pair("#DC2626".toColorInt(), "#F87171".toColorInt())
+            else -> Pair("#D97706".toColorInt(), "#FFB74D".toColorInt())
+        }
+
+        findViewById<TextView>(R.id.tvKondisiStatus)?.apply {
+            text = statusText
+            setTextColor(colorInt)
+        }
+        findViewById<TextView>(R.id.tvPengunjungCount)?.text = visitorCount
+        findViewById<View>(R.id.viewStatusIndicator)?.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(indicatorInt)
+        }
+    }
+
+    private fun formatRelativeTime(timestamp: Timestamp?): String {
+        if (timestamp == null) return "Baru saja"
+        val diffSec = (System.currentTimeMillis() - timestamp.toDate().time) / 1000
+        return when {
+            diffSec < 60 -> "Baru saja"
+            diffSec < 3600 -> "${diffSec / 60} menit yang lalu"
+            diffSec < 86400 -> "${diffSec / 3600} jam yang lalu"
+            diffSec < 172800 -> "Kemarin"
+            else -> "${diffSec / 86400} hari yang lalu"
         }
     }
 
@@ -128,16 +238,55 @@ class TingkatKeramaianActivity : AppCompatActivity() {
         buttons.forEach { (btn, statusText) ->
             btn?.setOnClickListener {
                 highlightSelected(btn)
-                Toast.makeText(
-                    this,
-                    "Terima kasih! Laporan kondisi '$statusText' berhasil dikirim.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                kirimKontribusiFirestore(statusText)
             }
         }
     }
 
-    private fun tampilkanDataKeramaian() {
+    private fun kirimKontribusiFirestore(statusText: String) {
+        val uid = authRepository.getCurrentUserUid() ?: "anonymous"
+        val reportMap = mapOf(
+            "level" to statusText,
+            "userId" to uid,
+            "namaUser" to currentUserName,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "wisataId" to wisataId
+        )
+
+        val commentMap = mapOf(
+            "wisataId" to wisataId,
+            "userId" to uid,
+            "namaUser" to currentUserName,
+            "isi" to "Melaporkan kondisi keramaian terkini: $statusText",
+            "createdAt" to FieldValue.serverTimestamp()
+        )
+
+        // Kirim report
+        firestore.collection("wisata").document(wisataId)
+            .collection("crowd_reports")
+            .add(reportMap)
+            .addOnSuccessListener {
+                // Kirim juga sebagai komentar terkini
+                firestore.collection("wisata").document(wisataId)
+                    .collection("crowd_comments")
+                    .add(commentMap)
+
+                Toast.makeText(
+                    this,
+                    "Terima kasih! Laporan kondisi '$statusText' berhasil dikirim ke Cloud.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(
+                    this,
+                    "Gagal mengirim laporan: ${e.localizedMessage}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+    }
+
+    private fun tampilkanDataKeramaianStatic() {
         val data = when (wisataId) {
             "kebun_teh" -> KeramaianData(
                 judul = "Kebun Teh Pagar Alam",
